@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>insider in — Paris, vu de l'intérieur</title>
+  <meta name="description" content="insider in conseille les voyageurs qui viennent à Paris : restaurants, hôtels, activités et lieux à visiter, choisis comme le ferait un Parisien.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css?v=6">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="fr" href="index.html">
+  <link rel="alternate" hreflang="en" href="en/index.html">
+  <link rel="alternate" hreflang="ar" href="ar/index.html">
+</head>
+<body>
+
+  <!-- ============ HERO ============ -->
+  <div class="hero-shell">
+    <section class="hero">
+      <img class="hero__img"
+           src="https://images.unsplash.com/photo-1550340499-a6c60fc8287c?auto=format&fit=crop&w=2400&q=80"
+           alt="Les toits de Paris, la Seine et la tour Eiffel vus d'en haut">
+
+      <header class="site-header">
+        <div class="wrap">
+          <a href="index.html" class="logo" aria-label="insider in Paris, accueil">
+            <svg class="logo__mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="15"/><path d="M11 3.6V6M10.5 6H11.5M10.6 6C10.6 13 10 19.5 7.6 24.6M11.4 6C11.4 13 12 19.5 14.4 24.6M9.8 15.4H12.2M8.9 20.2H13.1M9.3 24.6Q11 21.4 12.7 24.6M17.6 24.6V15.6M17.6 18.6C17.6 16.6 19 15.4 20.8 15.4C22.7 15.4 24 16.7 24 18.9V24.6"/></svg>
+            <span class="logo__text">insider in<small>Paris</small></span>
+          </a>
+          <nav class="nav" id="nav" aria-label="Navigation principale">
+            <a href="index.html" aria-current="page">Accueil</a>
+            <a href="restaurants.html">Restaurants</a>
+            <a href="hotels.html">Hôtels</a>
+            <a href="activites.html">Activités</a>
+            <a href="a-visiter.html">À visiter</a>
+          </nav>
+          <div class="header-actions">
+            <nav class="lang" aria-label="Langue"><a href="index.html" lang="fr" aria-current="true">FR</a><a href="en/index.html" lang="en" hreflang="en">EN</a><a href="ar/index.html" lang="ar" hreflang="ar">ع</a></nav>
+            <a href="#contact" class="btn btn--light btn--sm">Planifier mon séjour</a>
+            <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav">
+              <span></span><span></span><span></span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="hero__body">
+        <div class="wrap">
+          <div class="hero__text">
+            <span class="pill pill--glass">Paris, conseillé par ceux qui y vivent</span>
+            <h1>Trouvez votre Paris.<br>Vivez-le comme un local.</h1>
+            <p class="hero__lead">Restaurants, hôtels, activités et lieux à visiter : nos adresses testées pour réussir votre séjour, du premier café au dernier verre.</p>
+            <div class="hero__actions">
+              <a href="#adresses" class="btn btn--light">Explorer les adresses</a>
+              <a href="#histoires" class="hero__link">Nos carnets
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <a href="#quartiers" class="spot" aria-label="Voir le quartier de Montmartre">
+            <img src="https://images.unsplash.com/photo-1471623432079-b009d30b6729?auto=format&fit=crop&w=600&q=80" alt="Rue de Montmartre au petit matin">
+            <div class="spot__row">
+              <div>
+                <strong>Montmartre, 18<sup>e</sup></strong>
+                <span>Le coup de cœur du mois</span>
+              </div>
+              <span class="round-btn" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ RECHERCHE ============ -->
+  <div class="search">
+    <div class="wrap">
+      <form id="search-form" aria-label="Trouver une adresse">
+        <div class="field">
+          <label for="s-cat">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            Je cherche
+          </label>
+          <select id="s-cat" name="cat">
+            <option value="all">Un peu de tout</option>
+            <option value="restaurant">Un restaurant</option>
+            <option value="hotel">Un hôtel</option>
+            <option value="activite">Une activité</option>
+            <option value="visite">Un lieu à visiter</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="s-quartier">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+            Quartier
+          </label>
+          <select id="s-quartier" name="quartier">
+            <option value="all">Tout Paris</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="s-date">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+            Arrivée
+          </label>
+          <input id="s-date" name="date" type="date">
+        </div>
+        <div class="field">
+          <label for="s-budget">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3.5 3.5 0 1 0 0 5M7.5 11h6M7.5 13h6"/></svg>
+            Budget
+          </label>
+          <select id="s-budget" name="budget">
+            <option value="all">Tous les budgets</option>
+            <option value="0">Gratuit</option>
+            <option value="1">€ · Petit budget</option>
+            <option value="2">€€ · Moyen</option>
+            <option value="3">€€€ · Se faire plaisir</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn--dark">
+          Trouver mes adresses
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- ============ ADRESSES ============ -->
+    <section class="section" id="adresses">
+      <div class="wrap">
+        <div class="head reveal">
+          <h2 class="h2">Des adresses qui vous font sentir Parisien.</h2>
+          <a href="#contact" class="btn btn--outline btn--sm">Demander un conseil
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+
+        <div class="tabs" role="group" aria-label="Filtrer par catégorie">
+          <button class="tab" data-cat="all" aria-pressed="true">Tout</button>
+          <button class="tab" data-cat="restaurant" aria-pressed="false">Restaurants</button>
+          <button class="tab" data-cat="hotel" aria-pressed="false">Hôtels</button>
+          <button class="tab" data-cat="activite" aria-pressed="false">Activités</button>
+          <button class="tab" data-cat="visite" aria-pressed="false">À visiter</button>
+        </div>
+
+        <div class="places" id="places">
+
+          <article class="place" data-place="bouillon-parisien" data-cat="restaurant" data-quartier="Grands Boulevards" data-budget="1">
+            <div class="place__media">
+              <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=80" alt="Assiette servie sur une table de restaurant" loading="lazy">
+              <span class="pill pill--light">Restaurant</span>
+            </div>
+            <div class="place__body">
+              <span class="place__meta">9<sup>e</sup> arr. · Grands Boulevards</span>
+              <h3>Le bouillon parisien</h3>
+              <p>Cuisine française classique servie vite, dans un décor Belle Époque. On ne réserve pas : venez tôt.</p>
+              <div class="place__foot">
+                <div class="place__price"><strong>€</strong><span>Petit budget</span></div>
+                <a href="restaurants.html" class="btn btn--dark btn--sm">Découvrir</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="place" data-place="bistrot-saint-germain" data-cat="restaurant" data-quartier="Saint-Germain" data-budget="2">
+            <div class="place__media">
+              <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80" alt="Salle de restaurant chaleureuse" loading="lazy">
+              <span class="pill pill--light">Restaurant</span>
+            </div>
+            <div class="place__body">
+              <span class="place__meta">6<sup>e</sup> arr. · Saint-Germain</span>
+              <h3>Bistrot de quartier</h3>
+              <p>Ardoise du jour, vins nature et habitués au comptoir. Réservez le soir, les Parisiens dînent vers 20 h 30.</p>
+              <div class="place__foot">
+                <div class="place__price"><strong>€€</strong><span>Budget moyen</span></div>
+                <a href="restaurants.html" class="btn btn--dark btn--sm">Découvrir</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="place" data-place="hotel-particulier-marais" data-cat="hotel" data-quartier="Le Marais" data-budget="3">
+            <div class="place__media">
+              <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80" alt="Chambre d'hôtel élégante aux rideaux verts" loading="lazy">
+              <span class="pill pill--light">Hôtel</span>
+            </div>
+            <div class="place__body">
+              <span class="place__meta">3<sup>e</sup> & 4<sup>e</sup> arr. · Le Marais</span>
+              <h3>Hôtel particulier du Marais</h3>
+              <p>Une adresse de charme à taille humaine, à deux pas de la place des Vosges et des galeries.</p>
+              <div class="place__foot">
+                <div class="place__price"><strong>€€€</strong><span>Se faire plaisir</span></div>
+                <a href="hotels.html" class="btn btn--dark btn--sm">Découvrir</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="place" data-place="chambre-calme-7e" data-cat="hotel" data-quartier="Tour Eiffel" data-budget="2">
+            <div class="place__media">
+              <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=800&q=80" alt="Chambre d'hôtel lumineuse et sobre" loading="lazy">
+              <span class="pill pill--light">Hôtel</span>
+            </div>
+            <div class="place__body">
+              <span class="place__meta">7<sup>e</sup> arr. · Tour Eiffel</span>
+              <h3>Chambre calme côté 7<sup>e</sup></h3>
+              <p>Un quartier résidentiel et sûr, idéal en famille, avec la tour Eiffel au bout de la rue.</p>
+              <div class="place__foot">
+                <div class="place__price"><strong>€€</strong><span>Budget moyen</span></div>
+                <a href="hotels.html" class="btn btn--dark btn--sm">Découvrir</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="place" data-cat="activite" data-quartier="Bords de Seine" data-budget="2">
+            <div class="place__media">
+              <img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=800&q=80" alt="Le pont Alexandre III illuminé à la tombée de la nuit" loading="lazy">
+              <span class="pill pill--light">Activité</span>
+            </div>
+            <div class="place__body">
+              <span class="place__meta">Bords de Seine</span>
+              <h3>Croisière au coucher du soleil</h3>
+              <p>Une heure sur la Seine quand les ponts s'illuminent : la plus belle façon de voir Paris le premier soir.</p>
+              <div class="place__foot">
+                <div class="place__price"><strong>€€</strong><span>Budget moyen</span></div>
+                <a href="activites.html" class="btn btn--dark btn--sm">Découvrir</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="place" data-cat="activite" data-quartier="Tout Paris" data-budget="1">
+            <div class="place__media">
+              <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=80" alt="Croissants dorés saupoudrés de sucre" loading="lazy">
+              <span class="pill pill--light">Activité</span>
+            </div>
+            <div class="place__body">
+              <span class="place__meta">Partout dans Paris</span>
+              <h3>La tournée des boulangeries</h3>
+              <p>Chaque quartier a sa boulangerie primée. Notre méthode pour trouver le meilleur croissant près de chez vous.</p>
+              <div class="place__foot">
+                <div class="place__price"><strong>€</strong><span>Petit budget</span></div>
+                <a href="activites.html" class="btn btn--dark btn--sm">Découvrir</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="place" data-cat="visite" data-quartier="Île de la Cité" data-budget="0">
+            <div class="place__media">
+              <img src="https://images.unsplash.com/photo-1478391679764-b2d8b3cd1e94?auto=format&fit=crop&w=800&q=80" alt="Gargouille de Notre-Dame dominant Paris au coucher du soleil" loading="lazy">
+              <span class="pill pill--light">À visiter</span>
+            </div>
+            <div class="place__body">
+              <span class="place__meta">4<sup>e</sup> arr. · Île de la Cité</span>
+              <h3>Notre-Dame de Paris</h3>
+              <p>La cathédrale restaurée se visite librement. Arrivez à l'ouverture pour éviter la file sur le parvis.</p>
+              <div class="place__foot">
+                <div class="place__price"><strong>Gratuit</strong><span>Entrée libre</span></div>
+                <a href="a-visiter.html" class="btn btn--dark btn--sm">Découvrir</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="place" data-cat="visite" data-quartier="Montmartre" data-budget="0">
+            <div class="place__media">
+              <img src="https://images.unsplash.com/photo-1471623432079-b009d30b6729?auto=format&fit=crop&w=800&q=80" alt="Rue pentue de Montmartre au petit matin" loading="lazy">
+              <span class="pill pill--light">À visiter</span>
+            </div>
+            <div class="place__body">
+              <span class="place__meta">18<sup>e</sup> arr. · Montmartre</span>
+              <h3>Montmartre au petit matin</h3>
+              <p>Escaliers, vignes et ruelles pavées avant l'arrivée des groupes. Finissez au Sacré-Cœur pour la vue.</p>
+              <div class="place__foot">
+                <div class="place__price"><strong>Gratuit</strong><span>Balade libre</span></div>
+                <a href="a-visiter.html" class="btn btn--dark btn--sm">Découvrir</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="empty" id="empty" hidden>
+          <p>Aucune adresse ne correspond encore à cette recherche.</p>
+          <button class="btn btn--outline btn--sm" id="reset-filters">Voir toutes les adresses</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ QUARTIERS ============ -->
+    <section class="section" id="quartiers" style="padding-top: 0;">
+      <div class="wrap">
+        <h2 class="inline-title reveal">
+          Chaque quartier
+          <img src="https://images.unsplash.com/photo-1522093007474-d86e9bf7ba6f?auto=format&fit=crop&w=300&q=70" alt="">
+          a sa propre magie.
+        </h2>
+
+        <div class="stage" id="stage" aria-roledescription="carrousel" aria-label="Les quartiers de Paris">
+          <img class="stage__bg" src="" alt="">
+          <div class="stage__dots" role="tablist" aria-label="Choisir un quartier"></div>
+
+          <div class="stage__card" aria-live="polite">
+            <img class="stage__img" src="" alt="">
+            <div class="stage__info">
+              <div>
+                <small class="stage__tag"></small>
+                <h3 class="stage__title"></h3>
+              </div>
+              <p class="stage__text"></p>
+            </div>
+          </div>
+
+          <div class="stage__side stage__side--prev">
+            <button class="btn btn--glass btn--sm" data-dir="-1">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+              Précédent
+            </button>
+            <div class="stage__thumb"><img class="stage__prev" src="" alt=""></div>
+          </div>
+          <div class="stage__side stage__side--next">
+            <button class="btn btn--glass btn--sm" data-dir="1">
+              Suivant
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+            <div class="stage__thumb"><img class="stage__next" src="" alt=""></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HISTOIRES ============ -->
+    <section class="section stories-bg" id="histoires">
+      <div class="wrap stories">
+        <div class="stories__left">
+          <div class="stories__intro reveal">
+            <div>
+              <h2 class="h2">Pas seulement des lieux. Des moments à vivre.</h2>
+              <p>Nos carnets racontent Paris comme on le vit : des itinéraires simples, des habitudes de quartier et les petits détails qui changent un séjour.</p>
+            </div>
+          </div>
+          <div class="stories__small">
+            <a href="#histoires" class="story reveal">
+              <div class="story__media">
+                <img src="https://images.unsplash.com/photo-1520939817895-060bdaf4fe1b?auto=format&fit=crop&w=800&q=80" alt="L'Arc de Triomphe et l'étoile vus du ciel" loading="lazy">
+              </div>
+              <small>Itinéraire · 2 h</small>
+              <h3>Des Champs-Élysées à la Seine, à pied</h3>
+            </a>
+            <a href="#histoires" class="story reveal">
+              <div class="story__media">
+                <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=80" alt="Dîner entre amis dans un restaurant parisien" loading="lazy">
+              </div>
+              <small>Savoir-vivre · 4 min</small>
+              <h3>Dîner comme un Parisien : les codes à connaître</h3>
+            </a>
+          </div>
+        </div>
+
+        <a href="#histoires" class="story story--big reveal">
+          <div class="story__media">
+            <img src="https://images.unsplash.com/photo-1503917988258-f87a78e3c995?auto=format&fit=crop&w=1000&q=80" alt="La Seine, ses quais et la tour Eiffel vus depuis l'île de la Cité" loading="lazy">
+            <span class="pill pill--light">Nouveau carnet</span>
+          </div>
+          <small>Carnet · 6 min de lecture</small>
+          <h3>Une matinée sur l'île de la Cité, avant tout le monde</h3>
+          <p>Sainte-Chapelle à l'ouverture, café place Dauphine, puis les quais jusqu'au Pont-Neuf : le cœur historique de Paris, sans la foule.</p>
+          <span class="more">Lire le carnet
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ ATOUTS ============ -->
+    <section class="section">
+      <div class="wrap perks">
+        <div class="perks__media reveal">
+          <img src="https://images.unsplash.com/photo-1549144511-f099e773c147?auto=format&fit=crop&w=1200&q=80" alt="Rue pavée menant à la tour Eiffel" loading="lazy">
+          <span class="pill pill--light">Pensé pour chaque voyageur</span>
+          <p class="perks__note">Premier séjour, week-end en amoureux ou voyage en famille : on adapte nos conseils à votre façon de voyager.</p>
+        </div>
+
+        <div class="reveal">
+          <h2 class="h2">Voyager est plus doux quand chaque détail compte.</h2>
+          <div class="perk">
+            <span class="perk__icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            </span>
+            <h3>Adresses testées</h3>
+            <p>Chaque lieu est visité avant d'être recommandé. Rien de sponsorisé.</p>
+          </div>
+          <div class="perk">
+            <span class="perk__icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+            </span>
+            <h3>Pensé pour vous</h3>
+            <p>Des conseils selon votre quartier, votre budget et vos envies.</p>
+          </div>
+          <div class="perk">
+            <span class="perk__icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/></svg>
+            </span>
+            <h3>Voyager l'esprit léger</h3>
+            <p>Métro, réservations, pourboires : les infos pratiques pour ne rien rater.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ APPEL ============ -->
+    <section class="wrap">
+      <div class="cta reveal">
+        <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=2200&q=80" alt="La tour Eiffel et la Seine au crépuscule" loading="lazy">
+        <div class="cta__inner">
+          <h2>Paris vous attend. Par où commencer ?</h2>
+          <div class="cta__side">
+            <p>Dites-nous quand vous venez et ce que vous aimez : on vous prépare une sélection d'adresses sur mesure.</p>
+            <div>
+              <a href="#contact" class="btn btn--light">Planifier mon séjour</a>
+              <a href="#adresses" class="btn btn--glass">Voir les adresses</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section" id="contact">
+      <div class="wrap">
+        <div class="contact">
+          <div class="reveal">
+            <h2 class="h2">Un séjour sur mesure ?</h2>
+            <p>Écrivez à l'équipe de moussaa's world. On vous répond avec des adresses choisies pour vous.</p>
+          </div>
+
+          <form class="form reveal" novalidate>
+            <div class="form__row">
+              <div>
+                <label for="nom">Nom</label>
+                <input id="nom" name="nom" type="text" autocomplete="name">
+              </div>
+              <div>
+                <label for="email">E-mail</label>
+                <input id="email" name="email" type="email" autocomplete="email">
+              </div>
+            </div>
+            <div class="form__row">
+              <div>
+                <label for="dates">Dates du séjour</label>
+                <input id="dates" name="dates" type="text" placeholder="ex. 12 – 16 mai">
+              </div>
+              <div>
+                <label for="envie">Je cherche surtout</label>
+                <select id="envie" name="envie">
+                  <option>Un peu de tout</option>
+                  <option>Des restaurants</option>
+                  <option>Un hôtel</option>
+                  <option>Des activités</option>
+                  <option>Des lieux à visiter</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label for="message">Votre message</label>
+              <textarea id="message" name="message" rows="4"></textarea>
+            </div>
+            <div class="form__foot">
+              <button type="submit" class="btn btn--dark">Envoyer ma demande</button>
+              <p class="form__note" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ PIED DE PAGE ============ -->
+  <footer class="site-footer">
+    <div class="wrap footer-top">
+      <div>
+        <a href="index.html" class="logo" aria-label="insider in Paris, accueil"><svg class="logo__mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="15"/><path d="M11 3.6V6M10.5 6H11.5M10.6 6C10.6 13 10 19.5 7.6 24.6M11.4 6C11.4 13 12 19.5 14.4 24.6M9.8 15.4H12.2M8.9 20.2H13.1M9.3 24.6Q11 21.4 12.7 24.6M17.6 24.6V15.6M17.6 18.6C17.6 16.6 19 15.4 20.8 15.4C22.7 15.4 24 16.7 24 18.9V24.6"/></svg><span class="logo__text">insider in<small>Paris</small></span></a>
+        <p>Paris, vu de l'intérieur. Le carnet des voyageurs qui veulent vivre la ville comme ceux qui y vivent.</p>
+      </div>
+      <div>
+        <h4>Le guide</h4>
+        <ul>
+          <li><a href="restaurants.html">Restaurants</a></li>
+          <li><a href="hotels.html">Hôtels</a></li>
+          <li><a href="activites.html">Activités</a></li>
+          <li><a href="a-visiter.html">À visiter</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Explorer</h4>
+        <ul>
+          <li><a href="#quartiers">Les quartiers</a></li>
+          <li><a href="#histoires">Nos carnets</a></li>
+          <li><a href="#contact">Séjour sur mesure</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>moussaa's world</li>
+          <li><a href="#contact">Nous écrire</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-art">
+      <img src="https://images.unsplash.com/photo-1431274172761-fca41d930114?auto=format&fit=crop&w=2400&q=80" alt="" loading="lazy">
+      <div class="footer-legal">
+        <span>© <span data-year>2026</span> insider in · moussaa's world</span>
+        <span>Photos : <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></span>
+      </div>
+      <div class="wordmark" aria-hidden="true">insider in</div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js?v=6"></script>
+</body>
+</html>

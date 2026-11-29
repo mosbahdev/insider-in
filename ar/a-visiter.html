@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>أماكن للزيارة في باريس — insider in</title>
+  <meta name="description" content="ماذا تزور في باريس؟ أبرز المعالم والمتاحف والأحياء ونقاط المشاهدة، ومساراتنا من يوم إلى ثلاثة أيام، ونصائحنا لزيارة ذكية.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css?v=6">
+  <link rel="icon" href="../assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="fr" href="../a-visiter.html">
+  <link rel="alternate" hreflang="en" href="../en/a-visiter.html">
+  <link rel="alternate" hreflang="ar" href="a-visiter.html">
+</head>
+<body>
+
+  <!-- ============ الواجهة ============ -->
+  <div class="hero-shell">
+    <section class="hero hero--page">
+      <img class="hero__img"
+           src="https://images.unsplash.com/photo-1524396309943-e03f5249f002?auto=format&fit=crop&w=2400&q=80"
+           alt="إطلالة على أسطح باريس وبرج إيفل في نهاية جادة">
+
+      <header class="site-header">
+        <div class="wrap">
+          <a href="index.html" class="logo" aria-label="insider in باريس، الصفحة الرئيسية">
+            <svg class="logo__mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="15"/><path d="M11 3.6V6M10.5 6H11.5M10.6 6C10.6 13 10 19.5 7.6 24.6M11.4 6C11.4 13 12 19.5 14.4 24.6M9.8 15.4H12.2M8.9 20.2H13.1M9.3 24.6Q11 21.4 12.7 24.6M17.6 24.6V15.6M17.6 18.6C17.6 16.6 19 15.4 20.8 15.4C22.7 15.4 24 16.7 24 18.9V24.6"/></svg>
+            <span class="logo__text">insider in<small>Paris</small></span>
+          </a>
+          <nav class="nav" id="nav" aria-label="القائمة الرئيسية">
+            <a href="index.html">الرئيسية</a>
+            <a href="restaurants.html">المطاعم</a>
+            <a href="hotels.html">الفنادق</a>
+            <a href="activites.html">الأنشطة</a>
+            <a href="a-visiter.html" aria-current="page">أماكن للزيارة</a>
+          </nav>
+          <div class="header-actions">
+            <nav class="lang" aria-label="اللغة"><a href="../a-visiter.html" lang="fr" hreflang="fr">FR</a><a href="../en/a-visiter.html" lang="en" hreflang="en">EN</a><a href="a-visiter.html" lang="ar" aria-current="true">ع</a></nav>
+            <a href="index.html#contact" class="btn btn--light btn--sm">خطّط لرحلتي</a>
+            <button class="nav-toggle" aria-label="فتح القائمة" aria-expanded="false" aria-controls="nav">
+              <span></span><span></span><span></span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="hero__body">
+        <div class="wrap">
+          <div class="hero__text">
+            <nav class="crumbs" aria-label="مسار التنقل">
+              <a href="index.html">الرئيسية</a>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">أماكن للزيارة</span>
+            </nav>
+            <h1>ماذا تزور في باريس؟</h1>
+            <p class="hero__lead">معالم ومتاحف وأحياء ونقاط مشاهدة: أبرز ما لا يجب تفويته، والطريقة الصحيحة لزيارته والاستمتاع به حقًا.</p>
+            <div class="hero__actions">
+              <a href="#lieux" class="btn btn--light">شاهد الأماكن</a>
+              <a href="#itineraires" class="hero__link">مساراتنا من يوم إلى ثلاثة أيام
+                <svg class="flip" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ البحث ============ -->
+  <div class="search">
+    <div class="wrap">
+      <form id="search-form" data-target="#lieux" aria-label="ابحث عن مكان للزيارة">
+        <div class="field">
+          <label for="s-cat">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10l7-6 7 6v11M9 21v-6h6v6"/></svg>
+            نوع المكان
+          </label>
+          <select id="s-cat" name="cat">
+            <option value="all">كل الأماكن</option>
+            <option value="monument">معالم</option>
+            <option value="musee">متاحف</option>
+            <option value="quartier">أحياء</option>
+            <option value="panorama">نقاط مشاهدة</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="s-quartier">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+            الحي
+          </label>
+          <select id="s-quartier" name="quartier">
+            <option value="all">كل باريس</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="s-date">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+            التاريخ
+          </label>
+          <input id="s-date" name="date" type="date">
+        </div>
+        <div class="field">
+          <label for="s-budget">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3.5 3.5 0 1 0 0 5M7.5 11h6M7.5 13h6"/></svg>
+            الدخول
+          </label>
+          <select id="s-budget" name="budget">
+            <option value="all">كل الأسعار</option>
+            <option value="0">مجاني</option>
+            <option value="1">€ · أقل من 25 €</option>
+            <option value="2">€€ · من 25 إلى 60 €</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn--dark">
+          ابحث عن مكان
+          <svg class="flip" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- ============ الأماكن ============ -->
+    <section class="section" id="lieux">
+      <div class="wrap">
+        <div class="head reveal">
+          <h2 class="h2">ما لا يجب تفويته.</h2>
+          <p class="muted head__note">أسعار تقريبية لشخص بالغ. المواعيد والأسعار تتغير باستمرار: تحقّق دائمًا من الموقع الرسمي قبل زيارتك.</p>
+        </div>
+
+        <div class="tabs" role="group" aria-label="التصفية حسب نوع المكان">
+          <button class="tab" data-cat="all" aria-pressed="true">الكل</button>
+          <button class="tab" data-cat="monument" aria-pressed="false">معالم</button>
+          <button class="tab" data-cat="musee" aria-pressed="false">متاحف</button>
+          <button class="tab" data-cat="quartier" aria-pressed="false">أحياء</button>
+          <button class="tab" data-cat="panorama" aria-pressed="false">نقاط مشاهدة</button>
+        </div>
+
+        <div class="places" id="places">
+
+          <article class="place" data-cat="monument" data-quartier="برج إيفل" data-budget="2">
+            <div class="place__media">
+              <img src="https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?auto=format&fit=crop&w=800&q=80" alt="برج إيفل تحت سماء زرقاء" loading="lazy">
+              <span class="pill pill--light">معلم</span>
+            </div>
+            <div class="place__body">
+              <span class="place__meta">الدائرة 7 · برج إيفل</span>
+              <h3>برج إيفل</h3>
+              <p>احجز تذكرتك عبر الإنترنت. الصعود بالسلالم حتى الطابق الثاني أرخص وغالبًا أسرع من المصعد.</p>
+              <ul class="chips"><li>احجز مسبقًا</li><li>ساعتان</li><li>الغروب</li></ul>
+              <div class="place__foot">
+                <div class="place__price"><strong>€€</strong><span>حسب الطابق</span></div>
+                <a href="index.html#contact" class="btn btn--dark btn--sm">انصحني</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="place" data-cat="monument" data-quartier="الشانزليزيه" data-budget="1">
+            <div class="place__media">
+              <img src="https://images.unsplash.com/photo-1509439581779-6298f75bf6e5?auto=format&fit=crop&w=800&q=80" alt="قوس النصر ومنحوتاته تحت الشمس" loading="lazy">
+              <span class="pill pill--light">معلم</span>
+            </div>
+            <div class="place__body">
+              <span class="place__meta">الدائرة 8 · الشانزليزيه</span>
+              <h3>قوس النصر</h3>
+              <p>اصعد إلى السطح لترى الجادات الاثنتي عشرة على شكل نجمة. ادخل من الممر تحت الأرض، ولا تعبر الدوّار أبدًا.</p>
+              <ul class="chips"><li>سلالم</li><li>ساعة</li><li>إطلالة 360°</li></ul>
+              <div class="place__foot">
+                <div class="place__price"><strong>€</strong><span>أقل من 25 €</span></div>
+                <a href="index.html#contact" class="btn btn--dark btn--sm">انصحني</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="place" data-cat="musee" data-quartier="اللوفر" data-budget="1">
+            <div class="place__media">
+              <img src="https://images.unsplash.com/photo-1567942585146-33d62b775db0?auto=format&fit=crop&w=800&q=80" alt="هرم اللوفر والقصر في النهار" loading="lazy">
+              <span class="pill pill--light">متحف</span>
+            </div>
+            <div class="place__body">
+              <span class="place__meta">الدائرة 1 · اللوفر</span>
+              <h3>متحف اللوفر</h3>
+              <p>أكبر متحف في العالم. التذكرة بموعد محدد إلزامية: اختر بعض القاعات بدل محاولة رؤية كل شيء.</p>
+              <ul class="chips"><li>الحجز إلزامي</li><li>3 ساعات</li></ul>
+              <div class="place__foot">
+                <div class="place__price"><strong>€</strong><span>أقل من 25 €</span></div>
+                <a href="activites.html" class="btn btn--dark btn--sm">نصائحنا</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="place" data-cat="musee" data-quartier="لو ماريه" data-budget="0">
+            <div class="place__media">
+              <img src="https://images.unsplash.com/photo-1554907984-15263bfd63bd?auto=format&fit=crop&w=800&q=80" alt="صالون قديم بجدران حمراء مغطاة باللوحات" loading="lazy">
+              <span class="pill pill--light">متحف</span>
+            </div>
+            <div class="place__body">
+              <span class="place__meta">الدائرة 3 · لو ماريه</span>
+              <h3>متحف كارنافاليه</h3>
+              <p>تاريخ باريس في قصرين من قصور لو ماريه، مع حدائق جميلة. المجموعات الدائمة مجانية.</p>
+              <ul class="chips"><li>تاريخ باريس</li><li>حدائق</li><li>ساعة ونصف</li></ul>
+              <div class="place__foot">
+                <div class="place__price"><strong>مجاني</strong><span>المجموعات الدائمة</span></div>
+                <a href="index.html#contact" class="btn btn--dark btn--sm">انصحني</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="place" data-cat="quartier" data-quartier="جزيرة لا سيتيه" data-budget="0">
+            <div class="place__media">
+              <img src="https://images.unsplash.com/photo-1478391679764-b2d8b3cd1e94?auto=format&fit=crop&w=800&q=80" alt="تمثال حجري من نوتردام يطل على باريس عند الغروب" loading="lazy">
+              <span class="pill pill--light">حي</span>
+            </div>
+            <div class="place__body">
+              <span class="place__meta">الدائرة 4 · جزيرة لا سيتيه</span>
+              <h3>نوتردام وجزيرة لا سيتيه</h3>
+              <p>الكاتدرائية المرمَّمة مفتوحة للزيارة مجانًا. تابع نحو الكنيسة المقدسة وساحة دوفين، قلب باريس التاريخي.</p>
+              <ul class="chips"><li>دخول حر</li><li>تعال مبكرًا</li></ul>
+              <div class="place__foot">
+                <div class="place__price"><strong>مجاني</strong><span>الكاتدرائية</span></div>
+                <a href="index.html#contact" class="btn btn--dark btn--sm">انصحني</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="place" data-cat="quartier" data-quartier="مونمارتر" data-budget="0">
+            <div class="place__media">
+              <img src="https://images.unsplash.com/photo-1471623432079-b009d30b6729?auto=format&fit=crop&w=800&q=80" alt="شارع منحدر في مونمارتر في الصباح الباكر" loading="lazy">
+              <span class="pill pill--light">حي</span>
+            </div>
+            <div class="place__body">
+              <span class="place__meta">الدائرة 18 · مونمارتر</span>
+              <h3>مونمارتر وكنيسة القلب المقدس</h3>
+              <p>أزقة وساحة الترتر والكروم، ثم الكنيسة من أجل واحدة من أجمل إطلالات باريس. تعال في الصباح الباكر.</p>
+              <ul class="chips"><li>سيرًا</li><li>سلالم</li><li>إطلالة</li></ul>
+              <div class="place__foot">
+                <div class="place__price"><strong>مجاني</strong><span>الكنيسة</span></div>
+                <a href="index.html#contact" class="btn btn--dark btn--sm">انصحني</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="place" data-cat="panorama" data-quartier="تروكاديرو" data-budget="0">
+            <div class="place__media">
+              <img src="https://images.unsplash.com/photo-1500313830540-7b6650a74fd0?auto=format&fit=crop&w=800&q=80" alt="برج إيفل مضاءً فوق الأسطح عند الغسق" loading="lazy">
+              <span class="pill pill--light">نقطة مشاهدة</span>
+            </div>
+            <div class="place__body">
+              <span class="place__meta">الدائرة 16 · تروكاديرو</span>
+              <h3>ساحة تروكاديرو</h3>
+              <p>أشهر إطلالة على برج إيفل. اذهب عند الشروق من أجل الصورة، أو ليلًا حين يتلألأ البرج.</p>
+              <ul class="chips"><li>صور</li><li>الشروق</li><li>الليل</li></ul>
+              <div class="place__foot">
+                <div class="place__price"><strong>مجاني</strong><span>في الهواء الطلق</span></div>
+                <a href="index.html#contact" class="btn btn--dark btn--sm">انصحني</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="place" data-cat="panorama" data-quartier="الأوبرا" data-budget="0">
+            <div class="place__media">
+              <img src="https://images.unsplash.com/photo-1550340499-a6c60fc8287c?auto=format&fit=crop&w=800&q=80" alt="أسطح باريس من الأعلى" loading="lazy">
+              <span class="pill pill--light">نقطة مشاهدة</span>
+            </div>
+            <div class="place__body">
+              <span class="place__meta">الدائرة 9 · الأوبرا</span>
+              <h3>أسطح المتاجر الكبرى</h3>
+              <p>عدة متاجر كبرى في جادة هوسمان لديها سطح مفتوح للجميع، مع إطلالة على الأوبرا والأسطح.</p>
+              <ul class="chips"><li>دخول حر</li><li>تسوّق</li></ul>
+              <div class="place__foot">
+                <div class="place__price"><strong>مجاني</strong><span>السطح</span></div>
+                <a href="index.html#contact" class="btn btn--dark btn--sm">انصحني</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="empty" id="empty" hidden>
+          <p>لا يوجد مكان يطابق هذا البحث حاليًا.</p>
+          <button class="btn btn--outline btn--sm" id="reset-filters">عرض كل الأماكن</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ المسارات ============ -->
+    <section class="section stories-bg" id="itineraires">
+      <div class="wrap">
+        <div class="head reveal">
+          <h2 class="h2">باريس في يوم أو يومين أو ثلاثة.</h2>
+          <p class="muted head__note">مسارات مخطّطة حسب الأحياء لتمشي أكثر وتستقل المترو أقل.</p>
+        </div>
+
+        <div class="routes">
+          <article class="route reveal">
+            <div class="route__head">
+              <span class="pill pill--dark">يوم واحد</span>
+              <h3>الأساسيات</h3>
+            </div>
+            <ol class="route__steps">
+              <li><b>الصباح</b> نوتردام والكنيسة المقدسة وأرصفة جزيرة لا سيتيه.</li>
+              <li><b>الغداء</b> غداء في الحي اللاتيني.</li>
+              <li><b>بعد الظهر</b> اللوفر، ثم حديقة التويلري.</li>
+              <li><b>المساء</b> تروكاديرو وبرج إيفل المضاء.</li>
+            </ol>
+          </article>
+          <article class="route reveal">
+            <div class="route__head">
+              <span class="pill pill--dark">يومان</span>
+              <h3>أضف باريس الأحياء</h3>
+            </div>
+            <ol class="route__steps">
+              <li><b>الصباح</b> مونمارتر وكنيسة القلب المقدس قبل الزحام.</li>
+              <li><b>الغداء</b> بيسترو على التلة أو في بيغال.</li>
+              <li><b>بعد الظهر</b> لو ماريه ومتحف كارنافاليه وساحة الفوج.</li>
+              <li><b>المساء</b> مشروب وعشاء في لو ماريه.</li>
+            </ol>
+          </article>
+          <article class="route reveal">
+            <div class="route__head">
+              <span class="pill pill--dark">ثلاثة أيام</span>
+              <h3>المناظر الكبرى</h3>
+            </div>
+            <ol class="route__steps">
+              <li><b>الصباح</b> قوس النصر ثم النزول في الشانزليزيه.</li>
+              <li><b>الغداء</b> نزهة طعام في الحديقة أو على الأرصفة.</li>
+              <li><b>بعد الظهر</b> أوبرا غارنييه وأسطح المتاجر الكبرى.</li>
+              <li><b>المساء</b> رحلة نهرية على السين عند الغروب.</li>
+            </ol>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ النصائح ============ -->
+    <section class="section">
+      <div class="wrap perks">
+        <div class="perks__media reveal">
+          <img src="https://images.unsplash.com/photo-1591289009723-aef0a1a8a211?auto=format&fit=crop&w=1200&q=80" alt="برج إيفل بين مبنيين على طراز هوسمان" loading="lazy">
+          <span class="pill pill--light">نصائح من الداخل</span>
+          <p class="perks__note">أجمل إطلالات برج إيفل تجدها غالبًا عند منعطف شارع، بعيدًا عن الزحام.</p>
+        </div>
+
+        <div class="reveal">
+          <h2 class="h2">زُر بذكاء.</h2>
+          <div class="perk">
+            <span class="perk__icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </span>
+            <h3>تعال عند الافتتاح</h3>
+            <p>المواقع الكبرى أهدأ في الصباح. الطوابير تكبر بسرعة ابتداءً من الحادية عشرة.</p>
+          </div>
+          <div class="perk">
+            <span class="perk__icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+            </span>
+            <h3>احجز من المواقع الرسمية</h3>
+            <p>اشترِ تذاكرك مباشرة من المعلم أو المتحف لتتجنب الوسطاء والرسوم الخفية.</p>
+          </div>
+          <div class="perk">
+            <span class="perk__icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/></svg>
+            </span>
+            <h3>انتبه لأغراضك</h3>
+            <p>في الأماكن المزدحمة وفي المترو، أبقِ حقيبتك وهاتفك قريبين منك. واحذر العرائض وألعاب الشارع.</p>
+          </div>
+          <div class="perk">
+            <span class="perk__icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+            </span>
+            <h3>اجمع زياراتك حسب الحي</h3>
+            <p>اربط الأماكن القريبة من بعضها: باريس تُكتشف سيرًا، وأجمل ما تراه يكون بين زيارتين.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ الأسئلة ============ -->
+    <section class="section" style="padding-top: 0;">
+      <div class="wrap faq-wrap">
+        <div class="reveal">
+          <h2 class="h2">أسئلة شائعة.</h2>
+          <p class="muted" style="max-width: 32ch; margin-top: 18px;">محتار بين عدة زيارات؟ راسلنا وسنساعدك على الاختيار.</p>
+          <a href="index.html#contact" class="btn btn--outline btn--sm" style="margin-top: 22px;">اطرح سؤالي</a>
+        </div>
+        <div class="faq reveal">
+          <details open>
+            <summary>ما الذي يجب رؤيته في الزيارة الأولى؟</summary>
+            <p>برج إيفل واللوفر ونوتردام وجزيرة لا سيتيه ومونمارتر ونزهة على الأرصفة. ومع يومين إضافيين، أضف لو ماريه وقوس النصر.</p>
+          </details>
+          <details>
+            <summary>هل يستحق الصعود إلى قمة برج إيفل؟</summary>
+            <p>الطابق الثاني يقدّم غالبًا أجمل إطلالة، قريبة بما يكفي للتعرّف على المعالم. القمة مذهلة لكنها تتطلب وقتًا أطول وتكلفة أكبر.</p>
+          </details>
+          <details>
+            <summary>كم من الوقت أخصّص للوفر؟</summary>
+            <p>احسب من ساعتين إلى ثلاث لزيارة أولى مركّزة. اختر مسبقًا الأعمال أو الأجنحة التي تريد رؤيتها.</p>
+          </details>
+          <details>
+            <summary>هل يمكن زيارة نوتردام؟</summary>
+            <p>نعم، أعيد افتتاح الكاتدرائية بعد ترميمها والدخول مجاني. قد يكون هناك انتظار: تعال مبكرًا أو في آخر النهار.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ الدعوة ============ -->
+    <section class="wrap" style="padding-bottom: clamp(72px, 9vw, 120px);">
+      <div class="cta reveal">
+        <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=2200&q=80" alt="برج إيفل ونهر السين عند الغسق" loading="lazy">
+        <div class="cta__inner">
+          <h2>مسار خاص بك وحدك؟</h2>
+          <div class="cta__side">
+            <p>أخبرنا كم يومًا ستبقى وأين تقيم، وسنعدّ لك مسارًا يومًا بيوم.</p>
+            <div>
+              <a href="index.html#contact" class="btn btn--light">اطلب مساري</a>
+              <a href="activites.html" class="btn btn--glass">شاهد الأنشطة</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ التذييل ============ -->
+  <footer class="site-footer" style="padding-top: 0;">
+    <div class="wrap footer-top">
+      <div>
+        <a href="index.html" class="logo" aria-label="insider in باريس، الصفحة الرئيسية"><svg class="logo__mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="15"/><path d="M11 3.6V6M10.5 6H11.5M10.6 6C10.6 13 10 19.5 7.6 24.6M11.4 6C11.4 13 12 19.5 14.4 24.6M9.8 15.4H12.2M8.9 20.2H13.1M9.3 24.6Q11 21.4 12.7 24.6M17.6 24.6V15.6M17.6 18.6C17.6 16.6 19 15.4 20.8 15.4C22.7 15.4 24 16.7 24 18.9V24.6"/></svg><span class="logo__text">insider in<small>Paris</small></span></a>
+        <p>باريس من الداخل. دليل المسافرين الذين يريدون عيش المدينة كما يعيشها أهلها.</p>
+      </div>
+      <div>
+        <h4>الدليل</h4>
+        <ul>
+          <li><a href="restaurants.html">المطاعم</a></li>
+          <li><a href="hotels.html">الفنادق</a></li>
+          <li><a href="activites.html">الأنشطة</a></li>
+          <li><a href="a-visiter.html">أماكن للزيارة</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>استكشف</h4>
+        <ul>
+          <li><a href="index.html#quartiers">الأحياء</a></li>
+          <li><a href="index.html#histoires">دفاترنا</a></li>
+          <li><a href="index.html#contact">رحلة على مقاسك</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>تواصل معنا</h4>
+        <ul>
+          <li>moussaa's world</li>
+          <li><a href="index.html#contact">راسلنا</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-art">
+      <img src="https://images.unsplash.com/photo-1431274172761-fca41d930114?auto=format&fit=crop&w=2400&q=80" alt="" loading="lazy">
+      <div class="footer-legal">
+        <span>© <span data-year>2026</span> insider in · <bdi>moussaa's world</bdi></span>
+        <span>الصور: <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></span>
+      </div>
+      <div class="wordmark" aria-hidden="true">insider in</div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js?v=6"></script>
+</body>
+</html>

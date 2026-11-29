@@ -1,0 +1,9 @@
+# Fichiers système macOS
+.DS_Store
+
+# Réglages locaux de Claude Code (propres à ce Mac)
+.claude/
+
+# Aperçus temporaires du favicon
+wp-integration/media/favicon-16-preview.png
+wp-integration/media/favicon-16-zoom.png

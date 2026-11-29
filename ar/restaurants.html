@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مطاعم باريس — insider in</title>
+  <meta name="description" content="أين تأكل في باريس؟ بيسترو وبويون ومطاعم راقية ومقاهٍ وحانات نبيذ: عناويننا حسب الحي والميزانية، وآداب المائدة الباريسية.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css?v=6">
+  <link rel="icon" href="../assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="fr" href="../restaurants.html">
+  <link rel="alternate" hreflang="en" href="../en/restaurants.html">
+  <link rel="alternate" hreflang="ar" href="restaurants.html">
+</head>
+<body>
+
+  <!-- ============ الواجهة ============ -->
+  <div class="hero-shell">
+    <section class="hero hero--page">
+      <img class="hero__img"
+           src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?auto=format&fit=crop&w=2400&q=80"
+           alt="شرفة مطعم في شارع مرصوف">
+
+      <header class="site-header">
+        <div class="wrap">
+          <a href="index.html" class="logo" aria-label="insider in باريس، الصفحة الرئيسية">
+            <svg class="logo__mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="15"/><path d="M11 3.6V6M10.5 6H11.5M10.6 6C10.6 13 10 19.5 7.6 24.6M11.4 6C11.4 13 12 19.5 14.4 24.6M9.8 15.4H12.2M8.9 20.2H13.1M9.3 24.6Q11 21.4 12.7 24.6M17.6 24.6V15.6M17.6 18.6C17.6 16.6 19 15.4 20.8 15.4C22.7 15.4 24 16.7 24 18.9V24.6"/></svg>
+            <span class="logo__text">insider in<small>Paris</small></span>
+          </a>
+          <nav class="nav" id="nav" aria-label="القائمة الرئيسية">
+            <a href="index.html">الرئيسية</a>
+            <a href="restaurants.html" aria-current="page">المطاعم</a>
+            <a href="hotels.html">الفنادق</a>
+            <a href="activites.html">الأنشطة</a>
+            <a href="a-visiter.html">أماكن للزيارة</a>
+          </nav>
+          <div class="header-actions">
+            <nav class="lang" aria-label="اللغة"><a href="../restaurants.html" lang="fr" hreflang="fr">FR</a><a href="../en/restaurants.html" lang="en" hreflang="en">EN</a><a href="restaurants.html" lang="ar" aria-current="true">ع</a></nav>
+            <a href="index.html#contact" class="btn btn--light btn--sm">خطّط لرحلتي</a>
+            <button class="nav-toggle" aria-label="فتح القائمة" aria-expanded="false" aria-controls="nav">
+              <span></span><span></span><span></span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="hero__body">
+        <div class="wrap">
+          <div class="hero__text">
+            <nav class="crumbs" aria-label="مسار التنقل">
+              <a href="index.html">الرئيسية</a>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">المطاعم</span>
+            </nav>
+            <h1>أين تأكل في باريس؟</h1>
+            <p class="hero__lead">بيسترو الأحياء والبويون والمطاعم الراقية والمقاهي وحانات النبيذ: عناويننا لتأكل جيدًا في باريس، من كرواسون الصباح إلى آخر كأس.</p>
+            <div class="hero__actions">
+              <a href="#restaurants" class="btn btn--light">شاهد المطاعم</a>
+              <a href="#specialites" class="hero__link">أطباق يجب تذوقها
+                <svg class="flip" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ البحث ============ -->
+  <div class="search">
+    <div class="wrap">
+      <form id="search-form" data-target="#restaurants" aria-label="ابحث عن مطعم">
+        <div class="field">
+          <label for="s-cat">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3v8a3 3 0 0 0 3 3v7M10 3v8M7 3v8M17 21V3c-2 0-4 3-4 7s2 4 4 4"/></svg>
+            النوع
+          </label>
+          <select id="s-cat" name="cat">
+            <option value="all">كل الأنواع</option>
+            <option value="bistrot">بيسترو</option>
+            <option value="gastro">مطعم راقٍ</option>
+            <option value="petit-prix">اقتصادي</option>
+            <option value="cafe">مقهى وبرانش</option>
+            <option value="bar">حانة نبيذ</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="s-quartier">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+            الحي
+          </label>
+          <select id="s-quartier" name="quartier">
+            <option value="all">كل باريس</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="s-date">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+            التاريخ
+          </label>
+          <input id="s-date" name="date" type="date">
+        </div>
+        <div class="field">
+          <label for="s-budget">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3.5 3.5 0 1 0 0 5M7.5 11h6M7.5 13h6"/></svg>
+            الميزانية / للشخص
+          </label>
+          <select id="s-budget" name="budget">
+            <option value="all">كل الميزانيات</option>
+            <option value="1">€ · أقل من 25 €</option>
+            <option value="2">€€ · من 25 إلى 60 €</option>
+            <option value="3">€€€ · أكثر من 60 €</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn--dark">
+          ابحث عن طاولة
+          <svg class="flip" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- ============ المطاعم ============ -->
+    <section class="section" id="restaurants">
+      <div class="wrap">
+        <div class="head reveal">
+          <h2 class="h2">طاولاتنا المفضلة.</h2>
+          <p class="muted head__note">ميزانيات تقريبية للشخص في الوجبة، دون المشروبات. في الغداء تكون قائمة اليوم أرخص بكثير من العشاء غالبًا.</p>
+        </div>
+
+        <div class="tabs" role="group" aria-label="التصفية حسب النوع">
+          <button class="tab" data-cat="all" aria-pressed="true">الكل</button>
+          <button class="tab" data-cat="bistrot" aria-pressed="false">بيسترو</button>
+          <button class="tab" data-cat="gastro" aria-pressed="false">مطاعم راقية</button>
+          <button class="tab" data-cat="petit-prix" aria-pressed="false">اقتصادي</button>
+          <button class="tab" data-cat="cafe" aria-pressed="false">مقاهٍ وبرانش</button>
+          <button class="tab" data-cat="bar" aria-pressed="false">حانات نبيذ</button>
+        </div>
+
+        <div class="places" id="places">
+
+          <article class="place" data-place="bouillon-parisien" data-cat="petit-prix" data-quartier="الجادات الكبرى" data-budget="1">
+            <div class="place__media">
+              <img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=800&q=80" alt="أصدقاء حول طاولة كبيرة في مطعم مزدحم" loading="lazy">
+              <span class="pill pill--light">اقتصادي</span>
+            </div>
+            <div class="place__body">
+              <span class="place__meta">الدائرة 9 · الجادات الكبرى</span>
+              <h3>البويون الباريسي</h3>
+              <p>مطبخ فرنسي كلاسيكي يُقدَّم بسرعة في قاعة كبيرة على طراز «الحقبة الجميلة». لا حجز مسبق: تعال مبكرًا.</p>
+              <ul class="chips"><li>دون حجز</li><li>طاولات كبيرة</li></ul>
+              <div class="place__foot">
+                <div class="place__price"><strong>€</strong><span>أقل من 25 € / للشخص</span></div>
+                <a href="index.html#contact" class="btn btn--dark btn--sm">انصحني</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="place" data-place="bistrot-saint-germain" data-cat="bistrot" data-quartier="سان جيرمان" data-budget="2">
+            <div class="place__media">
+              <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=800&q=80" alt="ستيك مع بطاطا مقلية في طبق" loading="lazy">
+              <span class="pill pill--light">بيسترو</span>
+            </div>
+            <div class="place__body">
+              <span class="place__meta">الدائرة 6 · سان جيرمان</span>
+              <h3>بيسترو الحي</h3>
+              <p>طبق اليوم على السبورة، ستيك وبطاطا، وزبائن دائمون عند الكاونتر. باريس البسيطة بمفارشها المربعة.</p>
+              <ul class="chips"><li>مطبخ السوق</li><li>احجز للعشاء</li></ul>
+              <div class="place__foot">
+                <div class="place__price"><strong>€€</strong><span>من 25 إلى 60 € / للشخص</span></div>
+                <a href="index.html#contact" class="btn btn--dark btn--sm">انصحني</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="place" data-place="table-auteur-marais" data-cat="gastro" data-quartier="لو ماريه" data-budget="3">
+            <div class="place__media">
+              <img src="https://images.unsplash.com/photo-1452967712862-0cca1839ff27?auto=format&fit=crop&w=800&q=80" alt="طبق منسَّق مع خضار مزجَّجة" loading="lazy">
+              <span class="pill pill--light">مطبخ الطاهي</span>
+            </div>
+            <div class="place__body">
+              <span class="place__meta">الدائرة 3 · لو ماريه</span>
+              <h3>طاولة طاهٍ في لو ماريه</h3>
+              <p>طاهٍ شاب وقاعة صغيرة وقائمة تتغير مع الفصول. قائمة الغداء هي الصفقة الحقيقية.</p>
+              <ul class="chips"><li>قائمة تذوّق</li><li>منتجات موسمية</li></ul>
+              <div class="place__foot">
+                <div class="place__price"><strong>€€€</strong><span>أكثر من 60 € / للشخص</span></div>
+                <a href="index.html#contact" class="btn btn--dark btn--sm">انصحني</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="place" data-place="grande-table-champs" data-cat="gastro" data-quartier="الشانزليزيه" data-budget="3">
+            <div class="place__media">
+              <img src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?auto=format&fit=crop&w=800&q=80" alt="قاعة مطعم أنيقة بمفارش بيضاء" loading="lazy">
+              <span class="pill pill--light">راقٍ</span>
+            </div>
+            <div class="place__body">
+              <span class="place__meta">الدائرة 8 · الشانزليزيه</span>
+              <h3>مطعم فاخر لمناسبة خاصة</h3>
+              <p>مفارش بيضاء وخدمة على الطاولة وأطباق كلاسيكية بلمسة جديدة. لعيد ميلاد أو طلب زواج.</p>
+              <ul class="chips"><li>مناسبة خاصة</li><li>لباس أنيق</li></ul>
+              <div class="place__foot">
+                <div class="place__price"><strong>€€€</strong><span>أكثر من 60 € / للشخص</span></div>
+                <a href="index.html#contact" class="btn btn--dark btn--sm">انصحني</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="place" data-place="cafe-terrasse-montmartre" data-cat="cafe" data-quartier="مونمارتر" data-budget="1">
+            <div class="place__media">
+              <img src="https://images.unsplash.com/photo-1544148103-0773bf10d330?auto=format&fit=crop&w=800&q=80" alt="طاولة مقهى عليها أكواب وقائمة" loading="lazy">
+              <span class="pill pill--light">مقهى</span>
+            </div>
+            <div class="place__body">
+              <span class="place__meta">الدائرة 18 · مونمارتر</span>
+              <h3>مقهى بشرفة على التلة</h3>
+              <p>قهوة بالحليب على الشرفة لمشاهدة المدينة وهي تستيقظ، قبل الصعود إلى كنيسة القلب المقدس.</p>
+              <ul class="chips"><li>شرفة</li><li>فطور</li></ul>
+              <div class="place__foot">
+                <div class="place__price"><strong>€</strong><span>أقل من 25 € / للشخص</span></div>
+                <a href="index.html#contact" class="btn btn--dark btn--sm">انصحني</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="place" data-place="brunch-canal-saint-martin" data-cat="cafe" data-quartier="قناة سان مارتان" data-budget="2">
+            <div class="place__media">
+              <img src="https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?auto=format&fit=crop&w=800&q=80" alt="طاولة برانش عليها أطباق متنوعة" loading="lazy">
+              <span class="pill pill--light">برانش</span>
+            </div>
+            <div class="place__body">
+              <span class="place__meta">الدائرة 10 · قناة سان مارتان</span>
+              <h3>برانش الأحد عند القناة</h3>
+              <p>بيض وفطائر وعصائر طازجة، ثم نزهة على طول الأهوسة. تعال قبل الحادية عشرة أو احجز.</p>
+              <ul class="chips"><li>عطلة نهاية الأسبوع</li><li>خيارات نباتية</li></ul>
+              <div class="place__foot">
+                <div class="place__price"><strong>€€</strong><span>من 25 إلى 60 € / للشخص</span></div>
+                <a href="index.html#contact" class="btn btn--dark btn--sm">انصحني</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="place" data-place="bar-a-vin-bastille" data-cat="bar" data-quartier="الباستيل" data-budget="2">
+            <div class="place__media">
+              <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=800&q=80" alt="كاونتر بار مع زجاجات وألواح" loading="lazy">
+              <span class="pill pill--light">حانة نبيذ</span>
+            </div>
+            <div class="place__body">
+              <span class="place__meta">الدائرة 11 · الباستيل</span>
+              <h3>حانة نبيذ وأطباق صغيرة</h3>
+              <p>نبيذ طبيعي بالكأس، ولحوم باردة وأجبان للمشاركة. مثالية لسهرة تطول.</p>
+              <ul class="chips"><li>نبيذ طبيعي</li><li>للمشاركة</li><li>حتى وقت متأخر</li></ul>
+              <div class="place__foot">
+                <div class="place__price"><strong>€€</strong><span>من 25 إلى 60 € / للشخص</span></div>
+                <a href="index.html#contact" class="btn btn--dark btn--sm">انصحني</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="place" data-place="dejeuner-boulangerie" data-cat="petit-prix" data-quartier="كل باريس" data-budget="1">
+            <div class="place__media">
+              <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80" alt="أرغفة خبز ريفي وسنابل قمح" loading="lazy">
+              <span class="pill pill--light">مخبز</span>
+            </div>
+            <div class="place__body">
+              <span class="place__meta">في كل أنحاء باريس</span>
+              <h3>غداء من المخبز</h3>
+              <p>ساندويتش باغيت وكيش وحلوى ببضعة يوروهات، تأكلها على مقعد في الحديقة.</p>
+              <ul class="chips"><li>سفري</li><li>نزهة</li></ul>
+              <div class="place__foot">
+                <div class="place__price"><strong>€</strong><span>أقل من 25 € / للشخص</span></div>
+                <a href="index.html#contact" class="btn btn--dark btn--sm">انصحني</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="empty" id="empty" hidden>
+          <p>لا يوجد مطعم يطابق هذا البحث حاليًا.</p>
+          <button class="btn btn--outline btn--sm" id="reset-filters">عرض كل المطاعم</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ الأطباق ============ -->
+    <section class="section stories-bg" id="specialites">
+      <div class="wrap">
+        <div class="head reveal">
+          <h2 class="h2">أطباق يجب تذوقها.</h2>
+          <p class="muted head__note">ستة أطباق كلاسيكية لا تفوّتها، وأين تطلبها لتتذوقها كما يجب.</p>
+        </div>
+
+        <div class="areas">
+          <article class="area reveal">
+            <span class="area__num">01</span>
+            <h3>الكرواسون وخبز الشوكولاتة</h3>
+            <p class="area__arr">صباحًا، في المخبز</p>
+            <p>اشترِها مبكرًا وهي دافئة. الكرواسون الجيد هشّ وذهبي ومقرمش قليلًا.</p>
+            <ul class="chips"><li>مخبز</li><li>فطور</li></ul>
+          </article>
+          <article class="area reveal">
+            <span class="area__num">02</span>
+            <h3>ستيك فريت</h3>
+            <p class="area__arr">في الغداء، في البيسترو</p>
+            <p>طبق البيسترو بامتياز. سيسألونك عن درجة الطهي: «آ بوان» (متوسط) هو الخيار الأضمن.</p>
+            <ul class="chips"><li>بيسترو</li><li>غداء</li></ul>
+          </article>
+          <article class="area reveal">
+            <span class="area__num">03</span>
+            <h3>حساء البصل بالجبن</h3>
+            <p class="area__arr">مساءً، حين يبرد الجو</p>
+            <p>مرق البصل وخبز محمَّص وجبن ذائب. دفء باريسي في ليالي الشتاء.</p>
+            <ul class="chips"><li>براسري</li><li>شتاء</li></ul>
+          </article>
+          <article class="area reveal">
+            <span class="area__num">04</span>
+            <h3>طبق الأجبان</h3>
+            <p class="area__arr">في نهاية الوجبة أو مع المقبلات</p>
+            <p>يُقدَّم قبل الحلوى. اطلب نصيحة بائع الأجبان لتحضير نزهتك.</p>
+            <ul class="chips"><li>محل أجبان</li><li>حانة نبيذ</li></ul>
+          </article>
+          <article class="area reveal">
+            <span class="area__num">05</span>
+            <h3>كروك مسيو</h3>
+            <p class="area__arr">في أي وقت، في المقهى</p>
+            <p>خبز توست ولحم وصلصة بيشاميل وجبن محمَّر. ومع بيضة مقلية يصبح «كروك مدام».</p>
+            <ul class="chips"><li>مقهى</li><li>اقتصادي</li></ul>
+          </article>
+          <article class="area reveal">
+            <span class="area__num">06</span>
+            <h3>باريس-بريست</h3>
+            <p class="area__arr">وقت العصر، في محل الحلويات</p>
+            <p>حلقة من عجينة الشو محشوة بكريمة البرالين، ابتُكرت تكريمًا لسباق الدراجات باريس–بريست.</p>
+            <ul class="chips"><li>حلويات</li><li>وقت العصر</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ آداب المائدة ============ -->
+    <section class="section">
+      <div class="wrap perks">
+        <div class="perks__media reveal">
+          <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?auto=format&fit=crop&w=1200&q=80" alt="طاهٍ يقطّع الأعشاب في المطبخ" loading="lazy">
+          <span class="pill pill--light">نصائح من الداخل</span>
+          <p class="perks__note">قائمة الغداء تتيح غالبًا تذوّق مطعم مميز بسعر أقل بكثير من العشاء.</p>
+        </div>
+
+        <div class="reveal">
+          <h2 class="h2">آداب المائدة الباريسية.</h2>
+          <div class="perk">
+            <span class="perk__icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </span>
+            <h3>احترم مواعيد الوجبات</h3>
+            <p>الغداء بين 12 و14 تقريبًا، والعشاء ابتداءً من 19:30. وبينهما تُغلق مطابخ كثيرة.</p>
+          </div>
+          <div class="perk">
+            <span class="perk__icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+            </span>
+            <h3>احجز للعشاء</h3>
+            <p>العناوين الجيدة ممتلئة غالبًا مساءً وفي عطلة نهاية الأسبوع. اتصال أو حجز عبر الإنترنت يكفي.</p>
+          </div>
+          <div class="perk">
+            <span class="perk__icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l-1 5c2 1 3 3 3 5v6a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-6c0-2 1-4 3-5L8 3Z"/></svg>
+            </span>
+            <h3>اطلب إبريق ماء</h3>
+            <p>ماء الصنبور يُقدَّم مجانًا مع الوجبة. يكفي أن تطلب «une carafe d'eau, s'il vous plaît».</p>
+          </div>
+          <div class="perk">
+            <span class="perk__icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 8h6M9 12h6"/></svg>
+            </span>
+            <h3>اطلب الفاتورة</h3>
+            <p>لن يحضروها دون أن تطلبها: إنها من باب اللباقة وليست نسيانًا.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ الأسئلة ============ -->
+    <section class="section" style="padding-top: 0;">
+      <div class="wrap faq-wrap">
+        <div class="reveal">
+          <h2 class="h2">أسئلة شائعة.</h2>
+          <p class="muted" style="max-width: 32ch; margin-top: 18px;">رغبة خاصة أو نظام غذائي معيّن؟ راسلنا وسنجد لك الطاولة المناسبة.</p>
+          <a href="index.html#contact" class="btn btn--outline btn--sm" style="margin-top: 22px;">اطرح سؤالي</a>
+        </div>
+        <div class="faq reveal">
+          <details open>
+            <summary>هل يجب ترك بقشيش؟</summary>
+            <p>لا، الخدمة مشمولة في الأسعار. لكن ترك بضعة يوروهات أو تقريب الفاتورة لفتة مقدَّرة حين تكون الخدمة لطيفة.</p>
+          </details>
+          <details>
+            <summary>أين آكل يوم الأحد أو في وقت متأخر؟</summary>
+            <p>البراسري والبويون والأحياء الحيوية مثل لو ماريه والباستيل وبيغال تبقى مفتوحة لوقت أطول. كثير من البيسترو الصغيرة تُغلق الأحد والإثنين: تحقّق قبل الذهاب.</p>
+          </details>
+          <details>
+            <summary>هل من السهل إيجاد طعام نباتي؟</summary>
+            <p>نعم، وبشكل متزايد. معظم المطاعم تقدّم طبقًا نباتيًا واحدًا على الأقل، ومقاهي البرانش غالبًا لديها خيارات نباتية صرفة.</p>
+          </details>
+          <details>
+            <summary>كم أخصّص للأكل في باريس؟</summary>
+            <p>بشكل تقريبي: أقل من 25 € لوجبة بسيطة أو غداء من المخبز، ومن 25 إلى 60 € في بيسترو جيد، وأكثر لمطعم راقٍ. قوائم الغداء تخفّض الفاتورة غالبًا.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ الدعوة ============ -->
+    <section class="wrap" style="padding-bottom: clamp(72px, 9vw, 120px);">
+      <div class="cta reveal">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=2200&q=80" alt="عشاء يُقدَّم في مطعم باريسي" loading="lazy">
+        <div class="cta__inner">
+          <h2>طاولة لهذا المساء؟</h2>
+          <div class="cta__side">
+            <p>أخبرنا أين تقيم وما ميزانيتك وما تشتهي، وسنرسل لك ثلاثة عناوين للحجز.</p>
+            <div>
+              <a href="index.html#contact" class="btn btn--light">اطلب اقتراحات</a>
+              <a href="hotels.html" class="btn btn--glass">شاهد الفنادق</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ التذييل ============ -->
+  <footer class="site-footer" style="padding-top: 0;">
+    <div class="wrap footer-top">
+      <div>
+        <a href="index.html" class="logo" aria-label="insider in باريس، الصفحة الرئيسية"><svg class="logo__mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="15"/><path d="M11 3.6V6M10.5 6H11.5M10.6 6C10.6 13 10 19.5 7.6 24.6M11.4 6C11.4 13 12 19.5 14.4 24.6M9.8 15.4H12.2M8.9 20.2H13.1M9.3 24.6Q11 21.4 12.7 24.6M17.6 24.6V15.6M17.6 18.6C17.6 16.6 19 15.4 20.8 15.4C22.7 15.4 24 16.7 24 18.9V24.6"/></svg><span class="logo__text">insider in<small>Paris</small></span></a>
+        <p>باريس من الداخل. دليل المسافرين الذين يريدون عيش المدينة كما يعيشها أهلها.</p>
+      </div>
+      <div>
+        <h4>الدليل</h4>
+        <ul>
+          <li><a href="restaurants.html">المطاعم</a></li>
+          <li><a href="hotels.html">الفنادق</a></li>
+          <li><a href="activites.html">الأنشطة</a></li>
+          <li><a href="a-visiter.html">أماكن للزيارة</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>استكشف</h4>
+        <ul>
+          <li><a href="index.html#quartiers">الأحياء</a></li>
+          <li><a href="index.html#histoires">دفاترنا</a></li>
+          <li><a href="index.html#contact">رحلة على مقاسك</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>تواصل معنا</h4>
+        <ul>
+          <li>moussaa's world</li>
+          <li><a href="index.html#contact">راسلنا</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-art">
+      <img src="https://images.unsplash.com/photo-1431274172761-fca41d930114?auto=format&fit=crop&w=2400&q=80" alt="" loading="lazy">
+      <div class="footer-legal">
+        <span>© <span data-year>2026</span> insider in · <bdi>moussaa's world</bdi></span>
+        <span>الصور: <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></span>
+      </div>
+      <div class="wordmark" aria-hidden="true">insider in</div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js?v=6"></script>
+</body>
+</html>
