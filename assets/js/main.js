@@ -59,7 +59,7 @@
   }
 
   /* ---------- Filtres des adresses ---------- */
-  const places = $$(".place");
+  const places = $$(".place, .fair");
   const tabs = $$(".tab");
   const empty = $("#empty");
   const form = $("#search-form");
@@ -86,6 +86,10 @@
     });
     tabs.forEach((t) => t.setAttribute("aria-pressed", String(t.dataset.cat === state.cat)));
     if (empty) empty.hidden = shown > 0;
+    // Page Salons : masque les mois vides et met à jour le compteur
+    $$(".fair-month").forEach((m) => { m.hidden = !$$(".fair", m).some((f) => !f.hidden); });
+    const fairCount = $("#fair-count");
+    if (fairCount) fairCount.textContent = shown;
   }
 
   function setCategory(cat) {

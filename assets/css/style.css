@@ -546,6 +546,7 @@ section[id] { scroll-margin-top: 24px; }
 .perk__icon { width: 48px; height: 48px; border-radius: 50%; background: var(--ink); color: var(--white); display: grid; place-items: center; }
 .perk h3 { font-size: 18px; letter-spacing: -0.015em; }
 .perk p { margin: 0; font-size: 14px; color: var(--ink-soft); }
+.perk p a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 
 /* Bandeau d'appel */
 .cta {
@@ -865,6 +866,65 @@ section[id] { scroll-margin-top: 24px; }
 .rv__msg { margin: 0; font-size: 14px; }
 .rv__msg.is-error { color: #b3261e; }
 .rv__msg.is-ok { color: #1e7a3c; font-weight: 500; }
+
+/* Salons 2027 */
+.fair-count { margin: -12px 0 24px; font-size: 14px; color: var(--ink-soft); }
+.fair-count strong { color: var(--ink); font-weight: 600; }
+.fair-months { display: grid; gap: 40px; }
+.fair-month[hidden] { display: none; }
+.fair-month__title {
+  font-size: 22px;
+  letter-spacing: -0.02em;
+  padding-bottom: 12px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--ink);
+}
+.fair-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 32px; }
+.fair {
+  display: grid;
+  grid-template-columns: 92px 1fr auto;
+  gap: 16px;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+.fair[hidden] { display: none; }
+.fair__date {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  min-height: 64px;
+  padding: 8px 6px;
+  border-radius: var(--r-sm);
+  background: var(--bg-soft);
+  text-align: center;
+  line-height: 1.2;
+}
+.fair__date strong { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+.fair__date span { font-size: 11.5px; color: var(--ink-soft); margin-top: 2px; }
+.fair__date.is-tbc { background: transparent; border: 1px dashed var(--line); }
+.fair__date.is-tbc strong { font-size: 14px; }
+.fair__body h3 { font-size: 16.5px; letter-spacing: -0.015em; line-height: 1.3; }
+.fair__venue { display: flex; align-items: center; gap: 6px; margin: 4px 0 0; font-size: 13.5px; color: var(--ink-soft); }
+.fair__cat {
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--bg-soft);
+  white-space: nowrap;
+}
+.fair-source { margin: 40px 0 0; font-size: 13px; color: var(--ink-soft); }
+.fair-source a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 1100px) {
+  .fair-list { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .fair { grid-template-columns: 76px 1fr; gap: 12px; }
+  .fair__cat { grid-column: 2; justify-self: start; }
+  .fair__date strong { font-size: 15px; }
+}
 
 /* Hôtels testés */
 .tried-bar {
