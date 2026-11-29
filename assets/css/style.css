@@ -867,6 +867,57 @@ section[id] { scroll-margin-top: 24px; }
 .rv__msg.is-error { color: #b3261e; }
 .rv__msg.is-ok { color: #1e7a3c; font-weight: 500; }
 
+/* Liens de réservation externes (Mon Petit Paris) */
+.book-link {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: -4px 0 16px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 1px;
+  transition: border-color 0.2s;
+}
+.book-link:hover { border-color: var(--ink); }
+[dir="rtl"] .book-link svg { transform: scaleX(-1); }
+
+.tickets {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: clamp(24px, 4vw, 56px);
+  padding: clamp(24px, 4vw, 48px);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+}
+.tickets__head .h2 { font-size: clamp(26px, 3vw, 36px); }
+.tickets__head p { margin: 14px 0 0; font-size: 14px; max-width: 36ch; }
+.tickets__groups { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px 32px; }
+.tickets__group h3 { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft); margin-bottom: 6px; }
+.tickets__group ul { list-style: none; margin: 0; padding: 0; }
+.tickets__group a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+  transition: color 0.2s;
+}
+.tickets__group a:hover { color: var(--ink-soft); }
+.tickets__group a svg { flex-shrink: 0; }
+[dir="rtl"] .tickets__group a svg { transform: scaleX(-1); }
+
+@media (max-width: 900px) {
+  .tickets { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .tickets__groups { grid-template-columns: 1fr; }
+}
+
 /* Salons 2027 */
 .fair-count { margin: -12px 0 24px; font-size: 14px; color: var(--ink-soft); }
 .fair-count strong { color: var(--ink); font-weight: 600; }
