@@ -1,0 +1,278 @@
+<title>Logos couleur insider in</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Playfair+Display:ital,wght@0,500;1,600&family=DM+Serif+Display&family=Great+Vibes&display=swap">
+<style>
+/* Layout: planche de présentation ; chaque logo sur fond blanc (en-tête du site) et sur sa couleur signature. */
+:root {
+  --bg: #faf7f5;
+  --card: #ffffff;
+  --ink: #23161c;
+  --ink-soft: #6e5f66;
+  --line: #ece4e2;
+  --accent: #c0283f;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --display: "Playfair Display", Georgia, "Times New Roman", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141012; --card: #1e181b; --ink: #f6eef0; --ink-soft: #b3a4aa; --line: #33292d; --accent: #ff7a90;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141012; --card: #1e181b; --ink: #f6eef0; --ink-soft: #b3a4aa; --line: #33292d; --accent: #ff7a90;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+.wrap {
+  max-width: 1180px; margin: 0 auto; padding-block: 40px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 32px;
+}
+header { display: grid; gap: 12px; max-width: 68ch; }
+.eyebrow { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+h1 { margin: 0; font-family: var(--display); font-size: clamp(32px, 4.6vw, 52px); font-weight: 500; letter-spacing: -0.01em; line-height: 1.05; text-wrap: balance; }
+h1 em { font-style: italic; color: var(--accent); }
+header p { margin: 0; color: var(--ink-soft); }
+
+.cities { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.cities span { font-size: 13px; color: var(--ink-soft); margin-right: 4px; }
+.cities button, .cities input {
+  font: inherit; font-size: 14px; color: var(--ink); background: var(--card);
+  border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px;
+}
+.cities button { cursor: pointer; }
+.cities input { width: 150px; }
+.cities button[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+.cities button:focus-visible, .cities input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr)); gap: 20px; align-items: start; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; display: grid; }
+.stage { display: grid; grid-template-columns: 1fr 1fr; }
+.panel { display: grid; place-items: center; padding: 32px 18px; min-height: 200px; background: var(--pbg); }
+.panel svg { width: 100%; max-width: 240px; height: auto; overflow: visible; }
+.panel svg.tall { max-width: 190px; }
+.info { padding: 18px 22px 22px; display: grid; gap: 8px; border-top: 1px solid var(--line); }
+.info h2 { margin: 0; font-family: var(--display); font-size: 22px; font-weight: 500; display: flex; gap: 10px; align-items: baseline; }
+.info h2 b { font-family: var(--sans); font-size: 12px; font-weight: 600; color: var(--ink-soft); letter-spacing: .08em; }
+.info p { margin: 0; color: var(--ink-soft); max-width: 62ch; }
+.swatches { display: flex; gap: 6px; align-items: center; font-size: 12px; color: var(--ink-soft); }
+.swatches i { width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--line); display: inline-block; }
+.swatches span { margin-left: 6px; }
+
+@media (max-width: 560px) {
+  .stage { grid-template-columns: 1fr; }
+  .panel { min-height: 170px; }
+}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">insider in · série couleur · 6 pistes</div>
+    <h1>La belle vie de Paris, <em>en six logos.</em></h1>
+    <p>Terrasses de café, coucher de soleil sur la Seine, la vie en rose, la tour qui scintille la nuit, les macarons. Chaque logo est montré sur fond blanc (en-tête du site) et sur sa couleur signature. Changez la ville pour voir la suite.</p>
+  </header>
+
+  <div class="cities" role="group" aria-label="Ville affichée">
+    <span>Ville :</span>
+    <button type="button" data-set="Paris" aria-pressed="true">Paris</button>
+    <button type="button" data-set="London" aria-pressed="false">London</button>
+    <button type="button" data-set="New York" aria-pressed="false">New York</button>
+    <button type="button" data-set="Dubai" aria-pressed="false">Dubai</button>
+    <button type="button" data-set="Marrakech" aria-pressed="false">Marrakech</button>
+    <input id="city-input" type="text" placeholder="Autre ville…" aria-label="Autre ville">
+  </div>
+
+  <div class="grid" id="grid"></div>
+</div>
+
+<!-- G : La Terrasse (store de bistrot) -->
+<template id="logo-G">
+  <svg class="tall" viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="insider in">
+    <g>
+      <path d="M70 14H78V38A4 4 0 0 1 70 38Z" fill="#c0283f"/>
+      <path d="M78 14H86V38A4 4 0 0 1 78 38Z" fill="#f3a3b4"/>
+      <path d="M86 14H94V38A4 4 0 0 1 86 38Z" fill="#c0283f"/>
+      <path d="M94 14H102V38A4 4 0 0 1 94 38Z" fill="#f3a3b4"/>
+      <path d="M102 14H110V38A4 4 0 0 1 102 38Z" fill="#c0283f"/>
+      <path d="M110 14H118V38A4 4 0 0 1 110 38Z" fill="#f3a3b4"/>
+      <path d="M118 14H126V38A4 4 0 0 1 118 38Z" fill="#c0283f"/>
+      <path d="M126 14H134V38A4 4 0 0 1 126 38Z" fill="#f3a3b4"/>
+      <path d="M134 14H142V38A4 4 0 0 1 134 38Z" fill="#c0283f"/>
+      <path d="M142 14H150V38A4 4 0 0 1 142 38Z" fill="#f3a3b4"/>
+      <rect x="64" y="7" width="92" height="9" rx="4.5" fill="#7a1426"/>
+    </g>
+    <text x="110" y="80" text-anchor="middle" style="fill:var(--t)" font-family="'Playfair Display', Georgia, serif" font-size="34" font-style="italic" font-weight="600">insider in</text>
+    <text x="110" y="122" text-anchor="middle" style="fill:var(--a)" font-family="'Great Vibes', cursive" font-size="36" data-city="as-is">Paris</text>
+  </svg>
+</template>
+
+<!-- H : Coucher de soleil sur la Seine -->
+<template id="logo-H">
+  <svg viewBox="0 0 270 72" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="insider in">
+    <defs>
+      <linearGradient id="sky-$" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#8f6be0"/>
+        <stop offset=".45" stop-color="#ff6b8b"/>
+        <stop offset=".68" stop-color="#ffb36b"/>
+      </linearGradient>
+      <clipPath id="disc-$"><circle cx="36" cy="36" r="34"/></clipPath>
+    </defs>
+    <g clip-path="url(#disc-$)">
+      <rect x="0" y="0" width="72" height="72" fill="url(#sky-$)"/>
+      <circle cx="36" cy="47" r="11" fill="#ffe4a0"/>
+      <rect x="0" y="47" width="72" height="26" fill="#24306e"/>
+      <path d="M14 53H24M30 53H44M50 53H58M20 59H32M40 59H52M26 65H46" stroke="#ffb36b" stroke-width="1.6" stroke-linecap="round" opacity=".85"/>
+      <path d="M36 9L36.9 15H37.8L39.2 29H40.6L44.6 47H40.6Q36 40 31.4 47H27.4L31.4 29H32.8L34.2 15H35.1Z" fill="#24306e"/>
+    </g>
+    <text x="84" y="38" style="fill:var(--t)" font-family="Fraunces, Georgia, serif" font-size="32" font-weight="600" letter-spacing="-0.6">insider in</text>
+    <text x="85" y="60" style="fill:var(--a)" font-family="Inter, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" letter-spacing="5" data-city="upper">PARIS</text>
+  </svg>
+</template>
+
+<!-- I : La Vie en rose -->
+<template id="logo-I">
+  <svg viewBox="0 0 270 76" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="insider in">
+    <path d="M32 36C31 46 33.5 54 32 72" fill="none" stroke="#2f7a54" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M32 52C37 46 44 46 47 49C43 54 37 55 32 52Z" fill="#3e9a68"/>
+    <path d="M32 60C27 55 20 55 17 58C21 63 27 64 32 60Z" fill="#3e9a68"/>
+    <circle cx="23" cy="22" r="11" fill="#f7a1b8"/>
+    <circle cx="41" cy="22" r="11" fill="#f7a1b8"/>
+    <circle cx="32" cy="14" r="11" fill="#f7a1b8"/>
+    <circle cx="26" cy="31" r="10" fill="#f48aa6"/>
+    <circle cx="38" cy="31" r="10" fill="#f48aa6"/>
+    <circle cx="32" cy="23" r="10" fill="#ec6a90"/>
+    <path d="M32 23.5A2.4 2.4 0 1 1 34.4 21A4.6 4.6 0 1 1 27.4 24.5A6.6 6.6 0 0 1 38.2 26.8" fill="none" stroke="#b92c5c" stroke-width="1.7" stroke-linecap="round"/>
+    <text x="76" y="36" style="fill:var(--t)" font-family="'Playfair Display', Georgia, serif" font-size="32" font-weight="500">insider in</text>
+    <text x="78" y="68" style="fill:var(--a)" font-family="'Great Vibes', cursive" font-size="31" data-city="as-is">Paris</text>
+  </svg>
+</template>
+
+<!-- J : Cœur de Paris -->
+<template id="logo-J">
+  <svg viewBox="0 0 270 76" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="insider in">
+    <path d="M26 72C13 60 3 49 3 33A11.5 11.5 0 0 1 26 28A11.5 11.5 0 0 1 49 33C49 49 39 60 26 72Z" fill="#e63950"/>
+    <g fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M26 30V34M25.1 34C25.1 44 24 51 20.6 58M26.9 34C26.9 44 28 51 31.4 58M24.3 43H27.7M22.9 50.5H29.1M21.8 58Q26 52.5 30.2 58"/>
+    </g>
+    <text x="62" y="38" style="fill:var(--t)" font-family="'DM Serif Display', Georgia, serif" font-size="35">insider in</text>
+    <rect x="63" y="52" width="10" height="3" rx="1.5" fill="#1d3f8f"/>
+    <rect x="75" y="52" width="10" height="3" rx="1.5" style="fill:var(--w)"/>
+    <rect x="87" y="52" width="10" height="3" rx="1.5" fill="#e63950"/>
+    <text x="104" y="58" style="fill:var(--a)" font-family="Inter, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" letter-spacing="5" data-city="upper">PARIS</text>
+  </svg>
+</template>
+
+<!-- K : La tour qui scintille -->
+<template id="logo-K">
+  <svg viewBox="0 0 270 72" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="insider in">
+    <defs>
+      <linearGradient id="night-$" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#1b2150"/>
+        <stop offset="1" stop-color="#43307a"/>
+      </linearGradient>
+    </defs>
+    <rect x="0" y="2" width="68" height="68" rx="18" fill="url(#night-$)"/>
+    <g fill="none" stroke="#f0c674" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M34 12V18M32.8 18C32.8 32 31.5 46 25.5 60M35.2 18C35.2 32 36.5 46 42.5 60M31.4 34H36.6M29.4 47H38.6M27.5 60Q34 52 40.5 60"/>
+    </g>
+    <path d="M16 13Q16 19 22 19Q16 19 16 25Q16 19 10 19Q16 19 16 13Z" fill="#f7d98b"/>
+    <path d="M53 21Q53 25 57 25Q53 25 53 29Q53 25 49 25Q53 25 53 21Z" fill="#ff9ec0"/>
+    <path d="M51 44Q51 47 54 47Q51 47 51 50Q51 47 48 47Q51 47 51 44Z" fill="#f7d98b"/>
+    <circle cx="17" cy="45" r="1.4" fill="#ffffff"/>
+    <circle cx="44" cy="11" r="1.2" fill="#ffffff"/>
+    <text x="84" y="37" style="fill:var(--t)" font-family="Fraunces, Georgia, serif" font-size="34" font-style="italic" font-weight="400">insider in</text>
+    <text x="85" y="60" style="fill:var(--a)" font-family="Inter, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" letter-spacing="5" data-city="upper">PARIS</text>
+  </svg>
+</template>
+
+<!-- L : Les Macarons -->
+<template id="logo-L">
+  <svg viewBox="0 0 270 80" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="insider in">
+    <g>
+      <path d="M8 62Q8 50 30 50Q52 50 52 62Z" fill="#f6a6c1"/>
+      <rect x="10" y="61" width="40" height="5" rx="2" fill="#fff1de"/>
+      <path d="M8 66H52Q52 75 30 75Q8 75 8 66Z" fill="#ef8fb0"/>
+      <path d="M12 41Q12 29 34 29Q56 29 56 41Z" fill="#b9dca8"/>
+      <rect x="14" y="40" width="40" height="5" rx="2" fill="#fff1de"/>
+      <path d="M12 45H56Q56 54 34 54Q12 54 12 45Z" fill="#a2cd8e"/>
+      <path d="M7 20Q7 8 29 8Q51 8 51 20Z" fill="#cdb8ec"/>
+      <rect x="9" y="19" width="40" height="5" rx="2" fill="#fff1de"/>
+      <path d="M7 24H51Q51 33 29 33Q7 33 7 24Z" fill="#b9a0e2"/>
+    </g>
+    <text x="68" y="38" style="fill:var(--t)" font-family="Fraunces, Georgia, serif" font-size="32" font-weight="600" letter-spacing="-0.5">insider in</text>
+    <text x="70" y="70" style="fill:var(--a)" font-family="'Great Vibes', cursive" font-size="31" data-city="as-is">Paris</text>
+  </svg>
+</template>
+
+<script>
+const PISTES = [
+  { id: "G", nom: "La Terrasse", texte: "Le store rayé d'un café parisien, l'heure de l'apéritif en terrasse. « insider in » en italique élégant, la ville écrite à la main en rouge bistrot. Chaleureux, gourmand, très « art de vivre ».",
+    light: { bg: "#ffffff", t: "#7a1426", a: "#c0283f" }, color: { bg: "#7a1426", t: "#fff3e6", a: "#f9c9d3" },
+    sw: ["#c0283f", "#f9d5dc", "#7a1426", "#fff3e6"] },
+  { id: "H", nom: "Coucher de soleil sur la Seine", texte: "La tour Eiffel en silhouette devant un ciel violet, rose et orange, le soleil qui se reflète sur la Seine. Le logo le plus vivant et le plus « carte postale », très fort sur Instagram.",
+    light: { bg: "#ffffff", t: "#24306e", a: "#f2587a" }, color: { bg: "#24306e", t: "#ffffff", a: "#ffb36b" },
+    sw: ["#8f6be0", "#ff6b8b", "#ffb36b", "#24306e"] },
+  { id: "I", nom: "La Vie en rose", texte: "Une rose épanouie, clin d'œil à la chanson. Lettres fines à empattements, ville écrite à la main. Romantique et raffiné, parfait pour les hôtels, les salons et les séjours en amoureux.",
+    light: { bg: "#ffffff", t: "#1e4d3b", a: "#d93b70" }, color: { bg: "#fce3ea", t: "#1e4d3b", a: "#d93b70" },
+    sw: ["#f7a1b8", "#ec6a90", "#3e9a68", "#1e4d3b"] },
+  { id: "J", nom: "Cœur de Paris", texte: "Une épingle de carte en forme de cœur, avec la tour Eiffel dedans : « les adresses qu'on aime ». Bleu, blanc, rouge en petite touche sous le nom. Joyeux, clair, se lit tout de suite.",
+    light: { bg: "#ffffff", t: "#1d3f8f", a: "#e63950", w: "#d7dcea" }, color: { bg: "#1d3f8f", t: "#ffffff", a: "#ffb3bd", w: "#ffffff" },
+    sw: ["#1d3f8f", "#ffffff", "#e63950"] },
+  { id: "K", nom: "La Tour qui scintille", texte: "La tour Eiffel dorée la nuit, avec ses étincelles. Bleu nuit et or : sorties, dîners, champagne. Le plus chic et le plus luxueux de la série.",
+    light: { bg: "#ffffff", t: "#1b2150", a: "#b8892c" }, color: { bg: "#141a3c", t: "#f7e7c4", a: "#f0c674" },
+    sw: ["#1b2150", "#43307a", "#f0c674", "#ff9ec0"] },
+  { id: "L", nom: "Les Macarons", texte: "Une pile de macarons lavande, pistache et framboise. Couleurs pastel, douceur et gourmandise : un logo souriant qui donne envie, sans perdre son élégance.",
+    light: { bg: "#ffffff", t: "#5b2348", a: "#e0457b" }, color: { bg: "#efe8fa", t: "#5b2348", a: "#d93b70" },
+    sw: ["#cdb8ec", "#b9dca8", "#f6a6c1", "#5b2348"] }
+];
+
+const grid = document.getElementById("grid");
+let n = 0;
+function clone(tplId) {
+  const html = document.getElementById(tplId).innerHTML.replaceAll("-$", "-" + (n++));
+  const t = document.createElement("template");
+  t.innerHTML = html.trim();
+  return t.content.firstElementChild;
+}
+function paint(panel, c) {
+  panel.style.setProperty("--pbg", c.bg);
+  panel.style.setProperty("--t", c.t);
+  panel.style.setProperty("--a", c.a);
+  panel.style.setProperty("--w", c.w || "#ffffff");
+}
+
+PISTES.forEach(p => {
+  const card = document.createElement("article");
+  card.className = "card";
+  card.innerHTML = `
+    <div class="stage"><div class="panel"></div><div class="panel"></div></div>
+    <div class="info">
+      <h2><b>${p.id}</b>${p.nom}</h2>
+      <p>${p.texte.replace(/« /g, "«\u00a0").replace(/ »/g, "\u00a0»")}</p>
+      <div class="swatches">${p.sw.map(c => `<i style="background:${c}"></i>`).join("")}<span>Palette</span></div>
+    </div>`;
+  const [l, c] = card.querySelectorAll(".panel");
+  paint(l, p.light); paint(c, p.color);
+  l.append(clone("logo-" + p.id)); c.append(clone("logo-" + p.id));
+  grid.append(card);
+});
+
+function setCity(city) {
+  const c = (city || "").trim() || "Paris";
+  document.querySelectorAll("[data-city]").forEach(el => {
+    el.textContent = el.dataset.city === "upper" ? c.toUpperCase() : c;
+  });
+  document.querySelectorAll(".cities button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.set === c)));
+}
+document.querySelectorAll(".cities button").forEach(b => b.addEventListener("click", () => {
+  document.getElementById("city-input").value = "";
+  setCity(b.dataset.set);
+}));
+document.getElementById("city-input").addEventListener("input", e => setCity(e.target.value));
+setCity("Paris");
+</script>
