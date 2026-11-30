@@ -471,6 +471,17 @@
     });
   }
 
+  /* ---------- Demande de réservation : pré-remplit le formulaire de contact ---------- */
+  // Arrivée depuis la page Réserver : index.html?offre=<nom>#contact
+  const offre = new URLSearchParams(location.search).get("offre");
+  const msgField = $("#message");
+  if (offre && msgField && !msgField.value) {
+    const intro = { fr: "Je souhaite réserver : ", en: "I would like to book: ", ar: "أرغب في حجز: " }[LANG] || "";
+    msgField.value = intro + offre.slice(0, 120) + "\n";
+    const nameField = $("#nom");
+    if (nameField) nameField.focus({ preventScroll: true });
+  }
+
   const year = $("[data-year]");
   if (year) year.textContent = new Date().getFullYear();
 })();

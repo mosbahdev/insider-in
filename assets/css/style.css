@@ -188,6 +188,12 @@ h1, h2, h3, h4 { margin: 0; font-weight: 500; letter-spacing: -0.025em; line-hei
   transition: background 0.2s;
 }
 .nav a:hover { background: rgba(255, 255, 255, 0.16); }
+.nav a, .logo__text { white-space: nowrap; }
+/* Écrans moyens : le lien « Réserver » du menu remplace le bouton pour garder le menu sur une ligne */
+@media (max-width: 1200px) and (min-width: 901px) {
+  .header-actions .btn { display: none; }
+  .nav a { padding: 9px 12px; }
+}
 .nav a[aria-current="page"] { background: rgba(255, 255, 255, 0.2); }
 .header-actions { display: flex; align-items: center; gap: 10px; }
 .lang {
@@ -916,6 +922,74 @@ section[id] { scroll-margin-top: 24px; }
 }
 @media (max-width: 600px) {
   .tickets__groups { grid-template-columns: 1fr; }
+}
+
+/* Page Réserver : catalogue de prestations */
+.offer-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 26px;
+  height: 22px;
+  padding: 0 7px;
+  margin-inline-start: 8px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 600;
+  vertical-align: middle;
+}
+.offer-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 28px; }
+.fair.offer { display: block; padding: 0; }
+.offer__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 0;
+  font-size: 15.5px;
+  font-weight: 500;
+}
+.offer__cta {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.offer__link:hover .offer__cta,
+.offer__link:focus-visible .offer__cta { background: var(--ink); color: var(--white); border-color: var(--ink); }
+
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.step { display: flex; gap: 16px; align-items: flex-start; background: var(--white); border-radius: var(--r-md); padding: 24px; }
+.step__num {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--white);
+  display: grid;
+  place-items: center;
+  font-weight: 600;
+}
+.step h3 { font-size: 18px; margin-bottom: 6px; }
+.step p { margin: 0; font-size: 14.5px; color: var(--ink-soft); }
+.steps__policy { margin: 24px 0 0; font-size: 14px; color: var(--ink-soft); }
+
+@media (max-width: 1100px) {
+  .offer-list { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 900px) {
+  .steps { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .offer-list { grid-template-columns: 1fr; }
 }
 
 /* Salons 2027 */

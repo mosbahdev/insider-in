@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book tickets and tours in Paris — insider in</title>
+  <meta name="description" content="Museums, cruises, cabarets, day trips, airport transfers: send your booking request to our concierge.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css?v=10">
+  <link rel="icon" href="../assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="fr" href="../reserver.html">
+  <link rel="alternate" hreflang="en" href="reserver.html">
+  <link rel="alternate" hreflang="ar" href="../ar/reserver.html">
+</head>
+<body>
+
+  <!-- ============ HERO ============ -->
+  <div class="hero-shell">
+    <section class="hero hero--page">
+      <img class="hero__img"
+           src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=2400&q=80"
+           alt="The Pont Alexandre III lit up at nightfall">
+
+      <header class="site-header">
+        <div class="wrap">
+          <a href="index.html" class="logo" aria-label="insider in Paris, home">
+            <svg class="logo__mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="15"/><path d="M11 3.6V6M10.5 6H11.5M10.6 6C10.6 13 10 19.5 7.6 24.6M11.4 6C11.4 13 12 19.5 14.4 24.6M9.8 15.4H12.2M8.9 20.2H13.1M9.3 24.6Q11 21.4 12.7 24.6M17.6 24.6V15.6M17.6 18.6C17.6 16.6 19 15.4 20.8 15.4C22.7 15.4 24 16.7 24 18.9V24.6"/></svg>
+            <span class="logo__text">insider in<small>Paris</small></span>
+          </a>
+          <nav class="nav" id="nav" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="restaurants.html">Restaurants</a>
+            <a href="hotels.html">Hotels</a>
+            <a href="activites.html">Things to do</a>
+            <a href="a-visiter.html">Sights</a>
+            <a href="reserver.html" aria-current="page">Book</a>
+          </nav>
+          <div class="header-actions">
+            <nav class="lang" aria-label="Language"><a href="../reserver.html" lang="fr" hreflang="fr">FR</a><a href="reserver.html" lang="en" aria-current="true">EN</a><a href="../ar/reserver.html" lang="ar" hreflang="ar">ع</a></nav>
+            <a href="index.html#contact" class="btn btn--light btn--sm">Plan my trip</a>
+            <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+              <span></span><span></span><span></span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="hero__body">
+        <div class="wrap">
+          <div class="hero__text">
+            <nav class="crumbs" aria-label="Breadcrumb">
+              <a href="index.html">Home</a>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">Book</span>
+            </nav>
+            <h1>Book your Paris experiences with us</h1>
+            <p class="hero__lead">Museums, cruises, cabarets, day trips or airport transfers: pick what you fancy and we'll take care of the booking.</p>
+            <div class="hero__actions">
+              <a href="#prestations" class="btn btn--light">See what we offer</a>
+              <a href="#comment" class="hero__link">How it works
+                <svg class="flip" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <main>
+
+    <!-- ============ PRESTATIONS ============ -->
+    <section class="section" id="prestations">
+      <div class="wrap">
+        <div class="head reveal">
+          <h2 class="h2">Everything we can book for you.</h2>
+          <p class="muted head__note">Click an experience to send us a request. We check availability and confirm the price before booking anything.</p>
+        </div>
+
+        <div class="tabs" role="group" aria-label="Filter by category">
+          <button class="tab" data-cat="all" aria-pressed="true">All</button>
+          <button class="tab" data-cat="musees" aria-pressed="false">Museums & landmarks</button>
+          <button class="tab" data-cat="croisieres" aria-pressed="false">Cruises</button>
+          <button class="tab" data-cat="transport" aria-pressed="false">Bus & bike</button>
+          <button class="tab" data-cat="guidees" aria-pressed="false">Guided tours</button>
+          <button class="tab" data-cat="excursions" aria-pressed="false">Day trips</button>
+          <button class="tab" data-cat="shows" aria-pressed="false">Cabarets & dining</button>
+          <button class="tab" data-cat="parcs" aria-pressed="false">Parks & zoos</button>
+          <button class="tab" data-cat="aeroport" aria-pressed="false">Airport</button>
+          <button class="tab" data-cat="services" aria-pressed="false">Services</button>
+        </div>
+        <p class="fair-count"><strong id="fair-count">64</strong> experiences</p>
+
+        <div class="fair-months">
+          <section class="fair-month reveal" aria-labelledby="cat-musees">
+            <h3 class="fair-month__title" id="cat-musees">Museums & landmarks <span class="offer-count">19</span></h3>
+            <ul class="offer-list">
+<li class="fair offer" data-cat="musees">
+  <a class="offer__link" href="index.html?offre=Louvre%20Museum#contact" data-offre="Musée du Louvre">
+    <span class="offer__name"><bdi>Louvre Museum</bdi></span>
+    <span class="offer__cta">Request <svg class="flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+</li>
+<li class="fair offer" data-cat="musees">
+  <a class="offer__link" href="index.html?offre=Eiffel%20Tower#contact" data-offre="Tour Eiffel">
+    <span class="offer__name"><bdi>Eiffel Tower</bdi></span>
+    <span class="offer__cta">Request <svg class="flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+</li>
+<li class="fair offer" data-cat="musees">
+  <a class="offer__link" href="index.html?offre=Notre-Dame%20de%20Paris#contact" data-offre="Notre-Dame de Paris">
+    <span class="offer__name"><bdi>Notre-Dame de Paris</bdi></span>
+    <span class="offer__cta">Request <svg class="flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+</li>
+<li class="fair offer" data-cat="musees">
+  <a class="offer__link" href="index.html?offre=Sainte-Chapelle%20%26%20Conciergerie#contact" data-offre="Sainte-Chapelle &amp; Conciergerie">
+    <span class="offer__name"><bdi>Sainte-Chapelle &amp; Conciergerie</bdi></span>
+    <span class="offer__cta">Request <svg class="flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+</li>
+<li class="fair offer" data-cat="musees">
+  <a class="offer__link" href="index.html?offre=Mus%C3%A9e%20d%27Orsay%20%26%20Mus%C3%A9e%20de%20l%27Orangerie#contact" data-offre="Musée d'Orsay &amp; musée de l'Orangerie">
+    <span class="offer__name"><bdi>Musée d'Orsay &amp; Musée de l'Orangerie</bdi></span>
+    <span class="offer__cta">Request <svg class="flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+</li>
+<li class="fair offer" data-cat="musees">
+  <a class="offer__link" href="index.html?offre=Palais%20Garnier%20opera%20house#contact" data-offre="Opéra Garnier">
+    <span class="offer__name"><bdi>Palais Garnier opera house</bdi></span>
+    <span class="offer__cta">Request <svg class="flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+</li>
+<li class="fair offer" data-cat="musees">
+  <a class="offer__link" href="index.html?offre=Palace%20of%20Versailles#contact" data-offre="Château de Versailles">
+    <span class="offer__name"><bdi>Palace of Versailles</bdi></span>
+    <span class="offer__cta">Request <svg class="flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+</li>
+<li class="fair offer" data-cat="musees">
+  <a class="offer__link" href="index.html?offre=H%C3%B4tel%20de%20la%20Marine#contact" data-offre="Hôtel de la Marine">
+    <span class="offer__name"><bdi>Hôtel de la Marine</bdi></span>
+    <span class="offer__cta">Request <svg class="flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+</li>
+<li class="fair offer" data-cat="musees">
+  <a class="offer__link" href="index.html?offre=Paris%20Catacombs#contact" data-offre="Catacombes de Paris">
+    <span class="offer__name"><bdi>Paris Catacombs</bdi></span>
+    <span class="offer__cta">Request <svg class="flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+</li>
+<li class="fair offer" data-cat="musees">
+  <a class="offer__link" href="index.html?offre=Fondation%20Louis%20Vuitton#contact" data-offre="Fondation Louis Vuitton">
+    <span class="offer__name"><bdi>Fondation Louis Vuitton</bdi></span>
+    <span class="offer__cta">Request <svg class="flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+</li>
+<li class="fair offer" data-cat="musees">
+  <a class="offer__link" href="index.html?offre=Bourse%20de%20Commerce%20%E2%80%93%20Pinault%20Collection#contact" data-offre="Bourse de Commerce – Pinault Collection">
+    <span class="offer__name"><bdi>Bourse de Commerce – Pinault Collection</bdi></span>
+    <span class="offer__cta">Request <svg class="flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+</li>
+<li class="fair offer" data-cat="musees">
+  <a class="offer__link" href="index.html?offre=Grand%20Palais#contact" data-offre="Grand Palais">
+    <span class="offer__name"><bdi>Grand Palais</bdi></span>
+    <span class="offer__cta">Request <svg class="flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+</li>
+<li class="fair offer" data-cat="musees">
+  <a class="offer__link" href="index.html?offre=Atelier%20des%20Lumi%C3%A8res#contact" data-offre="Atelier des Lumières">
+    <span class="offer__name"><bdi>Atelier des Lumières</bdi></span>
+    <span class="offer__cta">Request <svg class="flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+</li>
+<li class="fair offer" data-cat="musees">
+  <a class="offer__link" href="index.html?offre=Galerie%20Dior#contact" data-offre="Galerie Dior">
+    <span class="offer__name"><bdi>Galerie Dior</bdi></span>
+    <span class="offer__cta">Request <svg class="flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+</li>
+<li class="fair offer" data-cat="musees">
+  <a class="offer__link" href="index.html?offre=Maison%20Gainsbourg#contact" data-offre="Maison Gainsbourg">
+    <span class="offer__name"><bdi>Maison Gainsbourg</bdi></span>
+    <span class="offer__cta">Request <svg class="flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+</li>
+<li class="fair offer" data-cat="musees">
+  <a class="offer__link" href="index.html?offre=National%20Museum%20of%20Natural%20History#contact" data-offre="Muséum national d'Histoire naturelle">
+    <span class="offer__name"><bdi>National Museum of Natural History</bdi></span>
+    <span class="offer__cta">Request <svg class="flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+</li>
+<li class="fair offer" data-cat="musees">
+  <a class="offer__link" href="index.html?offre=Cit%C3%A9%20des%20sciences%20%26%20Cit%C3%A9%20de%20l%27architecture#contact" data-offre="Cité des sciences &amp; Cité de l'architecture">
+    <span class="offer__name"><bdi>Cité des sciences &amp; Cité de l'architecture</bdi></span>
+    <span class="offer__cta">Request <svg class="flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+</li>
+<li class="fair offer" data-cat="musees">
+  <a class="offer__link" href="index.html?offre=Ch%C3%A2teaux%20around%20Paris#contact" data-offre="Châteaux autour de Paris">
+    <span class="offer__name"><bdi>Châteaux around Paris</bdi></span>
+    <span class="offer__cta">Request <svg class="flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+</li>
+<li class="fair offer" data-cat="musees">
+  <a class="offer__link" href="index.html?offre=Paris%20Museum%20Pass#contact" data-offre="Paris Museum Pass">
+    <span class="offer__name"><bdi>Paris Museum Pass</bdi></span>
+    <span class="offer__cta">Request <svg class="flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+</li>
+            </ul>
+          </section>
+          <section class="fair-month reveal" aria-labelledby="cat-croisieres">
+            <h3 class="fair-month__title" id="cat-croisieres">Cruises <span class="offer-count">10</span></h3>
+            <ul class="offer-list">
+<li class="fair offer" data-cat="croisieres">
+  <a class="offer__link" href="index.html?offre=Bateaux-Mouches#contact" data-offre="Bateaux-Mouches">
+    <span class="offer__name"><bdi>Bateaux-Mouches</bdi></span>
+    <span class="offer__cta">Request <svg class="flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+</li>
+<li class="fair offer" data-cat="croisieres">
+  <a class="offer__link" href="index.html?offre=Bateaux%20Parisiens#contact" data-offre="Bateaux Parisiens">
+    <span class="offer__name"><bdi>Bateaux Parisiens</bdi></span>
+    <span class="offer__cta">Request <svg class="flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+</li>
+<li class="fair offer" data-cat="croisieres">
+  <a class="offer__link" href="index.html?offre=Vedettes%20de%20Paris#contact" data-offre="Vedettes de Paris">
+    <span class="offer__name"><bdi>Vedettes de Paris</bdi></span>
+    <span class="offer__cta">Request <svg class="flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+</li>
+<li class="fair offer" data-cat="croisieres">
+  <a class="offer__link" href="index.html?offre=Batobus%20%28hop-on%20hop-off%20boat%29#contact" data-offre="Batobus">
+    <span class="offer__name"><bdi>Batobus (hop-on hop-off boat)</bdi></span>
+    <span class="offer__cta">Request <svg class="flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+</li>
+<li class="fair offer" data-cat="croisieres">
+  <a class="offer__link" href="index.html?offre=Paris%20Seine#contact" data-offre="Paris Seine">
+    <span class="offer__name"><bdi>Paris Seine</bdi></span>
+    <span class="offer__cta">Request <svg class="flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+</li>
+<li class="fair offer" data-cat="croisieres">
+  <a class="offer__link" href="index.html?offre=Diamant%20Bleu#contact" data-offre="Diamant Bleu">
+    <span class="offer__name"><bdi>Diamant Bleu</bdi></span>
+    <span class="offer__cta">Request <svg class="flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+</li>
+<li class="fair offer" data-cat="croisieres">
+  <a class="offer__link" href="index.html?offre=Maxim%27s%20dinner%20cruise#contact" data-offre="Maxim's – dîner-croisière">
+    <span class="offer__name"><bdi>Maxim's dinner cruise</bdi></span>
+    <span class="offer__cta">Request <svg class="flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+</li>
+<li class="fair offer" data-cat="croisieres">
+  <a class="offer__link" href="index.html?offre=Ducasse%20sur%20Seine#contact" data-offre="Ducasse sur Seine">
+    <span class="offer__name"><bdi>Ducasse sur Seine</bdi></span>
+    <span class="offer__cta">Request <svg class="flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+</li>
+<li class="fair offer" data-cat="croisieres">
+  <a class="offer__link" href="index.html?offre=Trattoria%20en%20Seine#contact" data-offre="Trattoria en Seine">
+    <span class="offer__name"><bdi>Trattoria en Seine</bdi></span>
+    <span class="offer__cta">Request <svg class="flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+</li>
+<li class="fair offer" data-cat="croisieres">
+  <a class="offer__link" href="index.html?offre=Private%20cruises#contact" data-offre="Croisières privées">
+    <span class="offer__name"><bdi>Private cruises</bdi></span>
+    <span class="offer__cta">Request <svg class="flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+</li>
+            </ul>
+          </section>
+          <section class="fair-month reveal" aria-labelledby="cat-transport">
+            <h3 class="fair-month__title" id="cat-transport">Bus & bike <span class="offer-count">7</span></h3>
+            <ul class="offer-list">
+<li class="fair offer" data-cat="transport">
+  <a class="offer__link" href="index.html?offre=Tootbus#contact" data-offre="Tootbus">
+    <span class="offer__name"><bdi>Tootbus</bdi></span>
+    <span class="offer__cta">Request <svg class="flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+</li>
+<li class="fair offer" data-cat="transport">
+  <a class="offer__link" href="index.html?offre=Big%20Bus#contact" data-offre="Big Bus">
+    <span class="offer__name"><bdi>Big Bus</bdi></span>
+    <span class="offer__cta">Request <svg class="flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+</li>
+<li class="fair offer" data-cat="transport">
+  <a class="offer__link" href="index.html?offre=Turtle%20%E2%80%93%20pedicab%20rides#contact" data-offre="Turtle – balades en vélo-cab">
+    <span class="offer__name"><bdi>Turtle – pedicab rides</bdi></span>
+    <span class="offer__cta">Request <svg class="flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+</li>
+<li class="fair offer" data-cat="transport">
+  <a class="offer__link" href="index.html?offre=Bike%20tour#contact" data-offre="Visite à vélo">
+    <span class="offer__name"><bdi>Bike tour</bdi></span>
+    <span class="offer__cta">Request <svg class="flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+</li>
+<li class="fair offer" data-cat="transport">
+  <a class="offer__link" href="index.html?offre=E-bike%20tour#contact" data-offre="Visite à vélo électrique">
+    <span class="offer__name"><bdi>E-bike tour</bdi></span>
+    <span class="offer__cta">Request <svg class="flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+</li>
+<li class="fair offer" data-cat="transport">
+  <a class="offer__link" href="index.html?offre=Sidecar%20tour#contact" data-offre="Visite en side-car">
+    <span class="offer__name"><bdi>Sidecar tour</bdi></span>
+    <span class="offer__cta">Request <svg class="flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+</li>
+<li class="fair offer" data-cat="transport">
+  <a class="offer__link" href="index.html?offre=Dolce%20Via%20%E2%80%93%20bike%20rental#contact" data-offre="Dolce Via – location de vélos">
+    <span class="offer__name"><bdi>Dolce Via – bike rental</bdi></span>
+    <span class="offer__cta">Request <svg class="flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+</li>
+            </ul>
+          </section>
+          <section class="fair-month reveal" aria-labelledby="cat-guidees">
+            <h3 class="fair-month__title" id="cat-guidees">Guided tours <span class="offer-count">3</span></h3>
+            <ul class="offer-list">
+<li class="fair offer" data-cat="guidees">
+  <a class="offer__link" href="index.html?offre=Neighbourhood%20tour#contact" data-offre="Visite d'un quartier">
+    <span class="offer__name"><bdi>Neighbourhood tour</bdi></span>
+    <span class="offer__cta">Request <svg class="flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+</li>
+<li class="fair offer" data-cat="guidees">
+  <a class="offer__link" href="index.html?offre=History%20%26%20art%20tour#contact" data-offre="Visite histoire &amp; art">
+    <span class="offer__name"><bdi>History &amp; art tour</bdi></span>
+    <span class="offer__cta">Request <svg class="flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+</li>
+<li class="fair offer" data-cat="guidees">
+  <a class="offer__link" href="index.html?offre=Food%20tour#contact" data-offre="Visite gourmande">
+    <span class="offer__name"><bdi>Food tour</bdi></span>
+    <span class="offer__cta">Request <svg class="flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+</li>
+            </ul>
+          </section>
+          <section class="fair-month reveal" aria-labelledby="cat-excursions">
+            <h3 class="fair-month__title" id="cat-excursions">Day trips <span class="offer-count">7</span></h3>
+            <ul class="offer-list">
+<li class="fair offer" data-cat="excursions">
+  <a class="offer__link" href="index.html?offre=Versailles#contact" data-offre="Versailles">
+    <span class="offer__name"><bdi>Versailles</bdi></span>
+    <span class="offer__cta">Request <svg class="flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+</li>
+<li class="fair offer" data-cat="excursions">
+  <a class="offer__link" href="index.html?offre=Giverny#contact" data-offre="Giverny">
+    <span class="offer__name"><bdi>Giverny</bdi></span>
+    <span class="offer__cta">Request <svg class="flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+</li>
+<li class="fair offer" data-cat="excursions">
+  <a class="offer__link" href="index.html?offre=Loire%20Valley%20ch%C3%A2teaux#contact" data-offre="Châteaux de la Loire">
+    <span class="offer__name"><bdi>Loire Valley châteaux</bdi></span>
+    <span class="offer__cta">Request <svg class="flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+</li>
+<li class="fair offer" data-cat="excursions">
+  <a class="offer__link" href="index.html?offre=Mont-Saint-Michel#contact" data-offre="Mont-Saint-Michel">
+    <span class="offer__name"><bdi>Mont-Saint-Michel</bdi></span>
+    <span class="offer__cta">Request <svg class="flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+</li>
+<li class="fair offer" data-cat="excursions">
+  <a class="offer__link" href="index.html?offre=Normandy#contact" data-offre="Normandie">
+    <span class="offer__name"><bdi>Normandy</bdi></span>
+    <span class="offer__cta">Request <svg class="flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+</li>
+<li class="fair offer" data-cat="excursions">
+  <a class="offer__link" href="index.html?offre=Bruges#contact" data-offre="Bruges">
+    <span class="offer__name"><bdi>Bruges</bdi></span>
+    <span class="offer__cta">Request <svg class="flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+</li>
+<li class="fair offer" data-cat="excursions">
+  <a class="offer__link" href="index.html?offre=Wineday%20Tours%20%E2%80%93%20vineyard%20trips#contact" data-offre="Wineday Tours – escapades dans les vignobles">
+    <span class="offer__name"><bdi>Wineday Tours – vineyard trips</bdi></span>
+    <span class="offer__cta">Request <svg class="flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+</li>
+            </ul>
+          </section>
+          <section class="fair-month reveal" aria-labelledby="cat-shows">
+            <h3 class="fair-month__title" id="cat-shows">Cabarets & dining <span class="offer-count">6</span></h3>
+            <ul class="offer-list">
+<li class="fair offer" data-cat="shows">
+  <a class="offer__link" href="index.html?offre=Moulin%20Rouge#contact" data-offre="Moulin Rouge">
+    <span class="offer__name"><bdi>Moulin Rouge</bdi></span>
+    <span class="offer__cta">Request <svg class="flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+</li>
+<li class="fair offer" data-cat="shows">
+  <a class="offer__link" href="index.html?offre=Crazy%20Horse#contact" data-offre="Crazy Horse">
+    <span class="offer__name"><bdi>Crazy Horse</bdi></span>
+    <span class="offer__cta">Request <svg class="flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+</li>
+<li class="fair offer" data-cat="shows">
+  <a class="offer__link" href="index.html?offre=Paradis%20Latin#contact" data-offre="Paradis Latin">
+    <span class="offer__name"><bdi>Paradis Latin</bdi></span>
+    <span class="offer__cta">Request <svg class="flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+</li>
+<li class="fair offer" data-cat="shows">
+  <a class="offer__link" href="index.html?offre=Madame%20Brasserie%20%28Eiffel%20Tower%29#contact" data-offre="Madame Brasserie (tour Eiffel)">
+    <span class="offer__name"><bdi>Madame Brasserie (Eiffel Tower)</bdi></span>
+    <span class="offer__cta">Request <svg class="flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+</li>
+<li class="fair offer" data-cat="shows">
+  <a class="offer__link" href="index.html?offre=Bus%20Toqu%C3%A9%20%E2%80%93%20Champs-%C3%89lys%C3%A9es#contact" data-offre="Bus Toqué – Champs-Élysées">
+    <span class="offer__name"><bdi>Bus Toqué – Champs-Élysées</bdi></span>
+    <span class="offer__cta">Request <svg class="flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+</li>
+<li class="fair offer" data-cat="shows">
+  <a class="offer__link" href="index.html?offre=Bus%20Toqu%C3%A9%20%E2%80%93%20Saint-Germain#contact" data-offre="Bus Toqué – Saint-Germain">
+    <span class="offer__name"><bdi>Bus Toqué – Saint-Germain</bdi></span>
+    <span class="offer__cta">Request <svg class="flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+</li>
+            </ul>
+          </section>
+          <section class="fair-month reveal" aria-labelledby="cat-parcs">
+            <h3 class="fair-month__title" id="cat-parcs">Parks & zoos <span class="offer-count">3</span></h3>
+            <ul class="offer-list">
+<li class="fair offer" data-cat="parcs">
+  <a class="offer__link" href="index.html?offre=Disneyland%20Paris#contact" data-offre="Disneyland Paris">
+    <span class="offer__name"><bdi>Disneyland Paris</bdi></span>
+    <span class="offer__cta">Request <svg class="flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+</li>
+<li class="fair offer" data-cat="parcs">
+  <a class="offer__link" href="index.html?offre=Paris%20Zoological%20Park#contact" data-offre="Parc zoologique de Paris">
+    <span class="offer__name"><bdi>Paris Zoological Park</bdi></span>
+    <span class="offer__cta">Request <svg class="flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+</li>
+<li class="fair offer" data-cat="parcs">
+  <a class="offer__link" href="index.html?offre=La%20M%C3%A9nagerie%20%E2%80%93%20Jardin%20des%20Plantes%20zoo#contact" data-offre="La Ménagerie – zoo du Jardin des Plantes">
+    <span class="offer__name"><bdi>La Ménagerie – Jardin des Plantes zoo</bdi></span>
+    <span class="offer__cta">Request <svg class="flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+</li>
+            </ul>
+          </section>
+          <section class="fair-month reveal" aria-labelledby="cat-aeroport">
+            <h3 class="fair-month__title" id="cat-aeroport">Airport <span class="offer-count">3</span></h3>
+            <ul class="offer-list">
+<li class="fair offer" data-cat="aeroport">
+  <a class="offer__link" href="index.html?offre=VIP%20welcome%20at%20CDG%20airport#contact" data-offre="Accueil VIP à l'aéroport CDG">
+    <span class="offer__name"><bdi>VIP welcome at CDG airport</bdi></span>
+    <span class="offer__cta">Request <svg class="flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+</li>
+<li class="fair offer" data-cat="aeroport">
+  <a class="offer__link" href="index.html?offre=CDG%20airport%20transfer#contact" data-offre="Transfert aéroport CDG">
+    <span class="offer__name"><bdi>CDG airport transfer</bdi></span>
+    <span class="offer__cta">Request <svg class="flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+</li>
+<li class="fair offer" data-cat="aeroport">
+  <a class="offer__link" href="index.html?offre=Orly%20airport%20transfer#contact" data-offre="Transfert aéroport Orly">
+    <span class="offer__name"><bdi>Orly airport transfer</bdi></span>
+    <span class="offer__cta">Request <svg class="flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+</li>
+            </ul>
+          </section>
+          <section class="fair-month reveal" aria-labelledby="cat-services">
+            <h3 class="fair-month__title" id="cat-services">Services <span class="offer-count">6</span></h3>
+            <ul class="offer-list">
+<li class="fair offer" data-cat="services">
+  <a class="offer__link" href="index.html?offre=Car%20with%20driver#contact" data-offre="Voiture avec chauffeur">
+    <span class="offer__name"><bdi>Car with driver</bdi></span>
+    <span class="offer__cta">Request <svg class="flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+</li>
+<li class="fair offer" data-cat="services">
+  <a class="offer__link" href="index.html?offre=Turtle%20%E2%80%93%20pedicab%20transfers#contact" data-offre="Turtle – trajets en vélo-cab">
+    <span class="offer__name"><bdi>Turtle – pedicab transfers</bdi></span>
+    <span class="offer__cta">Request <svg class="flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+</li>
+<li class="fair offer" data-cat="services">
+  <a class="offer__link" href="index.html?offre=Photo%20shoot#contact" data-offre="Séance photo">
+    <span class="offer__name"><bdi>Photo shoot</bdi></span>
+    <span class="offer__cta">Request <svg class="flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+</li>
+<li class="fair offer" data-cat="services">
+  <a class="offer__link" href="index.html?offre=Babysitting#contact" data-offre="Babysitting">
+    <span class="offer__name"><bdi>Babysitting</bdi></span>
+    <span class="offer__cta">Request <svg class="flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+</li>
+<li class="fair offer" data-cat="services">
+  <a class="offer__link" href="index.html?offre=SIM%20card#contact" data-offre="Carte SIM">
+    <span class="offer__name"><bdi>SIM card</bdi></span>
+    <span class="offer__cta">Request <svg class="flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+</li>
+<li class="fair offer" data-cat="services">
+  <a class="offer__link" href="index.html?offre=Tailor-made%20request#contact" data-offre="Prestation sur mesure">
+    <span class="offer__name"><bdi>Tailor-made request</bdi></span>
+    <span class="offer__cta">Request <svg class="flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+</li>
+            </ul>
+          </section>
+        </div>
+
+        <div class="empty" id="empty" hidden>
+          <p>Nothing in this category.</p>
+          <button class="btn btn--outline btn--sm" id="reset-filters">Show everything</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ COMMENT ÇA MARCHE ============ -->
+    <section class="section stories-bg" id="comment">
+      <div class="wrap">
+        <div class="head reveal">
+          <h2 class="h2">How does it work?</h2>
+        </div>
+        <ol class="steps reveal">
+          <li class="step"><span class="step__num">1</span><div><h3>Choose</h3><p>Click the experience you like: your request is prepared automatically.</p></div></li>
+          <li class="step"><span class="step__num">2</span><div><h3>Send your request</h3><p>Add your dates and the number of people in the contact form.</p></div></li>
+          <li class="step"><span class="step__num">3</span><div><h3>Get confirmation</h3><p>We check availability and confirm the price before booking.</p></div></li>
+        </ol>
+        <p class="steps__policy reveal">Once booked, tickets can't be exchanged or refunded. Please double-check your dates before confirming.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer" style="padding-top: 0;">
+    <div class="wrap footer-top">
+      <div>
+        <a href="index.html" class="logo" aria-label="insider in Paris, home"><svg class="logo__mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="15"/><path d="M11 3.6V6M10.5 6H11.5M10.6 6C10.6 13 10 19.5 7.6 24.6M11.4 6C11.4 13 12 19.5 14.4 24.6M9.8 15.4H12.2M8.9 20.2H13.1M9.3 24.6Q11 21.4 12.7 24.6M17.6 24.6V15.6M17.6 18.6C17.6 16.6 19 15.4 20.8 15.4C22.7 15.4 24 16.7 24 18.9V24.6"/></svg><span class="logo__text">insider in<small>Paris</small></span></a>
+        <p>Paris, from the inside. The guide for travellers who want to live the city like the people who live here.</p>
+      </div>
+      <div>
+        <h4>The guide</h4>
+        <ul>
+          <li><a href="restaurants.html">Restaurants</a></li>
+          <li><a href="hotels.html">Hotels</a></li>
+          <li><a href="activites.html">Things to do</a></li>
+          <li><a href="a-visiter.html">Sights</a></li>
+          <li><a href="reserver.html">Book</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="index.html#quartiers">Neighbourhoods</a></li>
+          <li><a href="index.html#histoires">Travel notes</a></li>
+          <li><a href="index.html#contact">Tailor-made trip</a></li>
+          <li><a href="salons.html">Fairs 2027</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>moussaa's world</li>
+          <li><a href="index.html#contact">Write to us</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-art">
+      <img src="https://images.unsplash.com/photo-1431274172761-fca41d930114?auto=format&fit=crop&w=2400&q=80" alt="" loading="lazy">
+      <div class="footer-legal">
+        <span>© <span data-year>2026</span> insider in · moussaa's world</span>
+        <span>Photos: <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></span>
+      </div>
+      <div class="wordmark" aria-hidden="true">insider in</div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js?v=10"></script>
+</body>
+</html>
