@@ -1,0 +1,12 @@
+<svg viewBox="0 0 230 72" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="insider in">
+    <text x="0" y="30" fill="#111111" font-family="Inter, Helvetica, Arial, sans-serif" font-size="32" font-weight="600" letter-spacing="-1.2">insider in</text>
+    <g fill="none" stroke="#111111" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M1 66H128"></path>
+      <path d="M6 66V57L10 53H22L26 57V66M10 60H12M16 60H18M22 60H22.5"></path>
+      <path d="M44 38V42M43 42H45M43.3 42C43.3 50 42 58 37.5 66M44.7 42C44.7 50 46 58 50.5 66M42 52H46M40 59.5H48M39.6 66Q44 60 48.4 66"></path>
+      <path d="M60 66V58L63 55H77L80 58V66M63 61H65M69 61H71M75 61H77"></path>
+      <path d="M88 66V57H104V66M89.5 57Q96 45 102.5 57M96 49.5V45M85 66V60H88M104 60H107V66"></path>
+      <path d="M112 66V55H120V66M120 59H124V66M116 55V51"></path>
+    </g>
+    <text x="136" y="70" fill="#111111" font-family="Inter, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" letter-spacing="4.5" data-city="upper">PARIS</text>
+  </svg>

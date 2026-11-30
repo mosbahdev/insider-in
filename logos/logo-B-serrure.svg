@@ -1,0 +1,7 @@
+<svg viewBox="0 0 250 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="insider in">
+    <circle cx="32" cy="32" r="30" fill="none" stroke="#111111" stroke-width="1.5"></circle>
+    <path d="M32 18.5A7.5 7.5 0 0 1 36.3 32.2L38.6 46H25.4L27.7 32.2A7.5 7.5 0 0 1 32 18.5Z" fill="#111111"></path>
+    <text x="78" y="33" fill="#111111" font-family="Fraunces, Georgia, serif" font-size="32" font-weight="300" letter-spacing="-0.6">insider in</text>
+    <line x1="79" y1="49.5" x2="95" y2="49.5" stroke="#111111" stroke-width="1"></line>
+    <text x="101" y="54" fill="#111111" font-family="Fraunces, Georgia, serif" font-size="17" font-style="italic" font-weight="400" data-city="as-is">Paris</text>
+  </svg>

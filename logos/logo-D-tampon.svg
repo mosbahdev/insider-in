@@ -1,0 +1,22 @@
+<svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="insider in">
+    <defs>
+      <path id="arcTop-12" d="M20 80A60 60 0 0 1 140 80"></path>
+      <path id="arcBot-12" d="M10 80A70 70 0 0 0 150 80"></path>
+    </defs>
+    <circle cx="80" cy="80" r="77" fill="none" stroke="#111111" stroke-width="2"></circle>
+    <circle cx="80" cy="80" r="51" fill="none" stroke="#111111" stroke-width="1"></circle>
+    <text fill="#111111" font-family="Inter, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" letter-spacing="3.2">
+      <textPath href="#arcTop-12" startOffset="50%" text-anchor="middle">INSIDER IN</textPath>
+    </text>
+    <text fill="#111111" font-family="Inter, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500" letter-spacing="4">
+      <textPath href="#arcBot-12" startOffset="50%" text-anchor="middle" data-city="upper">PARIS</textPath>
+    </text>
+    <circle cx="15.5" cy="80" r="2.4" fill="#111111"></circle>
+    <circle cx="144.5" cy="80" r="2.4" fill="#111111"></circle>
+    <g fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M80 47V54M78 54H82"></path>
+      <path d="M78.6 54C78.6 70 77 89 68.5 108M81.4 54C81.4 70 83 89 91.5 108"></path>
+      <path d="M76.6 76H83.4M73 93H87"></path>
+      <path d="M71.5 108Q80 96 88.5 108"></path>
+    </g>
+  </svg>
