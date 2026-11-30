@@ -1009,7 +1009,7 @@ section[id] { scroll-margin-top: 24px; }
   display: grid;
   grid-template-columns: 92px 1fr auto;
   gap: 16px;
-  align-items: center;
+  align-items: start;
   padding: 16px 0;
   border-bottom: 1px solid var(--line);
 }
@@ -1040,6 +1040,48 @@ section[id] { scroll-margin-top: 24px; }
   white-space: nowrap;
 }
 .fair-source { margin: 40px 0 0; font-size: 13px; color: var(--ink-soft); }
+
+/* Article dépliable de chaque salon */
+.fair-article { margin-top: 8px; }
+.fair-article summary {
+  list-style: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 1px;
+}
+.fair-article summary::-webkit-details-marker { display: none; }
+.fair-article summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 0.2s;
+}
+.fair-article[open] summary::after { transform: translateY(1px) rotate(-135deg); }
+.fair-article summary:hover { border-color: var(--ink); }
+.fair-article__inner { margin-top: 14px; display: grid; gap: 14px; }
+.fair-article figure { margin: 0; }
+.fair-article img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--r-sm); }
+.fair-article figcaption { margin-top: 4px; font-size: 11.5px; color: var(--ink-soft); }
+.fair-article p { margin: 0; font-size: 14.5px; line-height: 1.6; }
+.fair-article dl { margin: 0; display: grid; gap: 8px; font-size: 13.5px; }
+.fair-article dl div { display: grid; grid-template-columns: 120px 1fr; gap: 12px; }
+.fair-article dt { color: var(--ink-soft); }
+.fair-article dd { margin: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .fair-article summary::after { transition: none; }
+}
+@media (max-width: 600px) {
+  .fair-article dl div { grid-template-columns: 1fr; gap: 0; }
+}
 .fair-source a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 
 @media (max-width: 1100px) {

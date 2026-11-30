@@ -3,6 +3,27 @@
 # Usage : LANG=en_US.UTF-8 ruby -Eutf-8:utf-8 wp-integration/data/build-salons.rb  (depuis la racine du projet)
 
 require_relative "salons-2027"
+require_relative "salons-articles"
+
+# Libellés des articles dépliables
+ART = {
+  fr: { read: "Lire l'article", dates: "Dates", venue: "Lieu", access: "Accès", prog: "Programme 2027",
+        prog_text: "Le programme détaillé, les tarifs et la billetterie 2027 sont publiés par l'organisateur sur son site officiel.",
+        illus: "Photo d'illustration", tbc_suffix: "(dates exactes à confirmer)" },
+  en: { read: "Read the article", dates: "Dates", venue: "Venue", access: "Getting there", prog: "2027 programme",
+        prog_text: "The detailed 2027 programme, prices and tickets are published by the organiser on its official website.",
+        illus: "Illustrative photo", tbc_suffix: "(exact dates to be confirmed)" },
+  ar: { read: "اقرأ المقال", dates: "التواريخ", venue: "المكان", access: "الوصول", prog: "برنامج 2027",
+        prog_text: "ينشر المنظّم البرنامج المفصّل والأسعار والتذاكر لعام 2027 على موقعه الرسمي.",
+        illus: "صورة توضيحية", tbc_suffix: "(التواريخ الدقيقة تُحدَّد لاحقًا)" },
+}
+LANG_COL = { fr: 1, en: 2, ar: 3 }
+
+def date_text(d, t, a)
+  return "#{t[:months][d - 1].capitalize} 2027 #{a[:tbc_suffix]}" if d.is_a?(Integer)
+  sd, sm, ed, em = d
+  sm == em ? "#{sd}–#{ed} #{t[:months][sm - 1]} 2027" : "#{sd} #{t[:months][sm - 1]} – #{ed} #{t[:months][em - 1]} 2027"
+end
 
 L = {
   fr: {
@@ -136,12 +157,36 @@ L.each do |lang, t|
   months = SALONS_2027.group_by { |s| month_of(s[1]) }.sort.map do |m, list|
     items = list.map do |name, d, venue, cat|
       v = venue ? esc(venue) : t[:venue_tbc]
+      a = ART[lang]
+      photo, *texts = ARTICLES.fetch(name)
+      text = texts[LANG_COL[lang] - 1]
+      access = venue && ACCESS[venue] ? ACCESS[venue][LANG_COL[lang] - 1] : nil
+      access_row = access ? %(<div><dt>#{a[:access]}</dt><dd><bdi>#{esc(access)}</bdi></dd></div>) : ""
+      article = <<~ART.chomp
+                        <details class="fair-article">
+                          <summary>#{a[:read]}</summary>
+                          <div class="fair-article__inner">
+                            <figure>
+                              <img src="https://images.unsplash.com/photo-#{photo}?auto=format&fit=crop&w=900&q=75" alt="" loading="lazy">
+                              <figcaption>#{a[:illus]} · Unsplash</figcaption>
+                            </figure>
+                            <p>#{esc(text)}</p>
+                            <dl>
+                              <div><dt>#{a[:dates]}</dt><dd>#{date_text(d, t, a)}</dd></div>
+                              <div><dt>#{a[:venue]}</dt><dd><bdi>#{v}</bdi></dd></div>
+                              #{access_row}
+                              <div><dt>#{a[:prog]}</dt><dd>#{a[:prog_text]}</dd></div>
+                            </dl>
+                          </div>
+                        </details>
+      ART
       <<~LI.chomp
                     <li class="fair" data-cat="#{cat}">
                       #{date_box(d, t)}
                       <div class="fair__body">
                         <h3><bdi>#{esc(name)}</bdi></h3>
                         <p class="fair__venue">#{PIN}<bdi>#{v}</bdi></p>
+      #{article}
                       </div>
                       <span class="fair__cat">#{t[:cats][cat]}</span>
                     </li>
