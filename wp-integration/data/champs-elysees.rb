@@ -1,0 +1,107 @@
+# Restaurants des Champs-Élysées, un par type de cuisine, ajoutés comme cartes à la page Restaurants (FR, EN, AR).
+# Adresses vérifiées le 5 décembre 2026 (Sortir à Paris, Gault&Millau, Bonjour RATP, Paris Gourmand, Paris Select Book).
+# Textes rédigés par insider in ; photos Unsplash d'ambiance (pas les établissements eux-mêmes).
+# Usage (depuis la racine du projet) : LANG=en_US.UTF-8 ruby -Eutf-8:utf-8 wp-integration/data/champs-elysees.rb
+
+# [slug, nom, type FR/EN/AR, adresse, métro FR/EN/AR, texte FR/EN/AR, puces FR/EN/AR, budget, photo, alt FR/EN/AR]
+RESTOS_CE = [
+  ["mun-champs-elysees", "Mūn", ["Festif", "Festive", "أجواء احتفالية"], "52 avenue des Champs-Élysées, 75008",
+   ["Métro 1 et 9 Franklin D. Roosevelt", "Metro 1 and 9 Franklin D. Roosevelt", "المترو 1 و9 محطة فرانكلين روزفلت"],
+   ["Un rooftop au sommet du 52 avenue des Champs-Élysées : cuisine japonaise contemporaine, vue panoramique et ambiance club en soirée.",
+    "A rooftop at the top of 52 avenue des Champs-Élysées: contemporary Japanese food, panoramic views and a club atmosphere at night.",
+    "سطح مطعم في أعلى 52 جادة الشانزليزيه: مطبخ ياباني معاصر وإطلالة بانورامية وأجواء نادٍ ليلي في المساء."],
+   [["Rooftop", "Vue panoramique", "Soirée"], ["Rooftop", "Panoramic view", "Night out"], ["سطح", "إطلالة بانورامية", "سهرة"]],
+   3, "1485872299829-c673f5194813", ["Amies trinquant avec des cocktails", "Friends toasting with cocktails", "صديقات يرفعن كؤوس الكوكتيل"]],
+  ["al-ajami", "Al Ajami", ["Libanais", "Lebanese", "لبناني"], "8 rue François-Iᵉʳ, 75008",
+   ["Métro 1 et 9 Franklin D. Roosevelt", "Metro 1 and 9 Franklin D. Roosevelt", "المترو 1 و9 محطة فرانكلين روزفلت"],
+   ["Une institution de la cuisine libanaise, tenue par la famille Ajami à deux pas des Champs-Élysées : mezzés, grillades et douceurs orientales.",
+    "A Lebanese institution run by the Ajami family a stone's throw from the Champs-Élysées: mezze, grilled dishes and oriental sweets.",
+    "مؤسسة عريقة للمطبخ اللبناني تديرها عائلة عجمي على بعد خطوات من الشانزليزيه: مازة ومشاوٍ وحلويات شرقية."],
+   [["Mezzés", "Cuisine familiale"], ["Mezze", "Family-run"], ["مازة", "مطبخ عائلي"]],
+   2, "1555939594-58d7cb561ad1", ["Plateau de grillades et de mezzés à partager", "A platter of grilled meats and mezze to share", "طبق مشاوٍ ومازة للمشاركة"]],
+  ["yatai-ramen", "Yatai Ramen", ["Asiatique", "Asian", "آسيوي"], "127 rue du Faubourg-Saint-Honoré, 75008",
+   ["Métro 9 Saint-Philippe-du-Roule", "Metro 9 Saint-Philippe-du-Roule", "المترو 9 محطة سان فيليب دو رول"],
+   ["Un restaurant de ramen japonais à deux pas des Champs-Élysées, pour un bol chaud et généreux sans se ruiner.",
+    "A Japanese ramen restaurant a stone's throw from the Champs-Élysées, for a hearty hot bowl that won't break the bank.",
+    "مطعم رامن ياباني على بعد خطوات من الشانزليزيه، لوعاء ساخن وسخي دون إنفاق كبير."],
+   [["Ramen", "Petit prix"], ["Ramen", "Budget"], ["رامن", "اقتصادي"]],
+   1, "1557872943-16a5ac26437e", ["Bol de ramen avec œuf mollet et porc", "A bowl of ramen with soft-boiled egg and pork", "وعاء رامن مع بيضة ولحم"]],
+  ["terrasse-montaigne", "La Terrasse Montaigne", ["Méditerranéen", "Mediterranean", "متوسطي"], "25 avenue Montaigne, 75008",
+   ["Métro 9 Alma – Marceau", "Metro 9 Alma – Marceau", "المترو 9 محطة ألما – مارسو"],
+   ["Sur l'avenue Montaigne, une terrasse au luxe détendu : cuisine légère d'inspiration italienne et saveurs méditerranéennes, idéale aux beaux jours.",
+    "On avenue Montaigne, a relaxed-luxury terrace: light Italian-inspired cooking and Mediterranean flavours, perfect in fine weather.",
+    "في جادة مونتين، شرفة فاخرة وهادئة: مطبخ خفيف بإلهام إيطالي ونكهات متوسطية، مثالية في الأيام المشمسة."],
+   [["Terrasse", "Saveurs italiennes"], ["Terrace", "Italian flavours"], ["شرفة", "نكهات إيطالية"]],
+   3, "1559339352-11d035aa65de", ["Terrasse de restaurant ensoleillée", "A sunny restaurant terrace", "شرفة مطعم مشمسة"]],
+  ["fouquets", "Le Fouquet's", ["Brasserie mythique", "Iconic brasserie", "براسري أسطورية"], "99 avenue des Champs-Élysées, 75008",
+   ["Métro 1 George V", "Metro 1 George V", "المترو 1 محطة جورج الخامس"],
+   ["La brasserie mythique des Champs-Élysées depuis 1899, avec sa célèbre terrasse rouge face à l'avenue.",
+    "The legendary Champs-Élysées brasserie since 1899, with its famous red terrace facing the avenue.",
+    "البراسري الأسطورية في الشانزليزيه منذ 1899، بشرفتها الحمراء الشهيرة المطلّة على الجادة."],
+   [["Depuis 1899", "Terrasse"], ["Since 1899", "Terrace"], ["منذ 1899", "شرفة"]],
+   3, "1559925393-8be0ec4767c8", ["Terrasse de restaurant dans une rue parisienne", "Restaurant terrace on a Paris street", "شرفة مطعم في شارع باريسي"]],
+  ["l-avenue", "L'Avenue", ["Brasserie chic", "Chic brasserie", "براسري أنيقة"], "41 avenue Montaigne, 75008",
+   ["Métro 1 et 9 Franklin D. Roosevelt", "Metro 1 and 9 Franklin D. Roosevelt", "المترو 1 و9 محطة فرانكلين روزفلت"],
+   ["La brasserie chic de l'avenue Montaigne, rendez-vous du monde de la mode, pour un déjeuner ou un dîner entre deux boutiques.",
+    "The chic brasserie of avenue Montaigne, a favourite with the fashion crowd, for lunch or dinner between boutiques.",
+    "البراسري الأنيقة في جادة مونتين، ملتقى عالم الموضة، لغداء أو عشاء بين متجرين."],
+   [["Mode", "Shopping"], ["Fashion", "Shopping"], ["موضة", "تسوّق"]],
+   3, "1550966871-3ed3cdb5ed0c", ["Salle de restaurant élégante aux nappes blanches", "Elegant dining room with white tablecloths", "قاعة مطعم أنيقة بمفارش بيضاء"]],
+]
+
+T = {
+  "" => { col: 0, tab: "Champs-Élysées", quartier: "Champs-Élysées", ask: "Me conseiller",
+          price: { 1 => "Moins de 25 € / pers.", 2 => "25 à 60 € / pers.", 3 => "Plus de 60 € / pers." } },
+  "en/" => { col: 1, tab: "Champs-Élysées", quartier: "Champs-Élysées", ask: "Advise me",
+          price: { 1 => "Under €25 / person", 2 => "€25 to €60 / person", 3 => "Over €60 / person" } },
+  "ar/" => { col: 2, tab: "الشانزليزيه", quartier: "الشانزليزيه", ask: "انصحني",
+          price: { 1 => "أقل من 25 € / للشخص", 2 => "من 25 إلى 60 € / للشخص", 3 => "أكثر من 60 € / للشخص" } },
+}
+
+PIN = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>'
+METRO = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M8 21l2-4M16 21l-2-4M9 13h.01M15 13h.01M5 9h14"/></svg>'
+
+T.each do |dir, t|
+  f = dir + "restaurants.html"
+  s = File.read(f, encoding: "utf-8")
+  if s.include?('data-cat="champs" data-quartier')
+    puts "#{f}: déjà fait"
+    next
+  end
+  c = t[:col]
+  cards = RESTOS_CE.map do |slug, name, type, addr, metro, text, chips, budget, photo, alt|
+    <<~CARD.chomp
+      <article class="place" data-place="#{slug}" data-cat="champs" data-quartier="#{t[:quartier]}" data-budget="#{budget}">
+                  <div class="place__media">
+                    <img src="https://images.unsplash.com/photo-#{photo}?auto=format&fit=crop&w=800&q=80" alt="#{alt[c]}" loading="lazy">
+                    <span class="pill pill--light">#{type[c]}</span>
+                  </div>
+                  <div class="place__body">
+                    <span class="place__meta">#{c == 2 ? "الدائرة 8" : c == 1 ? "8th arr." : "8ᵉ arr."} · #{t[:quartier]}</span>
+                    <h3><bdi>#{name}</bdi></h3>
+                    <p class="place__line">#{PIN}<bdi>#{addr}</bdi></p>
+                    <p class="place__line">#{METRO}<bdi>#{metro[c]}</bdi></p>
+                    <p>#{text[c]}</p>
+                    <ul class="chips">#{chips[c].map { |x| "<li>#{x}</li>" }.join}</ul>
+                    <div class="place__foot">
+                      <div class="place__price"><strong>#{"€" * budget}</strong><span>#{t[:price][budget]}</span></div>
+                      <a href="index.html#contact" class="btn btn--dark btn--sm">#{t[:ask]}</a>
+                    </div>
+                  </div>
+                </article>
+    CARD
+  end
+
+  # Insère les cartes à la fin de la grille des restaurants
+  empty = s.index('<div class="empty" id="empty"') or abort("#{f}: grille introuvable")
+  last = s.rindex("</article>", empty) or abort("#{f}: dernière carte introuvable")
+  at = last + "</article>".length
+  s.insert(at, "\n\n          " + cards.join("\n\n          "))
+
+  # Onglet « Champs-Élysées » (après « Bouillons »)
+  s.sub!(%r{(<button class="tab" data-cat="bouillon" aria-pressed="false">[^<]*</button>)}) { "#{$1}\n          <button class=\"tab\" data-cat=\"champs\" aria-pressed=\"false\">#{t[:tab]}</button>" } or abort("#{f}: onglet Bouillons introuvable")
+  s.sub!(%r{(<option value="bouillon">[^<]*</option>)}) { "#{$1}\n            <option value=\"champs\">#{t[:tab]}</option>" }
+
+  File.write(f, s)
+  puts "#{f}: #{RESTOS_CE.size} restaurants des Champs-Élysées ajoutés"
+end
