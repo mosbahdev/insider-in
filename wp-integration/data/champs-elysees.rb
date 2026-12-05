@@ -1,5 +1,5 @@
 # Restaurants des Champs-Élysées, un par type de cuisine, ajoutés comme cartes à la page Restaurants (FR, EN, AR).
-# Adresses vérifiées le 5 décembre 2026 (Sortir à Paris, Gault&Millau, Bonjour RATP, Paris Gourmand, Paris Select Book).
+# Adresses vérifiées le 5 décembre 2026 (Al Ajami devenu Al Fayez, 58 rue François-Iᵉʳ : site officiel alfayez.fr) (Sortir à Paris, Gault&Millau, Bonjour RATP, Paris Gourmand, Paris Select Book).
 # Textes rédigés par insider in ; photos Unsplash d'ambiance (pas les établissements eux-mêmes).
 # Usage (depuis la racine du projet) : LANG=en_US.UTF-8 ruby -Eutf-8:utf-8 wp-integration/data/champs-elysees.rb
 
@@ -12,12 +12,12 @@ RESTOS_CE = [
     "سطح مطعم في أعلى 52 جادة الشانزليزيه: مطبخ ياباني معاصر وإطلالة بانورامية وأجواء نادٍ ليلي في المساء."],
    [["Rooftop", "Vue panoramique", "Soirée"], ["Rooftop", "Panoramic view", "Night out"], ["سطح", "إطلالة بانورامية", "سهرة"]],
    3, "1485872299829-c673f5194813", ["Amies trinquant avec des cocktails", "Friends toasting with cocktails", "صديقات يرفعن كؤوس الكوكتيل"]],
-  ["al-ajami", "Al Ajami", ["Libanais", "Lebanese", "لبناني"], "8 rue François-Iᵉʳ, 75008",
-   ["Métro 1 et 9 Franklin D. Roosevelt", "Metro 1 and 9 Franklin D. Roosevelt", "المترو 1 و9 محطة فرانكلين روزفلت"],
-   ["Une institution de la cuisine libanaise, tenue par la famille Ajami à deux pas des Champs-Élysées : mezzés, grillades et douceurs orientales.",
-    "A Lebanese institution run by the Ajami family a stone's throw from the Champs-Élysées: mezze, grilled dishes and oriental sweets.",
-    "مؤسسة عريقة للمطبخ اللبناني تديرها عائلة عجمي على بعد خطوات من الشانزليزيه: مازة ومشاوٍ وحلويات شرقية."],
-   [["Mezzés", "Cuisine familiale"], ["Mezze", "Family-run"], ["مازة", "مطبخ عائلي"]],
+  ["al-fayez", "Al Fayez", ["Libanais", "Lebanese", "لبناني"], "58 rue François-Iᵉʳ, 75008",
+   ["Métro 1 George V", "Metro 1 George V", "المترو 1 محطة جورج الخامس"],
+   ["L'ancien Al Ajami, rebaptisé Al Fayez avec la même équipe : une adresse libanaise du Triangle d'or, à deux pas des Champs-Élysées. Mezzés, grillades et douceurs orientales, aussi à emporter.",
+    "Formerly Al Ajami, renamed Al Fayez with the same team: a Lebanese address in the Golden Triangle, a stone's throw from the Champs-Élysées. Mezze, grilled dishes and oriental sweets, also to take away.",
+    "مطعم العجمي سابقًا، أصبح اسمه الفايز مع الفريق نفسه: عنوان لبناني في المثلث الذهبي على بعد خطوات من الشانزليزيه. مازة ومشاوٍ وحلويات شرقية، مع خدمة الطلبات الخارجية."],
+   [["Mezzés", "Ex-Al Ajami", "À emporter"], ["Mezze", "Formerly Al Ajami", "Takeaway"], ["مازة", "العجمي سابقًا", "طلبات خارجية"]],
    2, "1555939594-58d7cb561ad1", ["Plateau de grillades et de mezzés à partager", "A platter of grilled meats and mezze to share", "طبق مشاوٍ ومازة للمشاركة"]],
   ["yatai-ramen", "Yatai Ramen", ["Asiatique", "Asian", "آسيوي"], "127 rue du Faubourg-Saint-Honoré, 75008",
    ["Métro 9 Saint-Philippe-du-Roule", "Metro 9 Saint-Philippe-du-Roule", "المترو 9 محطة سان فيليب دو رول"],
