@@ -1,137 +1,103 @@
-# Section « Les bouillons de Paris » de la page Restaurants (FR, EN, AR).
-# Adresses vérifiées le 5 décembre 2026 (sites officiels et guides : Bouillon Chartier, Paris je t'aime, Sortir à Paris, Paris Zigzag).
-# Textes rédigés par insider in. Usage (depuis la racine du projet) :
-#   LANG=en_US.UTF-8 ruby -Eutf-8:utf-8 wp-integration/data/bouillons.rb
+# Les bouillons de Paris comme cartes de restaurant dans la grille « Nos tables coups de cœur » (FR, EN, AR).
+# - remplace la carte générique « Le bouillon parisien » par une carte par bouillon (avis visiteurs par adresse)
+# - ajoute l'onglet et l'option de recherche « Bouillons »
+# - retire l'ancienne section séparée #bouillons
+# Usage (depuis la racine du projet) : LANG=en_US.UTF-8 ruby -Eutf-8:utf-8 wp-integration/data/bouillons.rb
 
-# [nom, arrondissement FR/EN/AR, adresse, métro FR/EN/AR, texte FR/EN/AR, puces FR/EN/AR]
-BOUILLONS = [
-  ["Bouillon Chartier – Grands Boulevards", ["9ᵉ arr.", "9th arr.", "الدائرة 9"], "7 rue du Faubourg-Montmartre, 75009",
-   ["Métro 8 et 9 Grands Boulevards", "Metro 8 and 9 Grands Boulevards", "المترو 8 و9 محطة غران بولفار"],
-   ["Le plus célèbre, ouvert en 1896 : une immense salle d'époque, des serveurs en long tablier et l'addition griffonnée sur la nappe. On ne réserve pas, mais la file avance vite.",
-    "The most famous one, open since 1896: a vast period dining room, waiters in long aprons and the bill scribbled on the tablecloth. No bookings, but the queue moves fast.",
-    "الأشهر، مفتوح منذ 1896: قاعة واسعة من ذلك العصر ونُدُل بمآزر طويلة والفاتورة تُكتب على مفرش الطاولة. لا حجز مسبق، لكن الطابور يتقدّم بسرعة."],
-   [["Depuis 1896", "Sans réservation"], ["Since 1896", "No bookings"], ["منذ 1896", "دون حجز"]]],
-  ["Bouillon Chartier – Montparnasse", ["6ᵉ arr.", "6th arr.", "الدائرة 6"], "59 boulevard du Montparnasse, 75006",
-   ["Métro Montparnasse – Bienvenüe", "Metro Montparnasse – Bienvenüe", "المترو محطة مونبارناس – بيانفونو"],
-   ["Le petit frère rive gauche de Chartier, ouvert en 2019 dans une belle salle Art nouveau.",
-    "Chartier's Left Bank little brother, opened in 2019 in a beautiful Art Nouveau dining room.",
-    "الأخ الأصغر لشارتييه على الضفة اليسرى، افتُتح في 2019 في قاعة جميلة على طراز الفن الحديث (آر نوفو)."],
-   [["Art nouveau", "Rive gauche"], ["Art Nouveau", "Left Bank"], ["آر نوفو", "الضفة اليسرى"]]],
-  ["Bouillon Chartier – Gare de l'Est", ["10ᵉ arr.", "10th arr.", "الدائرة 10"], "5 rue du 8 Mai 1945, 75010",
-   ["Métro 4, 5 et 7 Gare de l'Est", "Metro 4, 5 and 7 Gare de l'Est", "المترو 4 و5 و7 محطة غار دو ليست"],
-   ["Ouvert en 2022 juste en face de la gare de l'Est : l'adresse idéale pour un premier repas en arrivant à Paris en train.",
-    "Opened in 2022 right opposite Gare de l'Est: the perfect first meal when you arrive in Paris by train.",
-    "افتُتح في 2022 مقابل محطة الشرق مباشرة: العنوان المثالي لأول وجبة عند وصولك إلى باريس بالقطار."],
-   [["Face à la gare", "Pratique en train"], ["Opposite the station", "Handy by train"], ["مقابل المحطة", "عملي للمسافرين بالقطار"]]],
-  ["Bouillon Pigalle", ["18ᵉ arr.", "18th arr.", "الدائرة 18"], "22 boulevard de Clichy, 75018",
-   ["Métro 2 et 12 Pigalle", "Metro 2 and 12 Pigalle", "المترو 2 و12 محطة بيغال"],
-   ["Ouvert en 2017, il a relancé la mode des bouillons : la cuisine française classique à petits prix, au pied de Montmartre.",
-    "Opened in 2017, it relaunched the bouillon craze: classic French food at low prices, at the foot of Montmartre.",
-    "افتُتح في 2017 وأعاد إحياء موضة البويون: مطبخ فرنسي كلاسيكي بأسعار منخفضة عند سفح مونمارتر."],
-   [["Pied de Montmartre", "Ambiance animée"], ["Foot of Montmartre", "Lively"], ["سفح مونمارتر", "أجواء حيوية"]]],
-  ["Bouillon République", ["3ᵉ arr.", "3rd arr.", "الدائرة 3"], "39 boulevard du Temple, 75003",
-   ["Métro République", "Metro République", "المترو محطة ريبوبليك"],
-   ["Installé dans les salons de l'ancienne brasserie Chez Jenny, tout près de la place de la République.",
-    "Set in the dining rooms of the former Chez Jenny brasserie, close to Place de la République.",
-    "في قاعات مطعم شي جيني القديم، على مقربة من ساحة الجمهورية."],
-   [["Grande salle", "Proche du Marais"], ["Large dining room", "Near the Marais"], ["قاعة كبيرة", "قرب لو ماريه"]]],
-  ["Bouillon Julien", ["10ᵉ arr.", "10th arr.", "الدائرة 10"], "16 rue du Faubourg-Saint-Denis, 75010",
-   ["Métro 4, 8 et 9 Strasbourg – Saint-Denis", "Metro 4, 8 and 9 Strasbourg – Saint-Denis", "المترو 4 و8 و9 محطة ستراسبورغ – سان دوني"],
-   ["Un décor Art nouveau spectaculaire de vitraux, boiseries et miroirs, à deux pas de la porte Saint-Denis.",
-    "A spectacular Art Nouveau setting of stained glass, woodwork and mirrors, a stone's throw from the Porte Saint-Denis.",
-    "ديكور مذهل على طراز آر نوفو من الزجاج الملوّن والخشب المنحوت والمرايا، على بعد خطوات من بوابة سان دوني."],
-   [["Art nouveau", "Décor spectaculaire"], ["Art Nouveau", "Stunning setting"], ["آر نوفو", "ديكور مذهل"]]],
-  ["Bouillon Racine", ["6ᵉ arr.", "6th arr.", "الدائرة 6"], "3 rue Racine, 75006",
-   ["Métro 4 et 10 Odéon", "Metro 4 and 10 Odéon", "المترو 4 و10 محطة أوديون"],
-   ["Un bouillon de 1906 au décor Art nouveau, entre l'Odéon et le jardin du Luxembourg.",
-    "A 1906 bouillon with an Art Nouveau interior, between the Odéon and the Luxembourg Gardens.",
-    "بويون يعود إلى 1906 بديكور آر نوفو، بين الأوديون وحديقة لوكسمبورغ."],
-   [["Depuis 1906", "Quartier latin"], ["Since 1906", "Latin Quarter"], ["منذ 1906", "الحي اللاتيني"]]],
-  ["Le Petit Bouillon Pharamond", ["1ᵉʳ arr.", "1st arr.", "الدائرة 1"], "24 rue de la Grande-Truanderie, 75001",
-   ["Métro 4 Étienne Marcel · RER Châtelet – Les Halles", "Metro 4 Étienne Marcel · RER Châtelet – Les Halles", "المترو 4 محطة إتيان مارسيل · قطار RER شاتليه – لي آل"],
-   ["Dans l'ancienne maison Pharamond, au cœur des Halles : la formule bouillon dans un cadre historique.",
-    "In the former Pharamond house, in the heart of Les Halles: the bouillon formula in a historic setting.",
-    "في دار فاراموند القديمة، في قلب لي آل: صيغة البويون في إطار تاريخي."],
-   [["Les Halles", "Cadre historique"], ["Les Halles", "Historic setting"], ["لي آل", "إطار تاريخي"]]],
+require_relative "bouillons-data"
+
+SLUGS = %w[chartier-grands-boulevards chartier-montparnasse chartier-gare-de-l-est bouillon-pigalle
+           bouillon-republique bouillon-julien bouillon-racine petit-bouillon-pharamond]
+QUARTIERS = [
+  ["Grands Boulevards", "Grands Boulevards", "الجادات الكبرى"],
+  ["Montparnasse", "Montparnasse", "مونبارناس"],
+  ["Gare de l'Est", "Gare de l'Est", "محطة الشرق"],
+  ["Pigalle", "Pigalle", "بيغال"],
+  ["République", "République", "الجمهورية"],
+  ["Strasbourg – Saint-Denis", "Strasbourg – Saint-Denis", "ستراسبورغ – سان دوني"],
+  ["Odéon", "Odéon", "أوديون"],
+  ["Les Halles", "Les Halles", "لي آل"],
+]
+# Photos d'illustration (ambiances de restaurant, pas les établissements eux-mêmes) : [id, alt FR, alt EN, alt AR]
+PHOTOS = [
+  ["1528605248644-14dd04022da1", "Grande tablée dans une salle de restaurant animée", "A long table in a busy dining room", "طاولة طويلة في قاعة مطعم مزدحمة"],
+  ["1550966871-3ed3cdb5ed0c", "Salle de restaurant élégante aux nappes blanches", "Elegant dining room with white tablecloths", "قاعة مطعم أنيقة بمفارش بيضاء"],
+  ["1517248135467-4c7edcad34c4", "Salle de restaurant chaleureuse", "A warm restaurant dining room", "قاعة مطعم دافئة"],
+  ["1600891964092-4316c288032e", "Steak-frites servi dans une assiette", "Steak and fries on a plate", "ستيك مع بطاطا مقلية في طبق"],
+  ["1414235077428-338989a2e8c0", "Assiette servie sur une table de restaurant", "A plate served on a restaurant table", "طبق مقدَّم على طاولة مطعم"],
+  ["1544148103-0773bf10d330", "Table de restaurant avec verres et menu", "Restaurant table with glasses and a menu", "طاولة مطعم عليها أكواب وقائمة"],
+  ["1452967712862-0cca1839ff27", "Assiette dressée avec légumes", "Plated dish with vegetables", "طبق منسَّق مع خضار"],
+  ["1555396273-367ea4eb4db5", "Salle de restaurant spacieuse", "A spacious dining room", "قاعة مطعم واسعة"],
 ]
 
 T = {
-  "" => { file: "restaurants.html", col: 0, marker: /\n\s*<!-- =+ SPÉCIALITÉS =+ -->/,
-          title: "Les bouillons de Paris.",
-          note: "Nés au XIXᵉ siècle pour nourrir les Parisiens à petit prix, les bouillons servent une cuisine française classique, vite et pas cher, dans des salles souvent superbes. Nos 8 adresses préférées.",
-          card_link: "Voir les 8 bouillons de Paris", tip: "Astuce : venez avant 12 h ou après 14 h, et avant 19 h le soir, pour éviter la file d'attente." },
-  "en/" => { file: "en/restaurants.html", col: 1, marker: /\n\s*<!-- =+ DISHES =+ -->/,
-          title: "The bouillons of Paris.",
-          note: "Born in the 19th century to feed Parisians cheaply, bouillons serve classic French food, fast and affordable, often in stunning dining rooms. Our 8 favourite addresses.",
-          card_link: "See the 8 bouillons of Paris", tip: "Tip: come before noon or after 2 pm, and before 7 pm in the evening, to avoid the queue." },
-  "ar/" => { file: "ar/restaurants.html", col: 2, marker: /\n\s*<!-- =+ الأطباق =+ -->/,
-          title: "مطاعم البويون في باريس.",
-          note: "نشأت مطاعم البويون في القرن التاسع عشر لإطعام الباريسيين بأسعار زهيدة، وتقدّم مطبخًا فرنسيًا كلاسيكيًا بسرعة وبسعر منخفض، غالبًا في قاعات رائعة. عناويننا الثمانية المفضّلة.",
-          card_link: "شاهد بويونات باريس الثمانية", tip: "نصيحة: تعال قبل الظهر أو بعد الثانية، وقبل السابعة مساءً، لتتجنّب الطابور." },
+  "" => { col: 0, tab: "Bouillons", option: "Bouillon", pill: "Bouillon", price: "Moins de 25 € / pers.", ask: "Me conseiller",
+          home_cta: "restaurants.html?cat=bouillon#restaurants" },
+  "en/" => { col: 1, tab: "Bouillons", option: "Bouillon", pill: "Bouillon", price: "Under €25 / person", ask: "Advise me",
+          home_cta: "restaurants.html?cat=bouillon#restaurants" },
+  "ar/" => { col: 2, tab: "بويون", option: "بويون", pill: "بويون", price: "أقل من 25 € / للشخص", ask: "انصحني",
+          home_cta: "restaurants.html?cat=bouillon#restaurants" },
 }
 
 PIN = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>'
 METRO = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M8 21l2-4M16 21l-2-4M9 13h.01M15 13h.01M5 9h14"/></svg>'
-DOWN = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>'
 
 T.each do |dir, t|
-  f = t[:file]
+  f = dir + "restaurants.html"
   s = File.read(f, encoding: "utf-8")
-  if s.include?('id="bouillons"')
-    puts "#{f}: section déjà présente"
-    next
-  end
   c = t[:col]
+
+  # 1. Retire l'ancienne section séparée
+  s.sub!(%r{\n\s*<!-- =+ BOUILLONS =+ -->\s*<section class="section" id="bouillons".*?</section>\n}m, "\n")
+
+  # 2. Cartes de restaurant
   cards = BOUILLONS.each_with_index.map do |(name, arr, addr, metro, text, chips), i|
+    photo = PHOTOS[i]
     chip_html = chips[c].map { |x| "<li>#{x}</li>" }.join
-    <<~CARD.chomp
-              <article class="area bouillon reveal">
-                <span class="area__num">#{format("%02d", i + 1)} · #{arr[c]}</span>
-                <h3><bdi>#{name}</bdi></h3>
-                <p class="bouillon__line">#{PIN}<bdi>#{addr}</bdi></p>
-                <p class="bouillon__line">#{METRO}<bdi>#{metro[c]}</bdi></p>
-                <p>#{text[c]}</p>
-                <ul class="chips">#{chip_html}</ul>
-              </article>
+    <<~CARD
+      <article class="place" data-place="#{SLUGS[i]}" data-cat="bouillon" data-quartier="#{QUARTIERS[i][c]}" data-budget="1">
+                  <div class="place__media">
+                    <img src="https://images.unsplash.com/photo-#{photo[0]}?auto=format&fit=crop&w=800&q=80" alt="#{photo[c + 1]}" loading="lazy">
+                    <span class="pill pill--light">#{t[:pill]}</span>
+                  </div>
+                  <div class="place__body">
+                    <span class="place__meta">#{arr[c]} · #{QUARTIERS[i][c]}</span>
+                    <h3><bdi>#{name}</bdi></h3>
+                    <p class="place__line">#{PIN}<bdi>#{addr}</bdi></p>
+                    <p class="place__line">#{METRO}<bdi>#{metro[c]}</bdi></p>
+                    <p>#{text[c]}</p>
+                    <ul class="chips">#{chip_html}</ul>
+                    <div class="place__foot">
+                      <div class="place__price"><strong>€</strong><span>#{t[:price]}</span></div>
+                      <a href="index.html#contact" class="btn btn--dark btn--sm">#{t[:ask]}</a>
+                    </div>
+                  </div>
+                </article>
+
     CARD
+  end.join("          ")
+
+  parts = s.split(/(?=<article class="place")/)
+  idx = parts.index { |p| p.start_with?("<article") && p.include?('data-place="bouillon-parisien"') }
+  if idx
+    # garde ce qui suit la carte (fin de grille éventuelle), remplace la carte elle-même
+    tail = parts[idx].sub(%r{\A<article.*?</article>\n\s*}m, "")
+    parts[idx] = cards + tail
+    s = parts.join
+  elsif !s.include?('data-place="chartier-grands-boulevards"')
+    abort "#{f}: carte bouillon introuvable"
   end
-  section = <<~HTML
 
-        <!-- ============ BOUILLONS ============ -->
-        <section class="section" id="bouillons" style="padding-top: 0;">
-          <div class="wrap">
-            <div class="head reveal">
-              <h2 class="h2">#{t[:title]}</h2>
-              <p class="muted head__note">#{t[:note]}</p>
-            </div>
-            <div class="areas">
-    #{cards.join("\n")}
-            </div>
-            <p class="steps__policy reveal">#{t[:tip]}</p>
-          </div>
-        </section>
-  HTML
-  m = s.index(t[:marker]) or abort("#{f}: repère introuvable")
-  s.insert(m, section.rstrip + "\n")
+  # 3. Onglet et option de recherche « Bouillons »
+  s.sub!(%r{(<button class="tab" data-cat="petit-prix" aria-pressed="false">[^<]*</button>)}) { "#{$1}\n          <button class=\"tab\" data-cat=\"bouillon\" aria-pressed=\"false\">#{t[:tab]}</button>" } unless s.include?('data-cat="bouillon" aria-pressed')
+  s.sub!(%r{(<option value="petit-prix">[^<]*</option>)}) { "#{$1}\n            <option value=\"bouillon\">#{t[:option]}</option>" } unless s.include?('<option value="bouillon">')
 
-  # Lien depuis la carte « Le bouillon parisien »
-  link = %(<a class="book-link" href="#bouillons">#{t[:card_link]} #{DOWN}</a>)
-  parts = s.split(/(?=<article class="place")/)
-  idx = parts.index { |p| p.start_with?("<article") && p.include?('data-place="bouillon-parisien"') }
-  abort "#{f}: carte bouillon introuvable" unless idx
-  parts[idx] = parts[idx].sub(/(\n\s*)<div class="place__foot">/) { "#{$1}#{link}#{$1}<div class=\"place__foot\">" }
-  File.write(f, parts.join)
-  puts "#{f}: 8 bouillons + lien sur la carte"
-end
+  File.write(f, s)
+  puts "#{f}: #{BOUILLONS.size} cartes bouillon, onglet et option ajoutés"
 
-# Accueil : la carte « Le bouillon parisien » renvoie vers la nouvelle section
-{ "index.html" => "", "en/index.html" => "en/", "ar/index.html" => "ar/" }.each do |f, dir|
-  s = File.read(f, encoding: "utf-8")
-  next if s.include?('restaurants.html#bouillons')
-  parts = s.split(/(?=<article class="place")/)
-  idx = parts.index { |p| p.start_with?("<article") && p.include?('data-place="bouillon-parisien"') }
-  next puts("#{f}: carte introuvable") unless idx
-  parts[idx] = parts[idx].sub('<a href="restaurants.html" class="btn btn--dark btn--sm">', '<a href="restaurants.html#bouillons" class="btn btn--dark btn--sm">')
-  File.write(f, parts.join)
-  puts "#{f}: bouton Découvrir → section bouillons"
+  # 4. Accueil : la carte « Le bouillon parisien » ouvre la grille filtrée sur les bouillons
+  h = dir + "index.html"
+  hs = File.read(h, encoding: "utf-8")
+  hs.gsub!('href="restaurants.html#bouillons"', %(href="#{t[:home_cta]}"))
+  File.write(h, hs)
 end

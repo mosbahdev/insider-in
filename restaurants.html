@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=12">
+  <link rel="stylesheet" href="assets/css/style.css?v=13">
   <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
   <link rel="alternate" hreflang="fr" href="restaurants.html">
   <link rel="alternate" hreflang="en" href="en/restaurants.html">
@@ -83,6 +83,7 @@
             <option value="bistrot">Bistrot</option>
             <option value="gastro">Gastronomique</option>
             <option value="petit-prix">Petit prix</option>
+            <option value="bouillon">Bouillon</option>
             <option value="cafe">Café & brunch</option>
             <option value="bar">Bar à vin</option>
           </select>
@@ -138,23 +139,25 @@
           <button class="tab" data-cat="bistrot" aria-pressed="false">Bistrots</button>
           <button class="tab" data-cat="gastro" aria-pressed="false">Gastronomique</button>
           <button class="tab" data-cat="petit-prix" aria-pressed="false">Petits prix</button>
+          <button class="tab" data-cat="bouillon" aria-pressed="false">Bouillons</button>
           <button class="tab" data-cat="cafe" aria-pressed="false">Cafés & brunch</button>
           <button class="tab" data-cat="bar" aria-pressed="false">Bars à vin</button>
         </div>
 
         <div class="places" id="places">
 
-          <article class="place" data-place="bouillon-parisien" data-cat="petit-prix" data-quartier="Grands Boulevards" data-budget="1">
+          <article class="place" data-place="chartier-grands-boulevards" data-cat="bouillon" data-quartier="Grands Boulevards" data-budget="1">
             <div class="place__media">
-              <img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=800&q=80" alt="Grande tablée d'amis dans un restaurant animé" loading="lazy">
-              <span class="pill pill--light">Petit prix</span>
+              <img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=800&q=80" alt="Grande tablée dans une salle de restaurant animée" loading="lazy">
+              <span class="pill pill--light">Bouillon</span>
             </div>
             <div class="place__body">
-              <span class="place__meta">9<sup>e</sup> arr. · Grands Boulevards</span>
-              <h3>Le bouillon parisien</h3>
-              <p>Cuisine française classique servie vite, dans une grande salle Belle Époque. On ne réserve pas : venez tôt.</p>
-              <ul class="chips"><li>Sans réservation</li><li>Grandes tablées</li></ul>
-              <a class="book-link" href="#bouillons">Voir les 8 bouillons de Paris <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+              <span class="place__meta">9ᵉ arr. · Grands Boulevards</span>
+              <h3><bdi>Bouillon Chartier – Grands Boulevards</bdi></h3>
+              <p class="place__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><bdi>7 rue du Faubourg-Montmartre, 75009</bdi></p>
+              <p class="place__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M8 21l2-4M16 21l-2-4M9 13h.01M15 13h.01M5 9h14"/></svg><bdi>Métro 8 et 9 Grands Boulevards</bdi></p>
+              <p>Le plus célèbre, ouvert en 1896 : une immense salle d'époque, des serveurs en long tablier et l'addition griffonnée sur la nappe. On ne réserve pas, mais la file avance vite.</p>
+              <ul class="chips"><li>Depuis 1896</li><li>Sans réservation</li></ul>
               <div class="place__foot">
                 <div class="place__price"><strong>€</strong><span>Moins de 25 € / pers.</span></div>
                 <a href="index.html#contact" class="btn btn--dark btn--sm">Me conseiller</a>
@@ -162,7 +165,140 @@
             </div>
           </article>
 
-          <article class="place" data-place="bistrot-saint-germain" data-cat="bistrot" data-quartier="Saint-Germain" data-budget="2">
+          <article class="place" data-place="chartier-montparnasse" data-cat="bouillon" data-quartier="Montparnasse" data-budget="1">
+            <div class="place__media">
+              <img src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?auto=format&fit=crop&w=800&q=80" alt="Salle de restaurant élégante aux nappes blanches" loading="lazy">
+              <span class="pill pill--light">Bouillon</span>
+            </div>
+            <div class="place__body">
+              <span class="place__meta">6ᵉ arr. · Montparnasse</span>
+              <h3><bdi>Bouillon Chartier – Montparnasse</bdi></h3>
+              <p class="place__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><bdi>59 boulevard du Montparnasse, 75006</bdi></p>
+              <p class="place__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M8 21l2-4M16 21l-2-4M9 13h.01M15 13h.01M5 9h14"/></svg><bdi>Métro Montparnasse – Bienvenüe</bdi></p>
+              <p>Le petit frère rive gauche de Chartier, ouvert en 2019 dans une belle salle Art nouveau.</p>
+              <ul class="chips"><li>Art nouveau</li><li>Rive gauche</li></ul>
+              <div class="place__foot">
+                <div class="place__price"><strong>€</strong><span>Moins de 25 € / pers.</span></div>
+                <a href="index.html#contact" class="btn btn--dark btn--sm">Me conseiller</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="place" data-place="chartier-gare-de-l-est" data-cat="bouillon" data-quartier="Gare de l'Est" data-budget="1">
+            <div class="place__media">
+              <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80" alt="Salle de restaurant chaleureuse" loading="lazy">
+              <span class="pill pill--light">Bouillon</span>
+            </div>
+            <div class="place__body">
+              <span class="place__meta">10ᵉ arr. · Gare de l'Est</span>
+              <h3><bdi>Bouillon Chartier – Gare de l'Est</bdi></h3>
+              <p class="place__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><bdi>5 rue du 8 Mai 1945, 75010</bdi></p>
+              <p class="place__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M8 21l2-4M16 21l-2-4M9 13h.01M15 13h.01M5 9h14"/></svg><bdi>Métro 4, 5 et 7 Gare de l'Est</bdi></p>
+              <p>Ouvert en 2022 juste en face de la gare de l'Est : l'adresse idéale pour un premier repas en arrivant à Paris en train.</p>
+              <ul class="chips"><li>Face à la gare</li><li>Pratique en train</li></ul>
+              <div class="place__foot">
+                <div class="place__price"><strong>€</strong><span>Moins de 25 € / pers.</span></div>
+                <a href="index.html#contact" class="btn btn--dark btn--sm">Me conseiller</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="place" data-place="bouillon-pigalle" data-cat="bouillon" data-quartier="Pigalle" data-budget="1">
+            <div class="place__media">
+              <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=800&q=80" alt="Steak-frites servi dans une assiette" loading="lazy">
+              <span class="pill pill--light">Bouillon</span>
+            </div>
+            <div class="place__body">
+              <span class="place__meta">18ᵉ arr. · Pigalle</span>
+              <h3><bdi>Bouillon Pigalle</bdi></h3>
+              <p class="place__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><bdi>22 boulevard de Clichy, 75018</bdi></p>
+              <p class="place__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M8 21l2-4M16 21l-2-4M9 13h.01M15 13h.01M5 9h14"/></svg><bdi>Métro 2 et 12 Pigalle</bdi></p>
+              <p>Ouvert en 2017, il a relancé la mode des bouillons : la cuisine française classique à petits prix, au pied de Montmartre.</p>
+              <ul class="chips"><li>Pied de Montmartre</li><li>Ambiance animée</li></ul>
+              <div class="place__foot">
+                <div class="place__price"><strong>€</strong><span>Moins de 25 € / pers.</span></div>
+                <a href="index.html#contact" class="btn btn--dark btn--sm">Me conseiller</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="place" data-place="bouillon-republique" data-cat="bouillon" data-quartier="République" data-budget="1">
+            <div class="place__media">
+              <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=80" alt="Assiette servie sur une table de restaurant" loading="lazy">
+              <span class="pill pill--light">Bouillon</span>
+            </div>
+            <div class="place__body">
+              <span class="place__meta">3ᵉ arr. · République</span>
+              <h3><bdi>Bouillon République</bdi></h3>
+              <p class="place__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><bdi>39 boulevard du Temple, 75003</bdi></p>
+              <p class="place__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M8 21l2-4M16 21l-2-4M9 13h.01M15 13h.01M5 9h14"/></svg><bdi>Métro République</bdi></p>
+              <p>Installé dans les salons de l'ancienne brasserie Chez Jenny, tout près de la place de la République.</p>
+              <ul class="chips"><li>Grande salle</li><li>Proche du Marais</li></ul>
+              <div class="place__foot">
+                <div class="place__price"><strong>€</strong><span>Moins de 25 € / pers.</span></div>
+                <a href="index.html#contact" class="btn btn--dark btn--sm">Me conseiller</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="place" data-place="bouillon-julien" data-cat="bouillon" data-quartier="Strasbourg – Saint-Denis" data-budget="1">
+            <div class="place__media">
+              <img src="https://images.unsplash.com/photo-1544148103-0773bf10d330?auto=format&fit=crop&w=800&q=80" alt="Table de restaurant avec verres et menu" loading="lazy">
+              <span class="pill pill--light">Bouillon</span>
+            </div>
+            <div class="place__body">
+              <span class="place__meta">10ᵉ arr. · Strasbourg – Saint-Denis</span>
+              <h3><bdi>Bouillon Julien</bdi></h3>
+              <p class="place__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><bdi>16 rue du Faubourg-Saint-Denis, 75010</bdi></p>
+              <p class="place__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M8 21l2-4M16 21l-2-4M9 13h.01M15 13h.01M5 9h14"/></svg><bdi>Métro 4, 8 et 9 Strasbourg – Saint-Denis</bdi></p>
+              <p>Un décor Art nouveau spectaculaire de vitraux, boiseries et miroirs, à deux pas de la porte Saint-Denis.</p>
+              <ul class="chips"><li>Art nouveau</li><li>Décor spectaculaire</li></ul>
+              <div class="place__foot">
+                <div class="place__price"><strong>€</strong><span>Moins de 25 € / pers.</span></div>
+                <a href="index.html#contact" class="btn btn--dark btn--sm">Me conseiller</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="place" data-place="bouillon-racine" data-cat="bouillon" data-quartier="Odéon" data-budget="1">
+            <div class="place__media">
+              <img src="https://images.unsplash.com/photo-1452967712862-0cca1839ff27?auto=format&fit=crop&w=800&q=80" alt="Assiette dressée avec légumes" loading="lazy">
+              <span class="pill pill--light">Bouillon</span>
+            </div>
+            <div class="place__body">
+              <span class="place__meta">6ᵉ arr. · Odéon</span>
+              <h3><bdi>Bouillon Racine</bdi></h3>
+              <p class="place__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><bdi>3 rue Racine, 75006</bdi></p>
+              <p class="place__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M8 21l2-4M16 21l-2-4M9 13h.01M15 13h.01M5 9h14"/></svg><bdi>Métro 4 et 10 Odéon</bdi></p>
+              <p>Un bouillon de 1906 au décor Art nouveau, entre l'Odéon et le jardin du Luxembourg.</p>
+              <ul class="chips"><li>Depuis 1906</li><li>Quartier latin</li></ul>
+              <div class="place__foot">
+                <div class="place__price"><strong>€</strong><span>Moins de 25 € / pers.</span></div>
+                <a href="index.html#contact" class="btn btn--dark btn--sm">Me conseiller</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="place" data-place="petit-bouillon-pharamond" data-cat="bouillon" data-quartier="Les Halles" data-budget="1">
+            <div class="place__media">
+              <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80" alt="Salle de restaurant spacieuse" loading="lazy">
+              <span class="pill pill--light">Bouillon</span>
+            </div>
+            <div class="place__body">
+              <span class="place__meta">1ᵉʳ arr. · Les Halles</span>
+              <h3><bdi>Le Petit Bouillon Pharamond</bdi></h3>
+              <p class="place__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><bdi>24 rue de la Grande-Truanderie, 75001</bdi></p>
+              <p class="place__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M8 21l2-4M16 21l-2-4M9 13h.01M15 13h.01M5 9h14"/></svg><bdi>Métro 4 Étienne Marcel · RER Châtelet – Les Halles</bdi></p>
+              <p>Dans l'ancienne maison Pharamond, au cœur des Halles : la formule bouillon dans un cadre historique.</p>
+              <ul class="chips"><li>Les Halles</li><li>Cadre historique</li></ul>
+              <div class="place__foot">
+                <div class="place__price"><strong>€</strong><span>Moins de 25 € / pers.</span></div>
+                <a href="index.html#contact" class="btn btn--dark btn--sm">Me conseiller</a>
+              </div>
+            </div>
+          </article>
+
+<article class="place" data-place="bistrot-saint-germain" data-cat="bistrot" data-quartier="Saint-Germain" data-budget="2">
             <div class="place__media">
               <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=800&q=80" alt="Steak-frites servi dans une assiette" loading="lazy">
               <span class="pill pill--light">Bistrot</span>
@@ -286,82 +422,6 @@
           <p>Aucun restaurant ne correspond encore à cette recherche.</p>
           <button class="btn btn--outline btn--sm" id="reset-filters">Voir tous les restaurants</button>
         </div>
-      </div>
-    </section>
-    <!-- ============ BOUILLONS ============ -->
-    <section class="section" id="bouillons" style="padding-top: 0;">
-      <div class="wrap">
-        <div class="head reveal">
-          <h2 class="h2">Les bouillons de Paris.</h2>
-          <p class="muted head__note">Nés au XIXᵉ siècle pour nourrir les Parisiens à petit prix, les bouillons servent une cuisine française classique, vite et pas cher, dans des salles souvent superbes. Nos 8 adresses préférées.</p>
-        </div>
-        <div class="areas">
-<article class="area bouillon reveal">
-  <span class="area__num">01 · 9ᵉ arr.</span>
-  <h3><bdi>Bouillon Chartier – Grands Boulevards</bdi></h3>
-  <p class="bouillon__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><bdi>7 rue du Faubourg-Montmartre, 75009</bdi></p>
-  <p class="bouillon__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M8 21l2-4M16 21l-2-4M9 13h.01M15 13h.01M5 9h14"/></svg><bdi>Métro 8 et 9 Grands Boulevards</bdi></p>
-  <p>Le plus célèbre, ouvert en 1896 : une immense salle d'époque, des serveurs en long tablier et l'addition griffonnée sur la nappe. On ne réserve pas, mais la file avance vite.</p>
-  <ul class="chips"><li>Depuis 1896</li><li>Sans réservation</li></ul>
-</article>
-<article class="area bouillon reveal">
-  <span class="area__num">02 · 6ᵉ arr.</span>
-  <h3><bdi>Bouillon Chartier – Montparnasse</bdi></h3>
-  <p class="bouillon__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><bdi>59 boulevard du Montparnasse, 75006</bdi></p>
-  <p class="bouillon__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M8 21l2-4M16 21l-2-4M9 13h.01M15 13h.01M5 9h14"/></svg><bdi>Métro Montparnasse – Bienvenüe</bdi></p>
-  <p>Le petit frère rive gauche de Chartier, ouvert en 2019 dans une belle salle Art nouveau.</p>
-  <ul class="chips"><li>Art nouveau</li><li>Rive gauche</li></ul>
-</article>
-<article class="area bouillon reveal">
-  <span class="area__num">03 · 10ᵉ arr.</span>
-  <h3><bdi>Bouillon Chartier – Gare de l'Est</bdi></h3>
-  <p class="bouillon__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><bdi>5 rue du 8 Mai 1945, 75010</bdi></p>
-  <p class="bouillon__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M8 21l2-4M16 21l-2-4M9 13h.01M15 13h.01M5 9h14"/></svg><bdi>Métro 4, 5 et 7 Gare de l'Est</bdi></p>
-  <p>Ouvert en 2022 juste en face de la gare de l'Est : l'adresse idéale pour un premier repas en arrivant à Paris en train.</p>
-  <ul class="chips"><li>Face à la gare</li><li>Pratique en train</li></ul>
-</article>
-<article class="area bouillon reveal">
-  <span class="area__num">04 · 18ᵉ arr.</span>
-  <h3><bdi>Bouillon Pigalle</bdi></h3>
-  <p class="bouillon__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><bdi>22 boulevard de Clichy, 75018</bdi></p>
-  <p class="bouillon__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M8 21l2-4M16 21l-2-4M9 13h.01M15 13h.01M5 9h14"/></svg><bdi>Métro 2 et 12 Pigalle</bdi></p>
-  <p>Ouvert en 2017, il a relancé la mode des bouillons : la cuisine française classique à petits prix, au pied de Montmartre.</p>
-  <ul class="chips"><li>Pied de Montmartre</li><li>Ambiance animée</li></ul>
-</article>
-<article class="area bouillon reveal">
-  <span class="area__num">05 · 3ᵉ arr.</span>
-  <h3><bdi>Bouillon République</bdi></h3>
-  <p class="bouillon__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><bdi>39 boulevard du Temple, 75003</bdi></p>
-  <p class="bouillon__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M8 21l2-4M16 21l-2-4M9 13h.01M15 13h.01M5 9h14"/></svg><bdi>Métro République</bdi></p>
-  <p>Installé dans les salons de l'ancienne brasserie Chez Jenny, tout près de la place de la République.</p>
-  <ul class="chips"><li>Grande salle</li><li>Proche du Marais</li></ul>
-</article>
-<article class="area bouillon reveal">
-  <span class="area__num">06 · 10ᵉ arr.</span>
-  <h3><bdi>Bouillon Julien</bdi></h3>
-  <p class="bouillon__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><bdi>16 rue du Faubourg-Saint-Denis, 75010</bdi></p>
-  <p class="bouillon__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M8 21l2-4M16 21l-2-4M9 13h.01M15 13h.01M5 9h14"/></svg><bdi>Métro 4, 8 et 9 Strasbourg – Saint-Denis</bdi></p>
-  <p>Un décor Art nouveau spectaculaire de vitraux, boiseries et miroirs, à deux pas de la porte Saint-Denis.</p>
-  <ul class="chips"><li>Art nouveau</li><li>Décor spectaculaire</li></ul>
-</article>
-<article class="area bouillon reveal">
-  <span class="area__num">07 · 6ᵉ arr.</span>
-  <h3><bdi>Bouillon Racine</bdi></h3>
-  <p class="bouillon__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><bdi>3 rue Racine, 75006</bdi></p>
-  <p class="bouillon__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M8 21l2-4M16 21l-2-4M9 13h.01M15 13h.01M5 9h14"/></svg><bdi>Métro 4 et 10 Odéon</bdi></p>
-  <p>Un bouillon de 1906 au décor Art nouveau, entre l'Odéon et le jardin du Luxembourg.</p>
-  <ul class="chips"><li>Depuis 1906</li><li>Quartier latin</li></ul>
-</article>
-<article class="area bouillon reveal">
-  <span class="area__num">08 · 1ᵉʳ arr.</span>
-  <h3><bdi>Le Petit Bouillon Pharamond</bdi></h3>
-  <p class="bouillon__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><bdi>24 rue de la Grande-Truanderie, 75001</bdi></p>
-  <p class="bouillon__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M8 21l2-4M16 21l-2-4M9 13h.01M15 13h.01M5 9h14"/></svg><bdi>Métro 4 Étienne Marcel · RER Châtelet – Les Halles</bdi></p>
-  <p>Dans l'ancienne maison Pharamond, au cœur des Halles : la formule bouillon dans un cadre historique.</p>
-  <ul class="chips"><li>Les Halles</li><li>Cadre historique</li></ul>
-</article>
-        </div>
-        <p class="steps__policy reveal">Astuce : venez avant 12 h ou après 14 h, et avant 19 h le soir, pour éviter la file d'attente.</p>
       </div>
     </section>
 
@@ -557,6 +617,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=12"></script>
+  <script src="assets/js/main.js?v=13"></script>
 </body>
 </html>
