@@ -1,6 +1,8 @@
 # Salons et foires ouverts au public à Paris en 2027.
 # Source : Office de tourisme de Paris (parisjetaime.com), « Calendrier des foires et salons de Paris »,
-# mis à jour le 18 septembre 2026. Seuls les faits (nom, dates, lieu) sont repris.
+# mis à jour le 18 septembre 2026, complété le 5 décembre 2026 par les fiches événements de parisjetaime.com
+# et les annonces des organisateurs (Art Basel, Salon du Chocolat, Paris Games Week, Paris Nautic Show,
+# Mondial du Tatouage). Seuls les faits (nom, dates, lieu) sont repris.
 #
 # Format : [nom, [jour_début, mois_début, jour_fin, mois_fin] ou mois seul (dates à confirmer), lieu ou nil, catégorie]
 # Catégories : art, food, leisure, life, tech, pop
@@ -13,7 +15,6 @@ SALONS_2027 = [
   ["Paris Randos Nature", [22, 1, 24, 1], "Parc Floral de Paris", "leisure"],
   ["Salon Île-de-France", [23, 1, 7, 2], nil, "art"],
   ["Salon Bien-être, Médecine douce", [28, 1, 1, 2], "Paris expo Porte de Versailles", "life"],
-  ["Mondial du Tatouage", 1, "Grande Halle de la Villette", "pop"],
   ["Rétromobile", [3, 2, 7, 2], "Paris expo Porte de Versailles", "tech"],
   ["Ultimate Supercar Garage", [3, 2, 7, 2], "Paris expo Porte de Versailles", "tech"],
   ["C'est Bon ! Le Japon", [5, 2, 7, 2], "Paris Montreuil Expo", "food"],
@@ -43,7 +44,7 @@ SALONS_2027 = [
   ["Jardins, Jardin", 5, "Bois de Boulogne", "life"],
   ["Taste of Paris", 5, "Grand Palais", "food"],
   ["Portes ouvertes des ateliers d'artistes de Belleville", 5, "Belleville", "art"],
-  ["Salon Naturally", 5, "Paris expo Porte de Versailles", "life"],
+  ["Salon Naturally", [29, 5, 1, 6], "Paris expo Porte de Versailles", "life"],
   ["Salon international de l'aéronautique et de l'espace (Le Bourget)", [14, 6, 20, 6], "Paris Le Bourget", "tech"],
   ["VivaTech", [16, 6, 19, 6], "Paris expo Porte de Versailles", "tech"],
   ["Le Mondial du Rhum", 6, "Le Carreau du Temple", "food"],
@@ -54,7 +55,10 @@ SALONS_2027 = [
   ["Village International de la Gastronomie", 9, "Place de la Concorde", "food"],
   ["AKAA – Also Known As Africa", 10, "Le Carreau du Temple", "art"],
   ["Animal Expo – Animalis Show", 10, "Parc Floral de Paris", "life"],
-  ["Art Basel Paris", 10, "Grand Palais", "art"],
-  ["Design Miami Paris", 10, nil, "art"],
+  ["Art Basel Paris", [22, 10, 24, 10], "Grand Palais", "art"],
+  ["Design Miami Paris", 10, "Hôtel de Maisons", "art"],
   ["Moderne Art Fair", 10, "Place de la Concorde", "art"],
+  ["Salon du Chocolat", [28, 10, 1, 11], "Paris expo Porte de Versailles", "food"],
+  ["Paris Games Week", [28, 10, 31, 10], "Paris expo Porte de Versailles", "pop"],
+  ["Paris Nautic Show", [24, 11, 28, 11], "Paris Le Bourget", "leisure"],
 ]
