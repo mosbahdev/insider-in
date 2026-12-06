@@ -1339,3 +1339,8 @@ section[id] { scroll-margin-top: 24px; }
   .footer-top > :first-child { grid-column: 1 / -1; }
   .footer-art { margin: 0 8px 8px; min-height: 300px; border-radius: 22px; }
 }
+
+/* Boulangeries (sous « Croissant & pain au chocolat ») : crédit photo et lien depuis la carte spécialité */
+.bakery__credit { margin: 6px 4px 0; font-size: 11px; color: var(--ink-soft); }
+.bakery__credit a { text-decoration: underline; text-underline-offset: 2px; }
+.area .area__link { margin: 0 0 12px; color: var(--ink); }
