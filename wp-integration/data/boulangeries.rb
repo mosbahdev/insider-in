@@ -1,4 +1,5 @@
-# Boulangeries célèbres de Paris, ajoutées sous la spécialité « Croissant & pain au chocolat » de la page Restaurants (FR, EN, AR).
+# Boulangeries célèbres de Paris, ajoutées comme cartes « Boulangeries » de la page Restaurants (FR, EN, AR) :
+# onglet et option de recherche dédiés, filtres quartier et budget, lien depuis la spécialité « Croissant & pain au chocolat ».
 # Faits vérifiés le 6 décembre 2026 (sites des maisons, Wikipédia, Ville de Paris, Paris je t'aime, Sortir à Paris, Gault&Millau).
 # Photos des devantures : Wikimedia Commons, sous licence libre, avec auteur et licence affichés sous chaque photo.
 # Maison Landemaine (26 rue des Martyrs) écartée : plusieurs sources indiquent que cette boutique a fermé.
@@ -101,18 +102,15 @@ BAKERIES = [
 ]
 
 T = {
-  "" => { col: 0, ask: "Me conseiller", photo: "Photo", license_pd: "domaine public",
-          head: "Où acheter les meilleurs croissants.",
-          note: "Les grandes maisons, les chaînes pratiques et les boulangeries primées : nos adresses pour un croissant ou un pain au chocolat comme il faut.",
-          link: "Voir les boulangeries" },
-  "en/" => { col: 1, ask: "Advise me", photo: "Photo", license_pd: "public domain",
-          head: "Where to buy the best croissants.",
-          note: "Famous houses, handy chains and award-winning bakeries: our addresses for a proper croissant or pain au chocolat.",
-          link: "See the bakeries" },
-  "ar/" => { col: 2, ask: "انصحني", photo: "صورة", license_pd: "ملكية عامة",
-          head: "أين تشتري أفضل كرواسون.",
-          note: "الدور العريقة والسلاسل العملية والمخابز الفائزة بالجوائز: عناويننا لكرواسون أو خبز بالشوكولاتة كما يجب.",
-          link: "شاهد المخابز" },
+  "" => { col: 0, ask: "Me conseiller", photo: "Photo", license_pd: "domaine public", everywhere: "Tout Paris",
+          tab: "Boulangeries", option: "Boulangerie", link: "Voir les boulangeries", since: "Depuis",
+          price: "Moins de 25 € / pers." },
+  "en/" => { col: 1, ask: "Advise me", photo: "Photo", license_pd: "public domain", everywhere: "All of Paris",
+          tab: "Bakeries", option: "Bakery", link: "See the bakeries", since: "Since",
+          price: "Under €25 / person" },
+  "ar/" => { col: 2, ask: "انصحني", photo: "صورة", license_pd: "ملكية عامة", everywhere: "كل باريس",
+          tab: "مخابز", option: "مخبز", link: "شاهد المخابز", since: "منذ",
+          price: "أقل من 25 € / للشخص" },
 }
 
 PIN = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>'
@@ -122,7 +120,7 @@ ARROW = '<svg class="flip" width="16" height="16" viewBox="0 0 24 24" fill="none
 T.each do |dir, t|
   f = dir + "restaurants.html"
   s = File.read(f, encoding: "utf-8")
-  if s.include?('id="boulangeries"')
+  if s.include?('data-cat="boulangerie"')
     puts "#{f}: déjà fait"
     next
   end
@@ -130,9 +128,13 @@ T.each do |dir, t|
   cards = BAKERIES.map do |slug, name, type, arr, quartier, addr, metro, text, chips, since, photo|
     path, page, author, license, caption = photo
     lic = license == "domaine public" ? t[:license_pd] : license
+    # Chaînes : visibles quel que soit le quartier choisi
+    q = arr[c] == t[:everywhere] ? t[:everywhere] : quartier[c]
     metro_line = metro ? %(\n                <p class="place__line">#{METRO}<bdi>#{metro[c]}</bdi></p>) : ""
+    # Année de fondation en première puce (les boulangeries primées ont déjà leur prix dans les puces)
+    puces = since[1][0] == "Depuis" ? ["#{t[:since]} #{since[0]}"] + chips[c] : chips[c]
     <<~CARD.chomp
-      <article class="place bakery" data-place="#{slug}" data-quartier="#{quartier[c]}">
+      <article class="place" data-place="#{slug}" data-cat="boulangerie" data-quartier="#{q}" data-budget="1">
                 <div class="place__media">
                   <img src="#{COMMONS}#{path}/960px-#{path.split("/").last}" alt="#{caption[c]}" loading="lazy">
                   <span class="pill pill--light">#{type[c]}</span>
@@ -143,9 +145,9 @@ T.each do |dir, t|
                   <h3><bdi>#{name}</bdi></h3>
                   <p class="place__line">#{PIN}<bdi>#{addr[c]}</bdi></p>#{metro_line}
                   <p>#{text[c]}</p>
-                  <ul class="chips">#{chips[c].map { |x| "<li>#{x}</li>" }.join}</ul>
+                  <ul class="chips">#{puces.map { |x| "<li>#{x}</li>" }.join}</ul>
                   <div class="place__foot">
-                    <div class="place__price"><strong>#{since[0]}</strong><span>#{since[1][c]}</span></div>
+                    <div class="place__price"><strong>€</strong><span>#{t[:price]}</span></div>
                     <a href="index.html#contact" class="btn btn--dark btn--sm">#{t[:ask]}</a>
                   </div>
                 </div>
@@ -153,33 +155,22 @@ T.each do |dir, t|
     CARD
   end
 
-  section = <<~HTML
+  # Cartes ajoutées à la fin de la grille des adresses, avant le message « aucun résultat »
+  ok = s.sub!(%r{(</article>)(\s*</div>\s*<div class="empty" id="empty")}) { "#{$1}\n\n          #{cards.join("\n\n          ")}#{$2}" }
+  abort("#{f}: fin de la grille introuvable") unless ok
 
-    <!-- ============ BOULANGERIES ============ -->
-    <section class="section" id="boulangeries">
-      <div class="wrap">
-        <div class="head reveal">
-          <h2 class="h2">#{t[:head]}</h2>
-          <p class="muted head__note">#{t[:note]}</p>
-        </div>
+  # Onglet et option de recherche, après « Cafés & brunch »
+  ok = s.sub!(%r{(<button class="tab" data-cat="cafe"[^\n]*</button>)}) { "#{$1}\n          <button class=\"tab\" data-cat=\"boulangerie\" aria-pressed=\"false\">#{t[:tab]}</button>" }
+  abort("#{f}: onglet café introuvable") unless ok
+  ok = s.sub!(%r{(<option value="cafe">[^\n]*</option>)}) { "#{$1}\n            <option value=\"boulangerie\">#{t[:option]}</option>" }
+  abort("#{f}: option café introuvable") unless ok
 
-        <div class="places bakeries">
-          #{cards.join("\n\n          ")}
-        </div>
-      </div>
-    </section>
-  HTML
-
-  # Section placée juste après « Les spécialités à goûter »
+  # Lien depuis la carte « Croissant & pain au chocolat » : filtre sur les boulangeries
   start = s.index('id="specialites"') or abort("#{f}: section spécialités introuvable")
-  at = s.index("</section>", start) + "</section>".length
-  s.insert(at, "\n" + section.chomp)
-
-  # Lien depuis la carte « Croissant & pain au chocolat » (première carte de la section)
-  card_end = s.index("</article>", start) or abort("#{f}: carte croissant introuvable")
+  card_end = s.index("</article>", start)
   chips_at = s.rindex('<ul class="chips">', card_end)
-  s.insert(chips_at, %(<a href="#boulangeries" class="hero__link area__link">#{t[:link]} #{ARROW}</a>\n            ))
+  s.insert(chips_at, %(<a href="#restaurants" data-filter-link="boulangerie" class="hero__link area__link">#{t[:link]} #{ARROW}</a>\n            ))
 
   File.write(f, s)
-  puts "#{f}: #{BAKERIES.size} boulangeries ajoutées"
+  puts "#{f}: #{BAKERIES.size} boulangeries ajoutées à la grille"
 end

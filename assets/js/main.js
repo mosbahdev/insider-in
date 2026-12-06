@@ -59,7 +59,7 @@
   }
 
   /* ---------- Filtres des adresses ---------- */
-  const places = $$(".place:not(.bakery), .fair"); // les boulangeries ne sont pas filtrées
+  const places = $$(".place, .fair");
   const tabs = $$(".tab");
   const empty = $("#empty");
   const form = $("#search-form");
