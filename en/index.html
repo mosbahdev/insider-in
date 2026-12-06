@@ -32,6 +32,7 @@
           <nav class="nav" id="nav" aria-label="Main navigation">
             <a href="index.html" aria-current="page">Home</a>
             <a href="restaurants.html">Restaurants</a>
+            <a href="restaurants.html?cat=boulangerie#restaurants">Bakeries</a>
             <a href="hotels.html">Hotels</a>
             <a href="activites.html">Things to do</a>
             <a href="a-visiter.html">Sights</a>
@@ -90,6 +91,7 @@
           <select id="s-cat" name="cat">
             <option value="all">A bit of everything</option>
             <option value="restaurant">A restaurant</option>
+            <option value="boulangerie">A bakery</option>
             <option value="hotel">A hotel</option>
             <option value="activite">Something to do</option>
             <option value="visite">A place to visit</option>
@@ -147,6 +149,7 @@
         <div class="tabs" role="group" aria-label="Filter by category">
           <button class="tab" data-cat="all" aria-pressed="true">All</button>
           <button class="tab" data-cat="restaurant" aria-pressed="false">Restaurants</button>
+          <button class="tab" data-cat="boulangerie" aria-pressed="false">Bakeries</button>
           <button class="tab" data-cat="hotel" aria-pressed="false">Hotels</button>
           <button class="tab" data-cat="activite" aria-pressed="false">Things to do</button>
           <button class="tab" data-cat="visite" aria-pressed="false">Sights</button>
@@ -182,6 +185,74 @@
               <div class="place__foot">
                 <div class="place__price"><strong>€€</strong><span>Mid-range</span></div>
                 <a href="restaurants.html" class="btn btn--dark btn--sm">Discover</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="place" data-place="maison-kayser-monge" data-cat="boulangerie" data-quartier="Latin Quarter" data-budget="1">
+            <div class="place__media">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Boulangerie_%C3%89ric_Kayser.jpg/960px-Boulangerie_%C3%89ric_Kayser.jpg" alt="Éric Kayser shop, place du Général-Patton" loading="lazy">
+              <span class="pill pill--light">Bakery</span>
+            </div>
+            <p class="bakery__credit">Photo : <a href="https://commons.wikimedia.org/wiki/File:Boulangerie_%C3%89ric_Kayser.jpg" target="_blank" rel="noopener">Thomon, CC BY-SA 4.0</a> · Wikimedia Commons</p>
+            <div class="place__body">
+              <span class="place__meta">5th arr. · Latin Quarter</span>
+              <h3><bdi>Maison Kayser</bdi></h3>
+              <p>Éric Kayser opened his first bakery on rue Monge on 13 September 1996 and brought liquid sourdough back into fashion.</p>
+              <div class="place__foot">
+                <div class="place__price"><strong>€</strong><span>Low budget</span></div>
+                <a href="restaurants.html?cat=boulangerie#restaurants" class="btn btn--dark btn--sm">Discover</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="place" data-place="paul-boulangerie" data-cat="boulangerie" data-quartier="All of Paris" data-budget="1">
+            <div class="place__media">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Kiosque_Paul%2C_Jardin_du_Carrousel%2C_Paris_2009.jpg/960px-Kiosque_Paul%2C_Jardin_du_Carrousel%2C_Paris_2009.jpg" alt="Paul kiosk in the Jardin du Carrousel (2009)" loading="lazy">
+              <span class="pill pill--light">Bakery chain</span>
+            </div>
+            <p class="bakery__credit">Photo : <a href="https://commons.wikimedia.org/wiki/File:Kiosque_Paul,_Jardin_du_Carrousel,_Paris_2009.jpg" target="_blank" rel="noopener">Alex Proimos, CC BY 2.0</a> · Wikimedia Commons</p>
+            <div class="place__body">
+              <span class="place__meta">All of Paris · Stations and central areas</span>
+              <h3><bdi>Paul</bdi></h3>
+              <p>A family story that began in 1889 in Croix, near Lille, later run by the Holder family.</p>
+              <div class="place__foot">
+                <div class="place__price"><strong>€</strong><span>Low budget</span></div>
+                <a href="restaurants.html?cat=boulangerie#restaurants" class="btn btn--dark btn--sm">Discover</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="place" data-place="brioche-doree" data-cat="boulangerie" data-quartier="All of Paris" data-budget="1">
+            <div class="place__media">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/La_Brioche_Dor%C3%A9e%2C_144_Avenue_des_Champs-%C3%89lys%C3%A9es%2C_6_March_2015.jpg/960px-La_Brioche_Dor%C3%A9e%2C_144_Avenue_des_Champs-%C3%89lys%C3%A9es%2C_6_March_2015.jpg" alt="Brioche Dorée terrace on the Champs-Élysées (2015)" loading="lazy">
+              <span class="pill pill--light">Bakery café</span>
+            </div>
+            <p class="bakery__credit">Photo : <a href="https://commons.wikimedia.org/wiki/File:La_Brioche_Dor%C3%A9e,_144_Avenue_des_Champs-%C3%89lys%C3%A9es,_6_March_2015.jpg" target="_blank" rel="noopener">Ana Paula Hirama, CC BY-SA 2.0</a> · Wikimedia Commons</p>
+            <div class="place__body">
+              <span class="place__meta">All of Paris · Stations and shopping centres</span>
+              <h3><bdi>Brioche Dorée</bdi></h3>
+              <p>The bakery-café chain founded in 1976 in Brest by Louis Le Duff.</p>
+              <div class="place__foot">
+                <div class="place__price"><strong>€</strong><span>Low budget</span></div>
+                <a href="restaurants.html?cat=boulangerie#restaurants" class="btn btn--dark btn--sm">Discover</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="place" data-place="poilane-cherche-midi" data-cat="boulangerie" data-quartier="Saint-Germain-des-Prés" data-budget="1">
+            <div class="place__media">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Paris_6e_Rue_du_Cherche-Midi_8_Poil%C3%A2ne_321.jpg/960px-Paris_6e_Rue_du_Cherche-Midi_8_Poil%C3%A2ne_321.jpg" alt="Poilâne shopfront, 8 rue du Cherche-Midi" loading="lazy">
+              <span class="pill pill--light">Historic bakery</span>
+            </div>
+            <p class="bakery__credit">Photo : <a href="https://commons.wikimedia.org/wiki/File:Paris_6e_Rue_du_Cherche-Midi_8_Poil%C3%A2ne_321.jpg" target="_blank" rel="noopener">GFreihalter, CC BY-SA 4.0</a> · Wikimedia Commons</p>
+            <div class="place__body">
+              <span class="place__meta">6th arr. · Saint-Germain-des-Prés</span>
+              <h3><bdi>Poilâne</bdi></h3>
+              <p>Pierre Poilâne opened this bakery in 1932.</p>
+              <div class="place__foot">
+                <div class="place__price"><strong>€</strong><span>Low budget</span></div>
+                <a href="restaurants.html?cat=boulangerie#restaurants" class="btn btn--dark btn--sm">Discover</a>
               </div>
             </div>
           </article>
@@ -492,6 +563,7 @@
         <h4>The guide</h4>
         <ul>
           <li><a href="restaurants.html">Restaurants</a></li>
+          <li><a href="restaurants.html?cat=boulangerie#restaurants">Bakeries</a></li>
           <li><a href="hotels.html">Hotels</a></li>
           <li><a href="activites.html">Things to do</a></li>
           <li><a href="a-visiter.html">Sights</a></li>
