@@ -113,6 +113,13 @@ RESTOS_CE = [
     "براسري شهيرة بديكورها المذهل على طراز آر نوفو من عام 1900: سقف زجاجي وخزف وزجاج ملوّن. مطبخ فرنسي تقليدي."],
    [["Rue Marbeuf", "Art nouveau 1900"], ["Rue Marbeuf", "1900 Art Nouveau"], ["شارع ماربوف", "آر نوفو 1900"]],
    2, "1554907984-15263bfd63bd", ["Salle d'époque aux murs rouges ornés de tableaux", "Period room with red walls hung with paintings", "قاعة قديمة بجدران حمراء مزيّنة باللوحات"]],
+  ["baroche", "Baroche", ["Brasserie", "Brasserie", "براسري"], "101 rue La Boétie, 75008",
+   ["Métro 1 et 9 Franklin D. Roosevelt", "Metro 1 and 9 Franklin D. Roosevelt", "المترو 1 و9 محطة فرانكلين روزفلت"],
+   ["Une brasserie de quartier à l'angle de la rue de Ponthieu et de la rue La Boétie : cuisine française traditionnelle, charcuteries et pâté en croûte maison, service du matin au soir.",
+    "A neighbourhood brasserie on the corner of rue de Ponthieu and rue La Boétie: traditional French cooking, charcuterie and house pâté en croûte, served from morning to night.",
+    "براسري حيّ على زاوية شارع بونتيو وشارع لا بويسي: مطبخ فرنسي تقليدي ولحوم مقدّدة وفطيرة باتيه منزلية، مع خدمة من الصباح حتى المساء."],
+   [["Rue de Ponthieu", "Pâté en croûte", "Service continu"], ["Rue de Ponthieu", "Pâté en croûte", "All-day service"], ["شارع بونتيو", "فطيرة باتيه", "خدمة متواصلة"]],
+   2, "1414235077428-338989a2e8c0", ["Assiette servie sur une table de restaurant", "A plate served on a restaurant table", "طبق مقدَّم على طاولة مطعم"]],
 ]
 
 T = {
@@ -130,12 +137,14 @@ METRO = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="cur
 T.each do |dir, t|
   f = dir + "restaurants.html"
   s = File.read(f, encoding: "utf-8")
-  if s.include?('data-cat="champs" data-quartier')
+  first_run = !s.include?('data-cat="champs" data-quartier')
+  todo = RESTOS_CE.reject { |r| s.include?(%(data-place="#{r[0]}")) }
+  if todo.empty?
     puts "#{f}: déjà fait"
     next
   end
   c = t[:col]
-  cards = RESTOS_CE.map do |slug, name, type, addr, metro, text, chips, budget, photo, alt|
+  cards = todo.map do |slug, name, type, addr, metro, text, chips, budget, photo, alt|
     <<~CARD.chomp
       <article class="place" data-place="#{slug}" data-cat="champs" data-quartier="#{t[:quartier]}" data-budget="#{budget}">
                   <div class="place__media">
@@ -158,11 +167,20 @@ T.each do |dir, t|
     CARD
   end
 
-  # Insère les cartes à la fin de la grille des restaurants
-  empty = s.index('<div class="empty" id="empty"') or abort("#{f}: grille introuvable")
-  last = s.rindex("</article>", empty) or abort("#{f}: dernière carte introuvable")
+  # Insère les cartes après la dernière carte Champs-Élysées (ou à la fin de la grille au premier passage)
+  if first_run
+    empty = s.index('<div class="empty" id="empty"') or abort("#{f}: grille introuvable")
+    last = s.rindex("</article>", empty) or abort("#{f}: dernière carte introuvable")
+  else
+    last = s.index("</article>", s.rindex('data-cat="champs" data-quartier'))
+  end
   at = last + "</article>".length
   s.insert(at, "\n\n          " + cards.join("\n\n          "))
+  if !first_run
+    File.write(f, s)
+    puts "#{f}: #{todo.size} restaurant(s) ajouté(s) aux Champs-Élysées"
+    next
+  end
 
   # Onglet « Champs-Élysées » (après « Bouillons »)
   s.sub!(%r{(<button class="tab" data-cat="bouillon" aria-pressed="false">[^<]*</button>)}) { "#{$1}\n          <button class=\"tab\" data-cat=\"champs\" aria-pressed=\"false\">#{t[:tab]}</button>" } or abort("#{f}: onglet Bouillons introuvable")
