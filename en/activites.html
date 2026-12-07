@@ -8,11 +8,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/style.css?v=13">
+  <link rel="stylesheet" href="../assets/css/style.css?v=15">
   <link rel="icon" href="../assets/img/logo-mark.svg" type="image/svg+xml">
   <link rel="alternate" hreflang="fr" href="../activites.html">
   <link rel="alternate" hreflang="en" href="activites.html">
   <link rel="alternate" hreflang="ar" href="../ar/activites.html">
+  <link rel="stylesheet" href="../assets/css/stories.css?v=15">
 </head>
 <body>
 
@@ -144,7 +145,7 @@
 
         <div class="places" id="places">
 
-          <article class="place" data-cat="culture" data-quartier="Louvre" data-budget="1">
+          <article class="place" data-key="le-louvre-sans-la-foule" data-cat="culture" data-quartier="Louvre" data-budget="1">
             <div class="place__media">
               <img src="https://images.unsplash.com/photo-1567942585146-33d62b775db0?auto=format&fit=crop&w=800&q=80" alt="The Louvre pyramid and palace by day" loading="lazy">
               <span class="pill pill--light">Culture</span>
@@ -161,7 +162,7 @@
             </div>
           </article>
 
-          <article class="place" data-cat="culture" data-quartier="Pigalle" data-budget="0">
+          <article class="place" data-key="les-petits-musees-caches" data-cat="culture" data-quartier="Pigalle" data-budget="0">
             <div class="place__media">
               <img src="https://images.unsplash.com/photo-1554907984-15263bfd63bd?auto=format&fit=crop&w=800&q=80" alt="Museum salon with red walls covered in paintings" loading="lazy">
               <span class="pill pill--light">Culture</span>
@@ -178,7 +179,7 @@
             </div>
           </article>
 
-          <article class="place" data-cat="balade" data-quartier="Along the Seine" data-budget="1">
+          <article class="place" data-key="croisiere-au-coucher-du-soleil" data-cat="balade" data-quartier="Along the Seine" data-budget="1">
             <div class="place__media">
               <img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=800&q=80" alt="The Pont Alexandre III lit up at nightfall" loading="lazy">
               <span class="pill pill--light">Walk</span>
@@ -196,7 +197,7 @@
             </div>
           </article>
 
-          <article class="place" data-cat="balade" data-quartier="Île de la Cité" data-budget="0">
+          <article class="place" data-key="les-quais-de-notre-dame-au-pont-neuf" data-cat="balade" data-quartier="Île de la Cité" data-budget="0">
             <div class="place__media">
               <img src="https://images.unsplash.com/photo-1503917988258-f87a78e3c995?auto=format&fit=crop&w=800&q=80" alt="The Seine quays and the Eiffel Tower seen from the Île de la Cité" loading="lazy">
               <span class="pill pill--light">Walk</span>
@@ -214,7 +215,7 @@
             </div>
           </article>
 
-          <article class="place" data-cat="gourmand" data-quartier="Bastille" data-budget="0">
+          <article class="place" data-key="un-matin-au-marche" data-cat="gourmand" data-quartier="Bastille" data-budget="0">
             <div class="place__media">
               <img src="https://images.unsplash.com/photo-1488459716781-31db52582fe9?auto=format&fit=crop&w=800&q=80" alt="Market stall overflowing with fruit and vegetables" loading="lazy">
               <span class="pill pill--light">Food</span>
@@ -231,7 +232,7 @@
             </div>
           </article>
 
-          <article class="place" data-cat="gourmand" data-quartier="Le Marais" data-budget="3">
+          <article class="place" data-key="cours-de-croissants-et-viennoiseries" data-cat="gourmand" data-quartier="Le Marais" data-budget="3">
             <div class="place__media">
               <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=80" alt="Golden croissants dusted with sugar" loading="lazy">
               <span class="pill pill--light">Workshop</span>
@@ -248,7 +249,7 @@
             </div>
           </article>
 
-          <article class="place" data-cat="soiree" data-quartier="Pigalle" data-budget="2">
+          <article class="place" data-key="concert-dans-une-salle-mythique" data-cat="soiree" data-quartier="Pigalle" data-budget="2">
             <div class="place__media">
               <img src="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=800&q=80" alt="Crowd in front of a concert stage under the lights" loading="lazy">
               <span class="pill pill--light">Night out</span>
@@ -265,7 +266,7 @@
             </div>
           </article>
 
-          <article class="place" data-cat="soiree" data-quartier="Le Marais" data-budget="2">
+          <article class="place" data-key="bars-a-cocktails-caches" data-cat="soiree" data-quartier="Le Marais" data-budget="2">
             <div class="place__media">
               <img src="https://images.unsplash.com/photo-1485872299829-c673f5194813?auto=format&fit=crop&w=800&q=80" alt="Friends toasting with cocktails" loading="lazy">
               <span class="pill pill--light">Night out</span>
@@ -525,6 +526,14 @@
     </div>
   </footer>
 
-  <script src="../assets/js/main.js?v=13"></script>
+  <div class="mc-tabbar"><nav aria-label="App navigation">
+    <a href="index.html" data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/></svg>Home</a>
+    <a href="index.html#explorer" data-tab="explore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Explore</a>
+    <a href="salons.html" data-tab="agenda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Agenda</a>
+    <a href="favoris.html" data-tab="fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Favourites</a>
+  </nav></div>
+  <script src="../assets/js/main.js?v=15"></script>
+  <script src="../assets/js/index-en.js?v=15"></script>
+  <script src="../assets/js/stories.js?v=15"></script>
 </body>
 </html>

@@ -1,0 +1,311 @@
+# Accueil « Stories » (maquette C), page Favoris et barre d'onglets du bas, en FR, EN et AR.
+#
+# 1. Lit toutes les cartes .place des pages Restaurants, Hôtels, Activités et À visiter, leur ajoute un
+#    attribut data-key (identique dans les 3 langues) et écrit l'index de recherche assets/js/index-<lang>.js.
+# 2. Génère index.html (accueil Stories) et favoris.html dans chaque langue. Le formulaire de contact
+#    et le pied de page de l'ancien accueil sont conservés tels quels.
+# 3. Ajoute la barre d'onglets du bas (Accueil, Explorer, Agenda, Favoris) et les cœurs favoris aux autres pages.
+#
+# Usage (depuis la racine du projet) : LANG=en_US.UTF-8 ruby -Eutf-8:utf-8 wp-integration/data/build-accueil.rb
+
+require "json"
+
+DIRS = { "" => :fr, "en/" => :en, "ar/" => :ar }
+PAGES = %w[restaurants hotels activites a-visiter]
+OTHER_PAGES = %w[restaurants hotels activites a-visiter reserver salons]
+VERSION = "15"
+
+def strip(h) = h.to_s.gsub(/<[^>]+>/, "").gsub("&amp;", "&").gsub(/\s+/, " ").strip
+def esc(s) = s.to_s.gsub("&", "&amp;").gsub("<", "&lt;").gsub(">", "&gt;").gsub('"', "&quot;")
+def slug(s) = s.unicode_normalize(:nfd).gsub(/\p{Mn}/, "").downcase.gsub(/[^a-z0-9]+/, "-").gsub(/^-|-$/, "")[0, 70]
+
+# Coordonnées (approximatives, à quelques dizaines de mètres) des adresses à lieu fixe, pour « Près de vous ».
+# Clé = nom français de la carte.
+GEO = {
+  "La tour Eiffel" => [48.8584, 2.2945], "L'Arc de Triomphe" => [48.8738, 2.2950],
+  "Le musée du Louvre" => [48.8606, 2.3376], "Musée Carnavalet" => [48.8575, 2.3625],
+  "Notre-Dame et l'île de la Cité" => [48.8530, 2.3499], "Montmartre et le Sacré-Cœur" => [48.8867, 2.3431],
+  "L'esplanade du Trocadéro" => [48.8619, 2.2888], "Les toits des grands magasins" => [48.8738, 2.3320],
+  "Bouillon Chartier – Grands Boulevards" => [48.8719, 2.3436], "Bouillon Chartier – Montparnasse" => [48.8434, 2.3283],
+  "Bouillon Chartier – Gare de l'Est" => [48.8762, 2.3584], "Bouillon Pigalle" => [48.8822, 2.3375],
+  "Bouillon République" => [48.8658, 2.3655], "Bouillon Julien" => [48.8714, 2.3536],
+  "Bouillon Racine" => [48.8506, 2.3410], "Le Petit Bouillon Pharamond" => [48.8628, 2.3478],
+  "Café de Flore" => [48.8541, 2.3325], "Les Deux Magots" => [48.8540, 2.3332], "Angelina" => [48.8650, 2.3284],
+  "Café de la Paix" => [48.8708, 2.3316], "Ladurée Champs-Élysées" => [48.8712, 2.3013],
+  "Le Fouquet's" => [48.8719, 2.3003], "La Fermette Marbeuf" => [48.8689, 2.3022],
+  "Maison Kayser" => [48.8495, 2.3510], "Poilâne" => [48.8511, 2.3283], "Stohrer" => [48.8648, 2.3468],
+  "Du Pain et des Idées" => [48.8705, 2.3631], "Utopie" => [48.8663, 2.3716], "Le Grenier à Pain" => [48.8846, 2.3381],
+}
+
+# ---------- 1. Cartes et index de recherche ----------
+CARD_RE = %r{<article class="place"[^>]*>.*?</article>}m
+fr_keys = {}
+PAGES.each do |page|
+  fr = File.read("#{page}.html", encoding: "utf-8")
+  fr_keys[page] = fr.scan(CARD_RE).map do |a|
+    name = strip(a[%r{<h3>(.*?)</h3>}m, 1])
+    [a[/data-place="([^"]+)"/, 1] || slug(name), name]
+  end
+end
+
+INDEX = {}
+DIRS.each do |dir, lang|
+  INDEX[lang] = []
+  PAGES.each do |page|
+    f = "#{dir}#{page}.html"
+    s = File.read(f, encoding: "utf-8")
+    i = -1
+    s.gsub!(CARD_RE) do |a|
+      i += 1
+      key, fr_name = fr_keys[page].fetch(i) { abort "#{f}: carte #{i} absente en français" }
+      a = a.sub(/ data-key="[^"]*"/, "").sub('<article class="place"', %(<article class="place" data-key="#{key}"))
+      body = a[%r{<div class="place__body">(.*)}m, 1]
+      desc = body.scan(%r{<p>(.*?)</p>}m).map { |x| strip(x[0]) }.first.to_s
+      e = {
+        k: key, n: strip(a[%r{<h3>(.*?)</h3>}m, 1]), c: strip(a[%r{<span class="pill[^"]*">(.*?)</span>}m, 1]),
+        m: strip(a[%r{class="place__meta">(.*?)</span>}m, 1]), d: desc.split(/(?<=[.!?])\s/).first.to_s,
+        i: a[/<img src="([^"]+)"/, 1], u: "#{page}.html?place=#{key}", t: a[/data-cat="([^"]+)"/, 1],
+      }
+      # Texte de recherche : description complète et puces
+      e[:s] = (body.scan(%r{<p>(.*?)</p>}m).map { |x| strip(x[0]) } + a.scan(%r{<li>(.*?)</li>}m).map { |x| strip(x[0]) }).join(" ")
+      e[:g] = GEO[fr_name] if GEO[fr_name]
+      INDEX[lang] << e
+      a
+    end
+    File.write(f, s)
+  end
+  File.write("assets/js/index-#{lang}.js",
+             "// Généré par wp-integration/data/build-accueil.rb : toutes les adresses du guide, pour la recherche et l'accueil.\n" \
+             "window.INSIDER_INDEX = #{JSON.generate(INDEX[lang])};\n")
+  puts "assets/js/index-#{lang}.js : #{INDEX[lang].size} adresses, #{INDEX[lang].count { |e| e[:g] }} localisées"
+end
+
+# ---------- Textes ----------
+T = {
+  fr: {
+    title: "insider in Paris — on sort où ?", fav_title: "Mes favoris — insider in Paris",
+    desc: "Le guide de Paris par ceux qui y vivent : restaurants, boulangeries, hôtels, sorties et adresses près de vous.",
+    day: "Bonjour, on fait <em>quoi aujourd'hui ?</em>", night: "Bonsoir, on sort <em>où ce soir ?</em>",
+    themes: "Thèmes", search: "Un resto, un quartier, une envie…", search_label: "Rechercher dans le guide",
+    picks: "Coups de cœur du jour", all: "Tout voir", envies_h: "Envie de…",
+    near: "Près de vous", near_default: "Le Marais", around: "Autour de moi", map: "Carte",
+    tab_home: "Accueil", tab_explore: "Explorer", tab_agenda: "Agenda", tab_fav: "Favoris",
+    fav_h1: "Mes <em>favoris</em>", fav_lead: "Les adresses que vous avez aimées, gardées sur cet appareil.",
+    nav: "Navigation de l'application", lang: "Langue",
+    stories: [["Restos", "restaurants.html", "restaurant"], ["Boulangeries", "restaurants.html?cat=boulangerie#restaurants", "boulangerie"],
+              ["Cafés", "restaurants.html?cat=cafe#restaurants", "cafe"], ["Hôtels", "hotels.html", "hotel"],
+              ["Musées", "a-visiter.html?cat=musee#lieux", "musee"], ["Balades", "activites.html?cat=balade#activites", "balade"],
+              ["La nuit", "activites.html?cat=soiree#activites", "soiree"], ["Salons", "salons.html", "salon"]],
+    envies: [["Un brunch", "restaurants.html?cat=cafe#restaurants", "brach"], ["Un croissant", "restaurants.html?cat=boulangerie#restaurants", "stohrer"],
+             ["Voir Paris d'en haut", "a-visiter.html?cat=panorama#lieux", "trocadero"], ["Une soirée", "activites.html?cat=soiree#activites", "soiree"]],
+  },
+  en: {
+    title: "insider in Paris — where to tonight?", fav_title: "My favourites — insider in Paris",
+    desc: "The Paris guide by people who live there: restaurants, bakeries, hotels, outings and places near you.",
+    day: "Good morning, what shall we <em>do today?</em>", night: "Good evening, where shall we <em>go tonight?</em>",
+    themes: "Themes", search: "A restaurant, a neighbourhood, a craving…", search_label: "Search the guide",
+    picks: "Today's favourites", all: "See all", envies_h: "In the mood for…",
+    near: "Near you", near_default: "Le Marais", around: "Around me", map: "Map",
+    tab_home: "Home", tab_explore: "Explore", tab_agenda: "Agenda", tab_fav: "Favourites",
+    fav_h1: "My <em>favourites</em>", fav_lead: "The places you liked, saved on this device.",
+    nav: "App navigation", lang: "Language",
+    stories: [["Restaurants", "restaurants.html", "restaurant"], ["Bakeries", "restaurants.html?cat=boulangerie#restaurants", "boulangerie"],
+              ["Cafés", "restaurants.html?cat=cafe#restaurants", "cafe"], ["Hotels", "hotels.html", "hotel"],
+              ["Museums", "a-visiter.html?cat=musee#lieux", "musee"], ["Walks", "activites.html?cat=balade#activites", "balade"],
+              ["Nightlife", "activites.html?cat=soiree#activites", "soiree"], ["Fairs", "salons.html", "salon"]],
+    envies: [["A brunch", "restaurants.html?cat=cafe#restaurants", "brach"], ["A croissant", "restaurants.html?cat=boulangerie#restaurants", "stohrer"],
+             ["Paris from above", "a-visiter.html?cat=panorama#lieux", "trocadero"], ["A night out", "activites.html?cat=soiree#activites", "soiree"]],
+  },
+  ar: {
+    title: "insider in باريس — أين نخرج؟", fav_title: "مفضلاتي — insider in باريس",
+    desc: "دليل باريس من سكانها: مطاعم ومخابز وفنادق ونزهات وعناوين بالقرب منك.",
+    day: "صباح الخير، <em>ماذا نفعل اليوم؟</em>", night: "مساء الخير، <em>أين نخرج الليلة؟</em>",
+    themes: "مواضيع", search: "مطعم، حيّ، رغبة…", search_label: "ابحث في الدليل",
+    picks: "مختارات اليوم", all: "عرض الكل", envies_h: "رغبة في…",
+    near: "بالقرب منك", near_default: "لو ماريه", around: "حولي", map: "الخريطة",
+    tab_home: "الرئيسية", tab_explore: "استكشف", tab_agenda: "المواعيد", tab_fav: "المفضلة",
+    fav_h1: "<em>مفضلاتي</em>", fav_lead: "العناوين التي أعجبتك، محفوظة على هذا الجهاز.",
+    nav: "تنقل التطبيق", lang: "اللغة",
+    stories: [["مطاعم", "restaurants.html", "restaurant"], ["مخابز", "restaurants.html?cat=boulangerie#restaurants", "boulangerie"],
+              ["مقاهٍ", "restaurants.html?cat=cafe#restaurants", "cafe"], ["فنادق", "hotels.html", "hotel"],
+              ["متاحف", "a-visiter.html?cat=musee#lieux", "musee"], ["نزهات", "activites.html?cat=balade#activites", "balade"],
+              ["السهر", "activites.html?cat=soiree#activites", "soiree"], ["معارض", "salons.html", "salon"]],
+    envies: [["برانش", "restaurants.html?cat=cafe#restaurants", "brach"], ["كرواسون", "restaurants.html?cat=boulangerie#restaurants", "stohrer"],
+             ["باريس من الأعلى", "a-visiter.html?cat=panorama#lieux", "trocadero"], ["سهرة", "activites.html?cat=soiree#activites", "soiree"]],
+  },
+}
+
+# Image d'un thème : la première carte de la catégorie (ou de la page), ou une photo choisie
+def theme_img(lang, cat, url)
+  idx = INDEX[lang]
+  pick = {
+    "restaurant" => idx.find { |e| e[:k] =~ /bouillon/ }, "hotel" => idx.find { |e| e[:u].start_with?("hotels") },
+    "salon" => idx.find { |e| e[:k] =~ /arc-de-triomphe/ }, "brach" => idx.find { |e| e[:k] =~ /brach/ },
+    "stohrer" => idx.find { |e| e[:k] =~ /stohrer/ }, "trocadero" => idx.find { |e| e[:k] =~ /trocadero/ },
+  }[cat] || idx.find { |e| e[:t] == cat } || idx.first
+  pick[:i]
+end
+
+LOGO = <<~SVG.chomp
+  <svg width="38" height="38" viewBox="0 0 72 72" aria-hidden="true"><defs><linearGradient id="mcsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbd3e1"/><stop offset=".45" stop-color="#f48fb4"/><stop offset=".68" stop-color="#e8457f"/></linearGradient><clipPath id="mcdisc"><circle cx="36" cy="36" r="34"/></clipPath></defs><g clip-path="url(#mcdisc)"><rect width="72" height="72" fill="url(#mcsky)"/><circle cx="36" cy="47" r="11" fill="#ffffff"/><rect y="47" width="72" height="26" fill="#4a4a52"/><path d="M36 9L36.9 15H37.8L39.2 29H40.6L44.6 47H40.6Q36 40 31.4 47H27.4L31.4 29H32.8L34.2 15H35.1Z" fill="#4a4a52"/></g></svg>
+SVG
+ICON = {
+  home: '<path d="M4 11l8-7 8 7v9H4z"/>', explore: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+  agenda: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+  fav: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+}
+SEARCH_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>'
+PIN_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>'
+
+def tabbar(t, active, home_prefix = "")
+  tabs = [[:home, "index.html", t[:tab_home]], [:explore, "index.html#explorer", t[:tab_explore]],
+          [:agenda, "salons.html", t[:tab_agenda]], [:fav, "favoris.html", t[:tab_fav]]]
+  links = tabs.map do |k, href, label|
+    href = home_prefix + href.sub("index.html", "") if k == :explore && active == :home
+    cur = k == active ? ' class="on" aria-current="page"' : ""
+    %(<a href="#{href}"#{cur} data-tab="#{k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">#{ICON[k]}</svg>#{label}</a>)
+  end
+  %(<div class="mc-tabbar"><nav aria-label="#{t[:nav]}">\n    #{links.join("\n    ")}\n  </nav></div>)
+end
+
+def lang_switch(t, lang, page)
+  items = { fr: ["FR", "", "fr"], en: ["EN", "en/", "en"], ar: ["ع", "ar/", "ar"] }
+  up = lang == :fr ? "" : "../"
+  links = items.map do |k, (label, d, code)|
+    cur = k == lang ? ' aria-current="true"' : %( hreflang="#{code}")
+    %(<a href="#{up}#{d}#{page}" lang="#{code}"#{cur}>#{label}</a>)
+  end
+  %(<nav class="mc-lang" aria-label="#{t[:lang]}">#{links.join}</nav>)
+end
+
+def head_for(src, t, extra_title = nil)
+  head = src[%r{<head>.*?</head>}m]
+  head = head.sub(%r{<title>.*?</title>}, "<title>#{esc(extra_title || t[:title])}</title>")
+  head = head.sub(%r{<meta name="description" content="[^"]*">}, %(<meta name="description" content="#{esc(t[:desc])}">))
+  head = head.sub(%r{family=Inter:wght@400;500;600&display=swap}, "family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Fraunces:opsz,wght@9..144,600&display=swap")
+  head = head.gsub(/style\.css\?v=\d+/, "style.css?v=#{VERSION}")
+  head = head.gsub(%r{\n  <link rel="stylesheet" href="[^"]*stories\.css[^"]*">}, "")
+  head.sub("</head>", %(  <link rel="stylesheet" href="#{t[:up]}assets/css/stories.css?v=#{VERSION}">\n</head>))
+end
+
+# ---------- 2. Accueil et Favoris ----------
+DIRS.each do |dir, lang|
+  t = T[lang].merge(up: dir.empty? ? "" : "../")
+  src = File.read("#{dir}index.html", encoding: "utf-8")
+  contact = src[%r{    <!-- =+ (CONTACT|التواصل) =+ -->.*?</section>\n}m] or abort("#{dir}index.html : contact introuvable")
+  footer = src[%r{  <!-- =+ (PIED DE PAGE|FOOTER|التذييل)[^>]*-->.*?</footer>\n}m] || src[%r{  <footer class="site-footer">.*?</footer>\n}m] or abort("#{dir}index.html : pied de page introuvable")
+  footer = footer.gsub('href="#quartiers"', 'href="a-visiter.html"').gsub('href="#histoires"', 'href="activites.html"')
+  html_open = src[/<!doctype html>\s*<html[^>]*>/mi] or abort("#{dir}index.html : <html> introuvable")
+
+  stories = t[:stories].map do |label, href, cat|
+    %(<a class="mc-story" href="#{href}"><span class="ring"><span class="ph"><img src="#{theme_img(lang, cat, href)}" alt="" loading="lazy"></span></span>#{label}</a>)
+  end
+  envies = t[:envies].map do |label, href, cat|
+    %(<a href="#{href}" class="mc-envie"><span class="ph"><img src="#{theme_img(lang, cat, href)}" alt="" loading="lazy"></span><span>#{label}</span></a>)
+  end
+
+  home = <<~HTML
+    #{html_open}
+    #{head_for(src, t)}
+    <body class="mc-page">
+
+      <div class="mc">
+        <div class="narrow">
+          <header class="mc-top">
+            <a href="index.html" class="mc-logo" aria-label="insider in Paris">
+              #{LOGO}
+              <span><b>insider in</b><small>PARIS</small></span>
+            </a>
+            #{lang_switch(t, lang, "index.html")}
+          </header>
+
+          <div class="mc-hello"><p id="mc-date"></p><h1 id="mc-greet" data-day="#{esc(t[:day])}" data-night="#{esc(t[:night])}">#{t[:night]}</h1></div>
+
+          <nav class="mc-stories" aria-label="#{t[:themes]}">
+            #{stories.join("\n        ")}
+          </nav>
+
+          <form class="mc-search" id="explorer" role="search" onsubmit="return false">
+            #{SEARCH_SVG}
+            <input id="mc-q" type="search" placeholder="#{esc(t[:search])}" aria-label="#{esc(t[:search_label])}" autocomplete="off">
+          </form>
+          <div class="mc-near mc-results" id="mc-results" aria-live="polite" hidden></div>
+
+          <div class="mc-h"><h2>#{t[:picks]}</h2><a href="a-visiter.html">#{t[:all]}</a></div>
+          <div class="hscroll mc-snap" id="mc-picks"></div>
+
+          <div class="mc-h"><h2>#{t[:envies_h]}</h2></div>
+          <div class="mc-envies">
+            #{envies.join("\n        ")}
+          </div>
+
+          <div class="mc-h"><h2>#{t[:near]} · <span id="mc-area">#{t[:near_default]}</span></h2><a href="https://www.openstreetmap.org/#map=15/48.8576/2.3622" id="mc-map" target="_blank" rel="noopener">#{t[:map]}</a></div>
+          <button type="button" class="mc-locate" id="mc-locate">#{PIN_SVG}#{t[:around]}</button>
+          <div class="mc-near" id="mc-near"></div>
+        </div>
+      </div>
+
+      <main class="mc-classic">
+
+    #{contact}
+      </main>
+
+    #{footer}
+      #{tabbar(t, :home)}
+
+      <script src="assets/js/main.js?v=#{VERSION}"></script>
+      <script src="#{t[:up]}assets/js/index-#{lang}.js?v=#{VERSION}"></script>
+      <script src="#{t[:up]}assets/js/stories.js?v=#{VERSION}"></script>
+    </body>
+    </html>
+  HTML
+  # Liens d'assets : dans en/ et ar/, l'ancien accueil utilise déjà ../assets
+  home = home.gsub(%(src="assets/js/main.js), %(src="#{t[:up]}assets/js/main.js))
+  File.write("#{dir}index.html", home.gsub(/\n{3,}/, "\n\n"))
+
+  fav = <<~HTML
+    #{html_open}
+    #{head_for(src, t, t[:fav_title]).sub(/(<link rel="alternate" hreflang="[a-z]+" href="[^"]*?)index\.html">/) { "#{$1}favoris.html\">" }.gsub(/(<link rel="alternate" hreflang="[a-z]+" href="[^"]*?)index\.html">/) { "#{$1}favoris.html\">" }}
+    <body class="mc-page">
+
+      <div class="mc">
+        <div class="narrow">
+          <header class="mc-top">
+            <a href="index.html" class="mc-logo" aria-label="insider in Paris">
+              #{LOGO}
+              <span><b>insider in</b><small>PARIS</small></span>
+            </a>
+            #{lang_switch(t, lang, "favoris.html")}
+          </header>
+          <div class="mc-hello"><h1>#{t[:fav_h1]}</h1><p>#{t[:fav_lead]}</p></div>
+          <div class="mc-near" id="mc-favs"></div>
+        </div>
+      </div>
+
+      #{tabbar(t, :fav)}
+
+      <script src="#{t[:up]}assets/js/index-#{lang}.js?v=#{VERSION}"></script>
+      <script src="#{t[:up]}assets/js/stories.js?v=#{VERSION}"></script>
+    </body>
+    </html>
+  HTML
+  File.write("#{dir}favoris.html", fav.gsub(/\n{3,}/, "\n\n"))
+  puts "#{dir}index.html et #{dir}favoris.html : accueil Stories"
+
+  # ---------- 3. Barre d'onglets et cœurs sur les autres pages ----------
+  OTHER_PAGES.each do |page|
+    f = "#{dir}#{page}.html"
+    s = File.read(f, encoding: "utf-8")
+    s.sub!(%r{\n  <div class="mc-tabbar">.*?</nav></div>(?=\n)}m, "")
+    s.gsub!(%r{\n  <script src="[^"]*assets/js/(index-[a-z]+|stories)\.js[^"]*"></script>}, "")
+    s.sub!(%r{\n  <link rel="stylesheet" href="[^"]*stories\.css[^"]*">}, "")
+    s.gsub!(/(style\.css|main\.js)\?v=\d+/) { "#{$1}?v=#{VERSION}" }
+    s.sub!("</head>", %(  <link rel="stylesheet" href="#{t[:up]}assets/css/stories.css?v=#{VERSION}">\n</head>))
+    active = page == "salons" ? :agenda : nil
+    s.sub!(%r{(\n  <script src="[^"]*main\.js[^"]*"></script>)}) do
+      "\n  #{tabbar(t, active)}#{$1}\n  <script src=\"#{t[:up]}assets/js/index-#{lang}.js?v=#{VERSION}\"></script>\n  <script src=\"#{t[:up]}assets/js/stories.js?v=#{VERSION}\"></script>"
+    end or abort("#{f}: script main.js introuvable")
+    File.write(f, s)
+  end
+  puts "#{dir}: barre d'onglets ajoutée à #{OTHER_PAGES.size} pages"
+end

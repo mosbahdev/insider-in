@@ -8,11 +8,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=13">
+  <link rel="stylesheet" href="assets/css/style.css?v=15">
   <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
   <link rel="alternate" hreflang="fr" href="a-visiter.html">
   <link rel="alternate" hreflang="en" href="en/a-visiter.html">
   <link rel="alternate" hreflang="ar" href="ar/a-visiter.html">
+  <link rel="stylesheet" href="assets/css/stories.css?v=15">
 </head>
 <body>
 
@@ -143,7 +144,7 @@
 
         <div class="places" id="places">
 
-          <article class="place" data-cat="monument" data-quartier="Tour Eiffel" data-budget="2">
+          <article class="place" data-key="la-tour-eiffel" data-cat="monument" data-quartier="Tour Eiffel" data-budget="2">
             <div class="place__media">
               <img src="https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?auto=format&fit=crop&w=800&q=80" alt="La tour Eiffel sous un ciel bleu" loading="lazy">
               <span class="pill pill--light">Monument</span>
@@ -161,7 +162,7 @@
             </div>
           </article>
 
-          <article class="place" data-cat="monument" data-quartier="Champs-Élysées" data-budget="1">
+          <article class="place" data-key="l-arc-de-triomphe" data-cat="monument" data-quartier="Champs-Élysées" data-budget="1">
             <div class="place__media">
               <img src="https://images.unsplash.com/photo-1509439581779-6298f75bf6e5?auto=format&fit=crop&w=800&q=80" alt="L'Arc de Triomphe et ses sculptures au soleil" loading="lazy">
               <span class="pill pill--light">Monument</span>
@@ -178,7 +179,7 @@
             </div>
           </article>
 
-          <article class="place" data-cat="musee" data-quartier="Louvre" data-budget="1">
+          <article class="place" data-key="le-musee-du-louvre" data-cat="musee" data-quartier="Louvre" data-budget="1">
             <div class="place__media">
               <img src="https://images.unsplash.com/photo-1567942585146-33d62b775db0?auto=format&fit=crop&w=800&q=80" alt="La pyramide du Louvre et le palais en journée" loading="lazy">
               <span class="pill pill--light">Musée</span>
@@ -195,7 +196,7 @@
             </div>
           </article>
 
-          <article class="place" data-cat="musee" data-quartier="Le Marais" data-budget="0">
+          <article class="place" data-key="musee-carnavalet" data-cat="musee" data-quartier="Le Marais" data-budget="0">
             <div class="place__media">
               <img src="https://images.unsplash.com/photo-1554907984-15263bfd63bd?auto=format&fit=crop&w=800&q=80" alt="Salon d'époque aux murs rouges couverts de tableaux" loading="lazy">
               <span class="pill pill--light">Musée</span>
@@ -212,7 +213,7 @@
             </div>
           </article>
 
-          <article class="place" data-cat="quartier" data-quartier="Île de la Cité" data-budget="0">
+          <article class="place" data-key="notre-dame-et-l-ile-de-la-cite" data-cat="quartier" data-quartier="Île de la Cité" data-budget="0">
             <div class="place__media">
               <img src="https://images.unsplash.com/photo-1478391679764-b2d8b3cd1e94?auto=format&fit=crop&w=800&q=80" alt="Gargouille de Notre-Dame dominant Paris au coucher du soleil" loading="lazy">
               <span class="pill pill--light">Quartier</span>
@@ -230,7 +231,7 @@
             </div>
           </article>
 
-          <article class="place" data-cat="quartier" data-quartier="Montmartre" data-budget="0">
+          <article class="place" data-key="montmartre-et-le-sacre-c-ur" data-cat="quartier" data-quartier="Montmartre" data-budget="0">
             <div class="place__media">
               <img src="https://images.unsplash.com/photo-1471623432079-b009d30b6729?auto=format&fit=crop&w=800&q=80" alt="Rue pentue de Montmartre au petit matin" loading="lazy">
               <span class="pill pill--light">Quartier</span>
@@ -247,7 +248,7 @@
             </div>
           </article>
 
-          <article class="place" data-cat="panorama" data-quartier="Trocadéro" data-budget="0">
+          <article class="place" data-key="l-esplanade-du-trocadero" data-cat="panorama" data-quartier="Trocadéro" data-budget="0">
             <div class="place__media">
               <img src="https://images.unsplash.com/photo-1500313830540-7b6650a74fd0?auto=format&fit=crop&w=800&q=80" alt="La tour Eiffel illuminée au-dessus des toits à la tombée du jour" loading="lazy">
               <span class="pill pill--light">Point de vue</span>
@@ -264,7 +265,7 @@
             </div>
           </article>
 
-          <article class="place" data-cat="panorama" data-quartier="Opéra" data-budget="0">
+          <article class="place" data-key="les-toits-des-grands-magasins" data-cat="panorama" data-quartier="Opéra" data-budget="0">
             <div class="place__media">
               <img src="https://images.unsplash.com/photo-1550340499-a6c60fc8287c?auto=format&fit=crop&w=800&q=80" alt="Les toits de Paris vus d'en haut" loading="lazy">
               <span class="pill pill--light">Point de vue</span>
@@ -475,6 +476,14 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=13"></script>
+  <div class="mc-tabbar"><nav aria-label="Navigation de l'application">
+    <a href="index.html" data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/></svg>Accueil</a>
+    <a href="index.html#explorer" data-tab="explore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Explorer</a>
+    <a href="salons.html" data-tab="agenda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Agenda</a>
+    <a href="favoris.html" data-tab="fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Favoris</a>
+  </nav></div>
+  <script src="assets/js/main.js?v=15"></script>
+  <script src="assets/js/index-fr.js?v=15"></script>
+  <script src="assets/js/stories.js?v=15"></script>
 </body>
 </html>
