@@ -3,503 +3,67 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>insider in — Paris, from the inside</title>
-  <meta name="description" content="insider in helps travellers coming to Paris: restaurants, hotels, activities and places to visit, chosen the way a Parisian would.">
+  <title>insider in Paris — where to tonight?</title>
+  <meta name="description" content="The Paris guide by people who live there: restaurants, bakeries, hotels, outings and places near you.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/style.css?v=13">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css?v=14">
   <link rel="icon" href="../assets/img/logo-mark.svg" type="image/svg+xml">
   <link rel="alternate" hreflang="fr" href="../index.html">
   <link rel="alternate" hreflang="en" href="index.html">
   <link rel="alternate" hreflang="ar" href="../ar/index.html">
+  <link rel="stylesheet" href="../assets/css/stories.css?v=14">
 </head>
-<body>
+<body class="mc-page">
 
-  <!-- ============ HERO ============ -->
-  <div class="hero-shell">
-    <section class="hero">
-      <img class="hero__img"
-           src="https://images.unsplash.com/photo-1550340499-a6c60fc8287c?auto=format&fit=crop&w=2400&q=80"
-           alt="The rooftops of Paris, the Seine and the Eiffel Tower seen from above">
-
-      <header class="site-header">
-        <div class="wrap">
-          <a href="index.html" class="logo" aria-label="insider in Paris, home">
-            <svg class="logo__mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="15"/><path d="M11 3.6V6M10.5 6H11.5M10.6 6C10.6 13 10 19.5 7.6 24.6M11.4 6C11.4 13 12 19.5 14.4 24.6M9.8 15.4H12.2M8.9 20.2H13.1M9.3 24.6Q11 21.4 12.7 24.6M17.6 24.6V15.6M17.6 18.6C17.6 16.6 19 15.4 20.8 15.4C22.7 15.4 24 16.7 24 18.9V24.6"/></svg>
-            <span class="logo__text">insider in<small>Paris</small></span>
-          </a>
-          <nav class="nav" id="nav" aria-label="Main navigation">
-            <a href="index.html" aria-current="page">Home</a>
-            <a href="restaurants.html">Restaurants</a>
-            <a href="restaurants.html?cat=boulangerie#restaurants">Bakeries</a>
-            <a href="hotels.html">Hotels</a>
-            <a href="activites.html">Things to do</a>
-            <a href="a-visiter.html">Sights</a>
-            <a href="reserver.html">Book</a>
-          </nav>
-          <div class="header-actions">
-            <nav class="lang" aria-label="Language"><a href="../index.html" lang="fr" hreflang="fr">FR</a><a href="index.html" lang="en" aria-current="true">EN</a><a href="../ar/index.html" lang="ar" hreflang="ar">ع</a></nav>
-            <a href="#contact" class="btn btn--light btn--sm">Plan my trip</a>
-            <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
-              <span></span><span></span><span></span>
-            </button>
-          </div>
-        </div>
+  <div class="mc">
+    <div class="narrow">
+      <header class="mc-top">
+        <a href="index.html" class="mc-logo" aria-label="insider in Paris">
+          <svg width="38" height="38" viewBox="0 0 72 72" aria-hidden="true"><defs><linearGradient id="mcsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f6be0"/><stop offset=".45" stop-color="#ff6b8b"/><stop offset=".68" stop-color="#ffb36b"/></linearGradient><clipPath id="mcdisc"><circle cx="36" cy="36" r="34"/></clipPath></defs><g clip-path="url(#mcdisc)"><rect width="72" height="72" fill="url(#mcsky)"/><circle cx="36" cy="47" r="11" fill="#ffe4a0"/><rect y="47" width="72" height="26" fill="#24306e"/><path d="M36 9L36.9 15H37.8L39.2 29H40.6L44.6 47H40.6Q36 40 31.4 47H27.4L31.4 29H32.8L34.2 15H35.1Z" fill="#24306e"/></g></svg>
+          <span><b>insider in</b><small>PARIS</small></span>
+        </a>
+        <nav class="mc-lang" aria-label="Language"><a href="../index.html" lang="fr" hreflang="fr">FR</a><a href="../en/index.html" lang="en" aria-current="true">EN</a><a href="../ar/index.html" lang="ar" hreflang="ar">ع</a></nav>
       </header>
 
-      <div class="hero__body">
-        <div class="wrap">
-          <div class="hero__text">
-            <span class="pill pill--glass">Paris, recommended by people who live here</span>
-            <h1>Find your Paris.<br>Live it like a local.</h1>
-            <p class="hero__lead">Restaurants, hotels, activities and places to visit: our tried-and-tested addresses for a great stay, from the first coffee to the last drink.</p>
-            <div class="hero__actions">
-              <a href="#adresses" class="btn btn--light">Explore our picks</a>
-              <a href="#histoires" class="hero__link">Our travel notes
-                <svg class="flip" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-              </a>
-            </div>
-          </div>
+      <div class="mc-hello"><p id="mc-date"></p><h1 id="mc-greet" data-day="Good morning, what shall we &lt;em&gt;do today?&lt;/em&gt;" data-night="Good evening, where shall we &lt;em&gt;go tonight?&lt;/em&gt;">Good evening, where shall we <em>go tonight?</em></h1></div>
 
-          <a href="#quartiers" class="spot" aria-label="See the Montmartre neighbourhood">
-            <img src="https://images.unsplash.com/photo-1471623432079-b009d30b6729?auto=format&fit=crop&w=600&q=80" alt="Montmartre street in the early morning">
-            <div class="spot__row">
-              <div>
-                <strong>Montmartre, 18th</strong>
-                <span>Pick of the month</span>
-              </div>
-              <span class="round-btn" aria-hidden="true">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
-              </span>
-            </div>
-          </a>
-        </div>
-      </div>
-    </section>
-  </div>
+      <nav class="mc-stories" aria-label="Themes">
+        <a class="mc-story" href="restaurants.html"><span class="ring"><span class="ph"><img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=800&q=80" alt="" loading="lazy"></span></span>Restaurants</a>
+        <a class="mc-story" href="restaurants.html?cat=boulangerie#restaurants"><span class="ring"><span class="ph"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Boulangerie_%C3%89ric_Kayser.jpg/960px-Boulangerie_%C3%89ric_Kayser.jpg" alt="" loading="lazy"></span></span>Bakeries</a>
+        <a class="mc-story" href="restaurants.html?cat=cafe#restaurants"><span class="ring"><span class="ph"><img src="https://images.unsplash.com/photo-1544148103-0773bf10d330?auto=format&fit=crop&w=800&q=80" alt="" loading="lazy"></span></span>Cafés</a>
+        <a class="mc-story" href="hotels.html"><span class="ring"><span class="ph"><img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80" alt="" loading="lazy"></span></span>Hotels</a>
+        <a class="mc-story" href="a-visiter.html?cat=musee#lieux"><span class="ring"><span class="ph"><img src="https://images.unsplash.com/photo-1567942585146-33d62b775db0?auto=format&fit=crop&w=800&q=80" alt="" loading="lazy"></span></span>Museums</a>
+        <a class="mc-story" href="activites.html?cat=balade#activites"><span class="ring"><span class="ph"><img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=800&q=80" alt="" loading="lazy"></span></span>Walks</a>
+        <a class="mc-story" href="activites.html?cat=soiree#activites"><span class="ring"><span class="ph"><img src="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=800&q=80" alt="" loading="lazy"></span></span>Nightlife</a>
+        <a class="mc-story" href="salons.html"><span class="ring"><span class="ph"><img src="https://images.unsplash.com/photo-1509439581779-6298f75bf6e5?auto=format&fit=crop&w=800&q=80" alt="" loading="lazy"></span></span>Fairs</a>
+      </nav>
 
-  <!-- ============ SEARCH ============ -->
-  <div class="search">
-    <div class="wrap">
-      <form id="search-form" aria-label="Find a place">
-        <div class="field">
-          <label for="s-cat">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-            I'm looking for
-          </label>
-          <select id="s-cat" name="cat">
-            <option value="all">A bit of everything</option>
-            <option value="restaurant">A restaurant</option>
-            <option value="boulangerie">A bakery</option>
-            <option value="hotel">A hotel</option>
-            <option value="activite">Something to do</option>
-            <option value="visite">A place to visit</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="s-quartier">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-            Neighbourhood
-          </label>
-          <select id="s-quartier" name="quartier">
-            <option value="all">All of Paris</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="s-date">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
-            Arrival
-          </label>
-          <input id="s-date" name="date" type="date">
-        </div>
-        <div class="field">
-          <label for="s-budget">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3.5 3.5 0 1 0 0 5M7.5 11h6M7.5 13h6"/></svg>
-            Budget
-          </label>
-          <select id="s-budget" name="budget">
-            <option value="all">Any budget</option>
-            <option value="0">Free</option>
-            <option value="1">€ · Low budget</option>
-            <option value="2">€€ · Mid-range</option>
-            <option value="3">€€€ · Treat yourself</option>
-          </select>
-        </div>
-        <button type="submit" class="btn btn--dark">
-          Find my places
-          <svg class="flip" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </button>
+      <form class="mc-search" id="explorer" role="search" onsubmit="return false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input id="mc-q" type="search" placeholder="A restaurant, a neighbourhood, a craving…" aria-label="Search the guide" autocomplete="off">
       </form>
+      <div class="mc-near mc-results" id="mc-results" aria-live="polite" hidden></div>
+
+      <div class="mc-h"><h2>Today's favourites</h2><a href="a-visiter.html">See all</a></div>
+      <div class="hscroll mc-snap" id="mc-picks"></div>
+
+      <div class="mc-h"><h2>In the mood for…</h2></div>
+      <div class="mc-envies">
+        <a href="restaurants.html?cat=cafe#restaurants" class="mc-envie"><span class="ph"><img src="https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?auto=format&fit=crop&w=800&q=80" alt="" loading="lazy"></span><span>A brunch</span></a>
+        <a href="restaurants.html?cat=boulangerie#restaurants" class="mc-envie"><span class="ph"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Patisserie_Stohrer_%28Paris%29.jpg/960px-Patisserie_Stohrer_%28Paris%29.jpg" alt="" loading="lazy"></span><span>A croissant</span></a>
+        <a href="a-visiter.html?cat=panorama#lieux" class="mc-envie"><span class="ph"><img src="https://images.unsplash.com/photo-1500313830540-7b6650a74fd0?auto=format&fit=crop&w=800&q=80" alt="" loading="lazy"></span><span>Paris from above</span></a>
+        <a href="activites.html?cat=soiree#activites" class="mc-envie"><span class="ph"><img src="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=800&q=80" alt="" loading="lazy"></span><span>A night out</span></a>
+      </div>
+
+      <div class="mc-h"><h2>Near you · <span id="mc-area">Le Marais</span></h2><a href="https://www.openstreetmap.org/#map=15/48.8576/2.3622" id="mc-map" target="_blank" rel="noopener">Map</a></div>
+      <button type="button" class="mc-locate" id="mc-locate"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Around me</button>
+      <div class="mc-near" id="mc-near"></div>
     </div>
   </div>
 
-  <main>
-
-    <!-- ============ PICKS ============ -->
-    <section class="section" id="adresses">
-      <div class="wrap">
-        <div class="head reveal">
-          <h2 class="h2">Places that make you feel Parisian.</h2>
-          <a href="#contact" class="btn btn--outline btn--sm">Ask for advice
-            <svg class="flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-        </div>
-
-        <div class="tabs" role="group" aria-label="Filter by category">
-          <button class="tab" data-cat="all" aria-pressed="true">All</button>
-          <button class="tab" data-cat="restaurant" aria-pressed="false">Restaurants</button>
-          <button class="tab" data-cat="boulangerie" aria-pressed="false">Bakeries</button>
-          <button class="tab" data-cat="hotel" aria-pressed="false">Hotels</button>
-          <button class="tab" data-cat="activite" aria-pressed="false">Things to do</button>
-          <button class="tab" data-cat="visite" aria-pressed="false">Sights</button>
-        </div>
-
-        <div class="places" id="places">
-
-          <article class="place" data-place="bouillon-parisien" data-cat="restaurant" data-quartier="Grands Boulevards" data-budget="1">
-            <div class="place__media">
-              <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=80" alt="A plate served on a restaurant table" loading="lazy">
-              <span class="pill pill--light">Restaurant</span>
-            </div>
-            <div class="place__body">
-              <span class="place__meta">9th arr. · Grands Boulevards</span>
-              <h3>The Parisian bouillon</h3>
-              <p>Classic French food served fast in a Belle Époque dining room. No bookings: come early.</p>
-              <div class="place__foot">
-                <div class="place__price"><strong>€</strong><span>Low budget</span></div>
-                <a href="restaurants.html?cat=bouillon#restaurants" class="btn btn--dark btn--sm">Discover</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="place" data-place="bistrot-saint-germain" data-cat="restaurant" data-quartier="Saint-Germain" data-budget="2">
-            <div class="place__media">
-              <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80" alt="A warm restaurant dining room" loading="lazy">
-              <span class="pill pill--light">Restaurant</span>
-            </div>
-            <div class="place__body">
-              <span class="place__meta">6th arr. · Saint-Germain</span>
-              <h3>Neighbourhood bistro</h3>
-              <p>Daily specials, natural wines and regulars at the bar. Book for dinner: Parisians eat around 8:30 pm.</p>
-              <div class="place__foot">
-                <div class="place__price"><strong>€€</strong><span>Mid-range</span></div>
-                <a href="restaurants.html" class="btn btn--dark btn--sm">Discover</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="place" data-place="maison-kayser-monge" data-cat="boulangerie" data-quartier="Latin Quarter" data-budget="1">
-            <div class="place__media">
-              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Boulangerie_%C3%89ric_Kayser.jpg/960px-Boulangerie_%C3%89ric_Kayser.jpg" alt="Éric Kayser shop, place du Général-Patton" loading="lazy">
-              <span class="pill pill--light">Bakery</span>
-            </div>
-            <p class="bakery__credit">Photo : <a href="https://commons.wikimedia.org/wiki/File:Boulangerie_%C3%89ric_Kayser.jpg" target="_blank" rel="noopener">Thomon, CC BY-SA 4.0</a> · Wikimedia Commons</p>
-            <div class="place__body">
-              <span class="place__meta">5th arr. · Latin Quarter</span>
-              <h3><bdi>Maison Kayser</bdi></h3>
-              <p>Éric Kayser opened his first bakery on rue Monge on 13 September 1996 and brought liquid sourdough back into fashion.</p>
-              <div class="place__foot">
-                <div class="place__price"><strong>€</strong><span>Low budget</span></div>
-                <a href="restaurants.html?cat=boulangerie#restaurants" class="btn btn--dark btn--sm">Discover</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="place" data-place="paul-boulangerie" data-cat="boulangerie" data-quartier="All of Paris" data-budget="1">
-            <div class="place__media">
-              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Kiosque_Paul%2C_Jardin_du_Carrousel%2C_Paris_2009.jpg/960px-Kiosque_Paul%2C_Jardin_du_Carrousel%2C_Paris_2009.jpg" alt="Paul kiosk in the Jardin du Carrousel (2009)" loading="lazy">
-              <span class="pill pill--light">Bakery chain</span>
-            </div>
-            <p class="bakery__credit">Photo : <a href="https://commons.wikimedia.org/wiki/File:Kiosque_Paul,_Jardin_du_Carrousel,_Paris_2009.jpg" target="_blank" rel="noopener">Alex Proimos, CC BY 2.0</a> · Wikimedia Commons</p>
-            <div class="place__body">
-              <span class="place__meta">All of Paris · Stations and central areas</span>
-              <h3><bdi>Paul</bdi></h3>
-              <p>A family story that began in 1889 in Croix, near Lille, later run by the Holder family.</p>
-              <div class="place__foot">
-                <div class="place__price"><strong>€</strong><span>Low budget</span></div>
-                <a href="restaurants.html?cat=boulangerie#restaurants" class="btn btn--dark btn--sm">Discover</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="place" data-place="brioche-doree" data-cat="boulangerie" data-quartier="All of Paris" data-budget="1">
-            <div class="place__media">
-              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/La_Brioche_Dor%C3%A9e%2C_144_Avenue_des_Champs-%C3%89lys%C3%A9es%2C_6_March_2015.jpg/960px-La_Brioche_Dor%C3%A9e%2C_144_Avenue_des_Champs-%C3%89lys%C3%A9es%2C_6_March_2015.jpg" alt="Brioche Dorée terrace on the Champs-Élysées (2015)" loading="lazy">
-              <span class="pill pill--light">Bakery café</span>
-            </div>
-            <p class="bakery__credit">Photo : <a href="https://commons.wikimedia.org/wiki/File:La_Brioche_Dor%C3%A9e,_144_Avenue_des_Champs-%C3%89lys%C3%A9es,_6_March_2015.jpg" target="_blank" rel="noopener">Ana Paula Hirama, CC BY-SA 2.0</a> · Wikimedia Commons</p>
-            <div class="place__body">
-              <span class="place__meta">All of Paris · Stations and shopping centres</span>
-              <h3><bdi>Brioche Dorée</bdi></h3>
-              <p>The bakery-café chain founded in 1976 in Brest by Louis Le Duff.</p>
-              <div class="place__foot">
-                <div class="place__price"><strong>€</strong><span>Low budget</span></div>
-                <a href="restaurants.html?cat=boulangerie#restaurants" class="btn btn--dark btn--sm">Discover</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="place" data-place="poilane-cherche-midi" data-cat="boulangerie" data-quartier="Saint-Germain-des-Prés" data-budget="1">
-            <div class="place__media">
-              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Paris_6e_Rue_du_Cherche-Midi_8_Poil%C3%A2ne_321.jpg/960px-Paris_6e_Rue_du_Cherche-Midi_8_Poil%C3%A2ne_321.jpg" alt="Poilâne shopfront, 8 rue du Cherche-Midi" loading="lazy">
-              <span class="pill pill--light">Historic bakery</span>
-            </div>
-            <p class="bakery__credit">Photo : <a href="https://commons.wikimedia.org/wiki/File:Paris_6e_Rue_du_Cherche-Midi_8_Poil%C3%A2ne_321.jpg" target="_blank" rel="noopener">GFreihalter, CC BY-SA 4.0</a> · Wikimedia Commons</p>
-            <div class="place__body">
-              <span class="place__meta">6th arr. · Saint-Germain-des-Prés</span>
-              <h3><bdi>Poilâne</bdi></h3>
-              <p>Pierre Poilâne opened this bakery in 1932.</p>
-              <div class="place__foot">
-                <div class="place__price"><strong>€</strong><span>Low budget</span></div>
-                <a href="restaurants.html?cat=boulangerie#restaurants" class="btn btn--dark btn--sm">Discover</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="place" data-place="hotel-particulier-marais" data-cat="hotel" data-quartier="Le Marais" data-budget="3">
-            <div class="place__media">
-              <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80" alt="Elegant hotel room with green curtains" loading="lazy">
-              <span class="pill pill--light">Hotel</span>
-            </div>
-            <div class="place__body">
-              <span class="place__meta">3rd & 4th arr. · Le Marais</span>
-              <h3>A Marais mansion hotel</h3>
-              <p>A charming, intimate hotel a few steps from the Place des Vosges and the art galleries.</p>
-              <div class="place__foot">
-                <div class="place__price"><strong>€€€</strong><span>Treat yourself</span></div>
-                <a href="hotels.html" class="btn btn--dark btn--sm">Discover</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="place" data-place="chambre-calme-7e" data-cat="hotel" data-quartier="Eiffel Tower" data-budget="2">
-            <div class="place__media">
-              <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=800&q=80" alt="Bright, simple hotel room" loading="lazy">
-              <span class="pill pill--light">Hotel</span>
-            </div>
-            <div class="place__body">
-              <span class="place__meta">7th arr. · Eiffel Tower</span>
-              <h3>A quiet room in the 7th</h3>
-              <p>A safe, residential area that's great for families, with the Eiffel Tower at the end of the street.</p>
-              <div class="place__foot">
-                <div class="place__price"><strong>€€</strong><span>Mid-range</span></div>
-                <a href="hotels.html" class="btn btn--dark btn--sm">Discover</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="place" data-cat="activite" data-quartier="Along the Seine" data-budget="2">
-            <div class="place__media">
-              <img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=800&q=80" alt="The Pont Alexandre III lit up at nightfall" loading="lazy">
-              <span class="pill pill--light">Activity</span>
-            </div>
-            <div class="place__body">
-              <span class="place__meta">Along the Seine</span>
-              <h3>Sunset river cruise</h3>
-              <p>An hour on the Seine as the bridges light up: the most beautiful way to see Paris on your first evening.</p>
-              <a class="book-link" href="https://monpetitparis.com/fr/cruises/135/1hour-cruise-on-the-seine-river-vedettes-de-paris-option-with-glass-of-champagne" target="_blank" rel="noopener">Book on Mon Petit Paris (in French) <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-              <div class="place__foot">
-                <div class="place__price"><strong>€€</strong><span>Mid-range</span></div>
-                <a href="activites.html" class="btn btn--dark btn--sm">Discover</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="place" data-cat="activite" data-quartier="All of Paris" data-budget="1">
-            <div class="place__media">
-              <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=80" alt="Golden croissants dusted with sugar" loading="lazy">
-              <span class="pill pill--light">Activity</span>
-            </div>
-            <div class="place__body">
-              <span class="place__meta">All over Paris</span>
-              <h3>The bakery crawl</h3>
-              <p>Every neighbourhood has an award-winning bakery. Here's how to find the best croissant near you.</p>
-              <div class="place__foot">
-                <div class="place__price"><strong>€</strong><span>Low budget</span></div>
-                <a href="activites.html" class="btn btn--dark btn--sm">Discover</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="place" data-cat="visite" data-quartier="Île de la Cité" data-budget="0">
-            <div class="place__media">
-              <img src="https://images.unsplash.com/photo-1478391679764-b2d8b3cd1e94?auto=format&fit=crop&w=800&q=80" alt="A Notre-Dame gargoyle overlooking Paris at sunset" loading="lazy">
-              <span class="pill pill--light">Sight</span>
-            </div>
-            <div class="place__body">
-              <span class="place__meta">4th arr. · Île de la Cité</span>
-              <h3>Notre-Dame de Paris</h3>
-              <p>The restored cathedral is free to visit. Arrive at opening time to skip the queue on the square.</p>
-              <a class="book-link" href="https://monpetitparis.com/fr/walking-tours/182/notredame-cathedral-ile-de-la-cite" target="_blank" rel="noopener">Book on Mon Petit Paris (in French) <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-              <div class="place__foot">
-                <div class="place__price"><strong>Free</strong><span>Free entry</span></div>
-                <a href="a-visiter.html" class="btn btn--dark btn--sm">Discover</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="place" data-cat="visite" data-quartier="Montmartre" data-budget="0">
-            <div class="place__media">
-              <img src="https://images.unsplash.com/photo-1471623432079-b009d30b6729?auto=format&fit=crop&w=800&q=80" alt="Sloping Montmartre street in the early morning" loading="lazy">
-              <span class="pill pill--light">Sight</span>
-            </div>
-            <div class="place__body">
-              <span class="place__meta">18th arr. · Montmartre</span>
-              <h3>Montmartre at dawn</h3>
-              <p>Stairways, vineyards and cobbled lanes before the tour groups arrive. Finish at Sacré-Cœur for the view.</p>
-              <div class="place__foot">
-                <div class="place__price"><strong>Free</strong><span>Self-guided walk</span></div>
-                <a href="a-visiter.html" class="btn btn--dark btn--sm">Discover</a>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <div class="empty" id="empty" hidden>
-          <p>No place matches this search yet.</p>
-          <button class="btn btn--outline btn--sm" id="reset-filters">Show all places</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ NEIGHBOURHOODS ============ -->
-    <section class="section" id="quartiers" style="padding-top: 0;">
-      <div class="wrap">
-        <h2 class="inline-title reveal">
-          Every neighbourhood
-          <img src="https://images.unsplash.com/photo-1522093007474-d86e9bf7ba6f?auto=format&fit=crop&w=300&q=70" alt="">
-          has its own magic.
-        </h2>
-
-        <div class="stage" id="stage" aria-roledescription="carousel" aria-label="Paris neighbourhoods">
-          <img class="stage__bg" src="" alt="">
-          <div class="stage__dots" role="tablist" aria-label="Choose a neighbourhood"></div>
-
-          <div class="stage__card" aria-live="polite">
-            <img class="stage__img" src="" alt="">
-            <div class="stage__info">
-              <div>
-                <small class="stage__tag"></small>
-                <h3 class="stage__title"></h3>
-              </div>
-              <p class="stage__text"></p>
-            </div>
-          </div>
-
-          <div class="stage__side stage__side--prev">
-            <button class="btn btn--glass btn--sm" data-dir="-1">
-              <svg class="flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
-              Previous
-            </button>
-            <div class="stage__thumb"><img class="stage__prev" src="" alt=""></div>
-          </div>
-          <div class="stage__side stage__side--next">
-            <button class="btn btn--glass btn--sm" data-dir="1">
-              Next
-              <svg class="flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </button>
-            <div class="stage__thumb"><img class="stage__next" src="" alt=""></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ STORIES ============ -->
-    <section class="section stories-bg" id="histoires">
-      <div class="wrap stories">
-        <div class="stories__left">
-          <div class="stories__intro reveal">
-            <div>
-              <h2 class="h2">Not just places. Moments to live.</h2>
-              <p>Our travel notes tell Paris the way we live it: simple itineraries, neighbourhood habits and the little details that make a trip.</p>
-            </div>
-          </div>
-          <div class="stories__small">
-            <a href="#histoires" class="story reveal">
-              <div class="story__media">
-                <img src="https://images.unsplash.com/photo-1520939817895-060bdaf4fe1b?auto=format&fit=crop&w=800&q=80" alt="Aerial view of the Arc de Triomphe and the Étoile" loading="lazy">
-              </div>
-              <small>Itinerary · 2 h</small>
-              <h3>From the Champs-Élysées to the Seine, on foot</h3>
-            </a>
-            <a href="#histoires" class="story reveal">
-              <div class="story__media">
-                <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=80" alt="Dinner with friends in a Parisian restaurant" loading="lazy">
-              </div>
-              <small>Etiquette · 4 min</small>
-              <h3>Dining like a Parisian: the codes to know</h3>
-            </a>
-          </div>
-        </div>
-
-        <a href="#histoires" class="story story--big reveal">
-          <div class="story__media">
-            <img src="https://images.unsplash.com/photo-1503917988258-f87a78e3c995?auto=format&fit=crop&w=1000&q=80" alt="The Seine, its quays and the Eiffel Tower seen from the Île de la Cité" loading="lazy">
-            <span class="pill pill--light">New</span>
-          </div>
-          <small>Travel note · 6 min read</small>
-          <h3>A morning on the Île de la Cité, before everyone else</h3>
-          <p>The Sainte-Chapelle at opening time, coffee on Place Dauphine, then the quays to the Pont Neuf: the historic heart of Paris, without the crowds.</p>
-          <span class="more">Read the note
-            <svg class="flip" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </span>
-        </a>
-      </div>
-    </section>
-
-    <!-- ============ WHY US ============ -->
-    <section class="section">
-      <div class="wrap perks">
-        <div class="perks__media reveal">
-          <img src="https://images.unsplash.com/photo-1549144511-f099e773c147?auto=format&fit=crop&w=1200&q=80" alt="Cobbled street leading to the Eiffel Tower" loading="lazy">
-          <span class="pill pill--light">Made for every traveller</span>
-          <p class="perks__note">First visit, romantic weekend or family holiday: we tailor our advice to the way you travel.</p>
-        </div>
-
-        <div class="reveal">
-          <h2 class="h2">Travel feels better when every detail matters.</h2>
-          <div class="perk">
-            <span class="perk__icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-            </span>
-            <h3>Tried and tested</h3>
-            <p>Every place is visited before we recommend it. Nothing is sponsored.</p>
-          </div>
-          <div class="perk">
-            <span class="perk__icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-            </span>
-            <h3>Made for you</h3>
-            <p>Advice based on your neighbourhood, your budget and what you love.</p>
-          </div>
-          <div class="perk">
-            <span class="perk__icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/></svg>
-            </span>
-            <h3>Travel with peace of mind</h3>
-            <p>Metro, bookings, tipping: all the practical info so you don't miss a thing.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ CALL TO ACTION ============ -->
-    <section class="wrap">
-      <div class="cta reveal">
-        <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=2200&q=80" alt="The Eiffel Tower and the Seine at dusk" loading="lazy">
-        <div class="cta__inner">
-          <h2>Paris is waiting. Where will you start?</h2>
-          <div class="cta__side">
-            <p>Tell us when you're coming and what you love: we'll put together a tailor-made selection of places.</p>
-            <div>
-              <a href="#contact" class="btn btn--light">Plan my trip</a>
-              <a href="#adresses" class="btn btn--glass">See our picks</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+  <main class="mc-classic">
 
     <!-- ============ CONTACT ============ -->
     <section class="section" id="contact">
@@ -573,8 +137,8 @@
       <div>
         <h4>Explore</h4>
         <ul>
-          <li><a href="#quartiers">Neighbourhoods</a></li>
-          <li><a href="#histoires">Travel notes</a></li>
+          <li><a href="a-visiter.html">Neighbourhoods</a></li>
+          <li><a href="activites.html">Travel notes</a></li>
           <li><a href="#contact">Tailor-made trip</a></li>
           <li><a href="salons.html">Fairs 2027</a></li>
         </ul>
@@ -598,6 +162,15 @@
     </div>
   </footer>
 
-  <script src="../assets/js/main.js?v=13"></script>
+  <div class="mc-tabbar"><nav aria-label="App navigation">
+    <a href="index.html" class="on" aria-current="page" data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/></svg>Home</a>
+    <a href="#explorer" data-tab="explore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Explore</a>
+    <a href="salons.html" data-tab="agenda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Agenda</a>
+    <a href="favoris.html" data-tab="fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Favourites</a>
+  </nav></div>
+
+  <script src="../assets/js/main.js?v=14"></script>
+  <script src="../assets/js/index-en.js?v=14"></script>
+  <script src="../assets/js/stories.js?v=14"></script>
 </body>
 </html>
