@@ -1,0 +1,201 @@
+<title>تحليل Paris je t'aime</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE work: تقرير تحليلي يُقرأ ويُرسل
+   IDEA كشف حساب مكتب سياحة: من أين تأتي الأموال وأين يذهب الزوار
+   PICTURE شريط المداخيل 2025 مقسّم حسب المصدر، كبير ومرقّم
+   COLOUR أبيض، حبر أخضر داكن، أخضر Paris je t'aime، أحمر للخسارة
+   TYPE IBM Plex Sans Arabic (عناوين وأرقام ونص)
+   LAYOUT لابتوب: العنوان والخلاصة يمين، الأرقام الأربعة يسار، الشريط تحتهما بكامل العرض؛ هاتف: عمود واحد */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1a14);--ink:light-dark(#10261b,#e6f1ea);--soft:light-dark(#55695e,#9fb5a8);--line:light-dark(#dde6e0,#22362b);--green:light-dark(#1f7a4d,#46b47d);--green2:light-dark(#8cc9a6,#2f6b4a);--tint:light-dark(#eef6f1,#13261c);--red:light-dark(#c4352f,#ff7a72);--seg1:light-dark(#1f7a4d,#46b47d);--seg2:light-dark(#2fa36b,#2f8f5e);--seg3:light-dark(#7cc39b,#3e6e55);--seg4:light-dark(#b5dcc6,#2b4a3a);--seg5:light-dark(#d9ede1,#223a2e)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 "IBM Plex Sans Arabic",Tahoma,"Segoe UI",sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.2vw,46px);line-height:1.25;margin:0 0 12px;font-weight:700;text-wrap:balance}
+h2{font-size:clamp(22px,2.6vw,28px);line-height:1.35;margin:0 0 16px;font-weight:700;text-wrap:balance}
+h3{font-size:18px;margin:0 0 6px;font-weight:600}
+p{margin:0 0 10px}
+.soft{color:var(--soft)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap;direction:ltr;unicode-bidi:isolate}
+.top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.lead{font-size:18px;max-width:58ch}
+.src{font-size:13px;color:var(--soft)}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kpi{background:var(--tint);border-radius:14px;padding:16px 18px}
+.kpi b{display:block;font-size:clamp(26px,3vw,34px);line-height:1.2;font-weight:700}
+.kpi span{font-size:14px;color:var(--soft)}
+.kpi.bad b{color:var(--red)}
+.bar{display:flex;height:72px;border-radius:12px;overflow:hidden;margin:26px 0 14px}
+.bar div{display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:#fff}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:8px 22px;font-size:15px}
+.legend div{display:flex;gap:10px;align-items:baseline}
+.legend i{width:12px;height:12px;border-radius:3px;flex:0 0 auto;transform:translateY(1px)}
+.legend em{font-style:normal;color:var(--soft);margin-inline-start:auto}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,56px)}
+.rows{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.6em;gap:12px;align-items:center;font-size:15px}
+.track{height:14px;background:var(--tint);border-radius:7px;overflow:hidden}
+.track div{height:100%;background:var(--green);border-radius:7px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:start;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--soft);font-size:14px}
+td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.alt{background:var(--tint)}
+.note{border-inline-start:4px solid var(--red);padding:12px 16px;background:var(--tint);border-radius:0 10px 10px 0;margin-top:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:14px;padding:18px}
+.card p{margin:0;color:var(--soft);font-size:15px}
+ol.lessons{margin:0;padding-inline-start:1.4em;display:grid;gap:14px}
+ol.lessons li{padding-inline-start:4px}
+ol.lessons b{display:block}
+footer{font-size:13px;color:var(--soft)}
+footer a{color:var(--green)}
+@media(max-width:860px){.top,.cols{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.bar{height:56px}.bar div{font-size:12px}table{font-size:13px}th,td{padding:7px 4px}.row{grid-template-columns:6.5em minmax(0,1fr) 3.2em;font-size:14px}}
+</style>
+
+<div dir="rtl" lang="ar">
+
+<section class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <p class="src">تحليل موقع parisjetaime.com · مكتب السياحة الرسمي ديال باريس · أرقام 2025</p>
+      <h1>نص المداخيل ديال Paris je t'aime جاية من الدعم العمومي، والمكتب خاسر فـ 2025</h1>
+      <p class="lead">الموقع كيجيب تقريبا <span class="num">1,2</span> مليون صفحة مشاهدة فالشهر. ولكن بيع التذاكر كيربّح غير قليل، والبلدية نقصات الدعم. هادي فرصة لموقع خاص بحال insider in.</p>
+      <p class="src">المصدر: التقرير الرسمي «Rapport d'activité 2025» ديال Paris je t'aime. الموقع ما قبلش الدخول الأوتوماتيكي، داكشي علاش الأرقام كلها من التقرير.</p>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><b class="num">14,16 M</b><span>صفحة مشاهدة فالموقع فـ 2025</span></div>
+      <div class="kpi"><b class="num">9,55 M €</b><span>مجموع المداخيل، ناقص <span class="num">21%</span> على 2024</span></div>
+      <div class="kpi"><b class="num">1 600</b><span>مهني مشترك، <span class="num">84%</span> كيجددو</span></div>
+      <div class="kpi bad"><b class="num">-694 k €</b><span>خسارة فـ 2025</span></div>
+    </div>
+  </div>
+
+  <h2 style="margin-top:36px">منين كتجي الفلوس فـ 2025</h2>
+  <div class="bar" id="bar" role="img" aria-label="توزيع المداخيل حسب المصدر"></div>
+  <div class="legend" id="legend"></div>
+</div></section>
+
+<section class="band alt"><div class="wrap cols">
+  <div>
+    <h2>شحال من واحد كيدخل</h2>
+    <p class="soft">الزوار حسب البلد (نسبة من مجموع الزوار)</p>
+    <div class="rows" id="countries"></div>
+    <p class="src" style="margin-top:12px">الزوار العرب ما كيبانوش فالأرقام الكبار. وهادي فرصة لموقع بالعربية.</p>
+  </div>
+  <div>
+    <h2>الشبكات الاجتماعية والخدمات</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>القناة</th><th>المتابعين</th><th>المشاهدات / النشاط</th></tr></thead>
+      <tbody>
+        <tr><td>إنستغرام</td><td class="n"><span class="num">694 k</span></td><td><span class="num">9,2 M</span> مشاهدة · <span class="num">+12,4%</span></td></tr>
+        <tr><td>فيسبوك</td><td class="n"><span class="num">474 k</span></td><td><span class="num">6,1 M</span> مشاهدة · <span class="num">+41%</span></td></tr>
+        <tr><td>لينكدإن</td><td class="n"><span class="num">36 k</span></td><td><span class="num">+17%</span> متابعين</td></tr>
+        <tr><td>تيك توك</td><td class="n"><span class="num">29 k</span></td><td><span class="num">2,6 M</span> مشاهدة · <span class="num">+142%</span></td></tr>
+        <tr><td>صفحة «En ce moment à Paris»</td><td class="n">—</td><td><span class="num">143 525</span> مشاهدة (جديدة فـ 2025)</td></tr>
+        <tr><td>صفحة «Paris par quartier»</td><td class="n">—</td><td><span class="num">72 094</span> مشاهدة · 8 أحياء</td></tr>
+        <tr><td>الكونسيرجري (تيليفون، واتساب، إيميل)</td><td class="n">—</td><td>تقريبا <span class="num">15 000</span> زائر فالعام</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>كيفاش كيربحو، بالتفصيل</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>المصدر</th><th>2024</th><th>2025</th><th>التغيير</th></tr></thead>
+    <tbody id="rev"></tbody>
+  </table></div>
+  <div class="note"><b>بيع التذاكر كيجيب بزاف ديال الفلوس، ولكن الربح فيه قليل.</b> باعو بـ <span class="num">3,07 M €</span>، والربح الصافي غير <span class="num">623 k €</span>، يعني تقريبا <span class="num">20%</span>. هاد النشاط نقص بـ <span class="num">32%</span>، وقررو يعطيوه لشركة أخرى من آخر 2025.</div>
+  <p class="src" style="margin-top:12px">اشتراك المهنيين: <span class="num">726 200 €</span> ÷ <span class="num">1 600</span> كيعطي تقريبا <span class="num">450 €</span> فالعام لكل مشترك (حساب تقريبي). المشتركين: فنادق <span class="num">43%</span>، أماكن ثقافية <span class="num">13%</span>، مرشدين ووكالات <span class="num">12%</span>، مطاعم <span class="num">11%</span>.</p>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <h2>أشنو كيعطي الموقع</h2>
+  <div class="grid3">
+    <div class="card"><h3>أفكار وفين تخرج</h3><p>«أشنو نديرو فباريس»، الأحداث الكبيرة، الأخبار، الويكاند، الحياة الليلية، «Paris autrement».</p></div>
+    <div class="card"><h3>الأحياء والمعلومات العملية</h3><p>8 أحياء، خرائط تفاعلية، النقل، الصحة والسلامة، أماكن الاستقبال مع شركاء.</p></div>
+    <div class="card"><h3>التذاكر والتطبيق</h3><p>أكثر من 600 متحف ونشاط للحجز، Paris Passlib'، وتطبيق جديد (شتنبر 2025) بأربع لغات فيه الخريطة والحجز.</p></div>
+    <div class="card"><h3>الكونسيرجري</h3><p>نصائح على حساب الميزانية والاهتمامات، كل يوم من 10 حتى 5، فالتيليفون والواتساب والإيميل.</p></div>
+    <div class="card"><h3>جزء المهنيين</h3><p>الاشتراك أونلاين، كل واحد كيبدّل المعلومات ديالو بوحدو، أجندة، إحصائيات، أكثر من 500 زيارة تعريفية.</p></div>
+    <div class="card"><h3>الجمهور</h3><p>السياح قبل وخلال الرحلة، الباريزيين فالويكاند، والزوار ديال المعارض والمؤتمرات.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>أشنو تستافد منو لـ insider in</h2>
+  <ol class="lessons">
+    <li><b>ما تعتمدش غير على بيع التذاكر.</b> الربح تقريبا <span class="num">20%</span> وهاد النشاط نقص عندهم بـ <span class="num">32%</span>. خليه مدخول إضافي (روابط شراكة مع مواقع الحجز)، ماشي المدخول الرئيسي.</li>
+    <li><b>اشتراكات المهنيين هي أحسن مدخول.</b> فنادق ومطاعم ومرشدين كيخلصو باش يبانو. عندهم الناس كيجددو (<span class="num">84%</span>) والمدخول كيطلع (<span class="num">+7%</span>).</li>
+    <li><b>بيع الإشهار والسبونسور</b> فالصفحات اللي فيها بزاف ديال الزوار: الويكاند والأحياء. هوما بدأو غير فـ 2025 ودخلو <span class="num">305 k €</span>.</li>
+    <li><b>الكونسيرجري ديالك هي اللي كتفرقك.</b> عندهم مجانية وكتعاون <span class="num">15 000</span> زائر. نتا تقدر تبيعها كخدمة مدفوعة (صفحة «Réserver»).</li>
+    <li><b>المحتوى اللي كيجيب الزوار:</b> «أشنو نديرو هاد الويكاند»، الأحياء، الحياة الليلية، الأحداث الكبيرة. هادشي اللي فالماكيت B (Agenda).</li>
+    <li><b>استعمل اللغات اللي ما كيغطيوهاش.</b> هوما بأربع لغات أوروبية. الموقع ديالك ديجا بالعربية والإنجليزية: الزوار من الخليج والمغرب العربي جمهور ما كيوصلوش ليه مزيان.</li>
+  </ol>
+</div></section>
+
+<footer class="band alt"><div class="wrap">
+  المصادر:
+  <a href="https://files.parisjetaime.com/pro/rapport-d-activite-2025-paris-je-t-aime-office-de-tourisme.pdf">Rapport d'activité 2025</a> ·
+  <a href="https://files.parisjetaime.com/pro/le-tourisme-a-paris-chiffres-cles-2024.pdf">Chiffres clés 2024</a> ·
+  <a href="https://parisjetaime.com/billets">Billetterie Paris je t'aime</a> ·
+  <a href="https://parisjetaime.com/professionnels/article/plan-strategique-rapport-activite-a1894">Plan stratégique 2025-2026</a>
+</div></footer>
+
+</div>
+
+<script>
+{
+const SEG = [
+  ["الدعم العمومي (البلدية، الميتروبول، CCIP)", 4580000, "--seg1"],
+  ["بيع التذاكر", 3074520, "--seg2"],
+  ["اشتراكات المهنيين", 726200, "--seg3"],
+  ["المعارض والفواتير للمهنيين", 534330, "--seg4"],
+  ["الإشهار", 305000, "--seg4"],
+  ["مداخيل أخرى وسبونسور", 270630 + 55889 + 6226, "--seg5"]
+];
+const total = SEG.reduce((s, x) => s + x[1], 0);
+const pct = v => Math.round(v / total * 1000) / 10;
+const fmt = v => (v / 1e6).toLocaleString("fr-FR", { maximumFractionDigits: 2 }) + " M €";
+document.getElementById("bar").innerHTML = SEG.map(([n, v, c], i) => {
+  const p = pct(v);
+  const dark = i >= 3;
+  return `<div style="flex:${v};background:var(${c});color:${dark ? "var(--ink)" : "#fff"}" title="${n}">${p >= 7 ? `<span class="num">${Math.round(p)}%</span>` : ""}</div>`;
+}).join("");
+document.getElementById("legend").innerHTML = SEG.map(([n, v, c]) =>
+  `<div><i style="background:var(${c})"></i><span>${n}</span><em class="num">${fmt(v)} · ${String(pct(v)).replace(".", ",")}%</em></div>`).join("");
+
+const C = [["فرنسا", 45.1], ["ألمانيا", 11.2], ["أمريكا", 9.7], ["بريطانيا", 5.4], ["إسبانيا", 5.2], ["بلدان أخرى", 23.4]];
+document.getElementById("countries").innerHTML = C.map(([n, v]) =>
+  `<div class="row"><span>${n}</span><div class="track"><div style="width:${v / 45.1 * 100}%"></div></div><span class="num">${String(v).replace(".", ",")}%</span></div>`).join("");
+
+const R = [
+  ["الدعم العمومي", 5673164, 4580000],
+  ["بيع التذاكر", 4701497, 3074520],
+  ["منتوجات وهدايا", 307776, 6226],
+  ["الإشهار", 0, 305000],
+  ["اشتراكات المهنيين", 677208, 726200],
+  ["المعارض والفواتير للمهنيين", 332170, 534330],
+  ["سبونسور", 0, 55889],
+  ["مداخيل أخرى", 434009, 270630],
+  ["المجموع", 12125824, 9552795],
+  ["المصاريف", 12311237, 10246841]
+];
+const k = v => v === 0 ? "—" : Math.round(v / 1000).toLocaleString("fr-FR") + " k €";
+document.getElementById("rev").innerHTML = R.map(([n, a, b]) => {
+  const ch = a ? Math.round((b - a) / a * 100) : null;
+  const t = ch === null ? "جديد" : (ch > 0 ? "+" : "") + ch + "%";
+  const col = n === "المصاريف" ? "var(--ink)" : (ch === null || ch > 0 ? "var(--green)" : "var(--red)");
+  const bold = n === "المجموع" || n === "المصاريف" ? "font-weight:700" : "";
+  return `<tr style="${bold}"><td>${n}</td><td class="n"><span class="num">${k(a)}</span></td><td class="n"><span class="num">${k(b)}</span></td><td class="n" style="color:${col}"><span class="num">${t}</span></td></tr>`;
+}).join("");
+}
+</script>
