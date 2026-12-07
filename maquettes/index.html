@@ -1,0 +1,519 @@
+<title>Maquettes insider in</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=DM+Serif+Display:ital@0;1&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap">
+<style>
+/* Layout: une barre d'onglets collante (A / B / C), puis la maquette choisie en pleine largeur, défilable comme un vrai site. */
+:root {
+  --chrome-bg: #ffffff;
+  --chrome-ink: #1c1a22;
+  --chrome-soft: #6c6875;
+  --chrome-line: #e7e4ec;
+  --chrome-on: #1c1a22;
+  --chrome-on-ink: #ffffff;
+  --page: #f6f4f1;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --chrome-bg: #17151c; --chrome-ink: #f3f1f6; --chrome-soft: #a8a3b2; --chrome-line: #2c2933;
+    --chrome-on: #f3f1f6; --chrome-on-ink: #17151c; --page: #0f0e12; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --chrome-bg: #17151c; --chrome-ink: #f3f1f6; --chrome-soft: #a8a3b2; --chrome-line: #2c2933;
+  --chrome-on: #f3f1f6; --chrome-on-ink: #17151c; --page: #0f0e12; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--page); color: var(--chrome-ink); font-family: var(--sans); font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+img { display: block; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; }
+
+/* ---------- Barre de choix ---------- */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--chrome-bg); }
+.chrome {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: var(--chrome-bg);
+  border-bottom: 1px solid var(--chrome-line);
+}
+.chrome-in {
+  max-width: 1240px; margin: 0 auto; padding-block: 10px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap;
+}
+.chrome-title { font-weight: 600; font-size: 14px; }
+.chrome-title small { display: block; font-weight: 400; color: var(--chrome-soft); font-size: 12px; }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.tabs button {
+  border: 1px solid var(--chrome-line); background: transparent; color: var(--chrome-ink);
+  border-radius: 999px; padding: 7px 14px; font-size: 13.5px; font-weight: 500;
+}
+.tabs button[aria-selected="true"] { background: var(--chrome-on); color: var(--chrome-on-ink); border-color: var(--chrome-on); }
+.tabs button:focus-visible { outline: 2px solid var(--chrome-ink); outline-offset: 2px; }
+.intro {
+  max-width: 1240px; margin: 0 auto; padding-block: 14px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  color: var(--chrome-soft); font-size: 13.5px;
+}
+.intro b { color: var(--chrome-ink); font-weight: 600; }
+
+/* Une maquette = un vrai site, en clair (choix délibéré : c'est le rendu du futur site). */
+.mock { display: none; color-scheme: light; }
+.mock.on { display: block; }
+.inner {
+  max-width: 1240px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.ph { display: block; position: relative; overflow: hidden; background: #c9c3bb; }
+.ph img { width: 100%; height: 100%; object-fit: cover; }
+.hscroll { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; scrollbar-width: thin; }
+.hscroll > * { scroll-snap-align: start; flex: 0 0 auto; }
+
+/* =========================================================
+   A · MAGAZINE (bleu nuit, or, Fraunces)
+   ========================================================= */
+.ma { --ink: #161a3a; --soft: #5d6078; --gold: #b8892c; --gold-l: #f0c674; --paper: #fbf8f3; --line: #e8e2d6;
+  background: var(--paper); color: var(--ink); }
+.ma .serif { font-family: "Fraunces", Georgia, serif; }
+.ma-top { border-bottom: 1px solid var(--line); background: var(--paper); }
+.ma-top .inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; }
+.ma-logo { display: flex; align-items: center; gap: 10px; }
+.ma-logo b { font-family: "Fraunces", Georgia, serif; font-style: italic; font-weight: 400; font-size: 24px; line-height: 1; }
+.ma-logo small { display: block; font-size: 9.5px; letter-spacing: .35em; color: var(--gold); font-weight: 600; margin-top: 3px; }
+.ma-nav { display: flex; gap: 22px; font-size: 13.5px; font-weight: 500; }
+.ma-nav a:hover { color: var(--gold); }
+.ma-hero { position: relative; height: clamp(420px, 70vh, 640px); }
+.ma-hero .ph { position: absolute; inset: 0; }
+.ma-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,12,35,0) 25%, rgba(10,12,35,.85) 85%); }
+.ma-hero .cap { position: absolute; z-index: 2; inset: auto 0 0; color: #fff; padding-block: 36px; }
+.ma-kick { font-size: 11.5px; letter-spacing: .22em; text-transform: uppercase; font-weight: 600; color: var(--gold-l); }
+.ma-hero h1 { font-family: "Fraunces", Georgia, serif; font-weight: 400; font-size: clamp(34px, 5.6vw, 68px); line-height: 1.02; letter-spacing: -0.02em; margin: 10px 0 12px; max-width: 16ch; text-wrap: balance; }
+.ma-hero p { margin: 0; max-width: 52ch; color: rgba(255,255,255,.86); }
+.ma-sec { padding-block: 56px; }
+.ma-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--ink); padding-bottom: 10px; margin-bottom: 26px; }
+.ma-h h2 { margin: 0; font-family: "Fraunces", Georgia, serif; font-weight: 400; font-size: clamp(26px, 3.4vw, 38px); letter-spacing: -0.01em; }
+.ma-h a { font-size: 13px; font-weight: 600; color: var(--gold); white-space: nowrap; }
+.ma-une { display: grid; grid-template-columns: 1.5fr 1fr; gap: 32px; }
+.ma-lead .ph { aspect-ratio: 4/3; border-radius: 4px; }
+.ma-lead h3 { font-family: "Fraunces", Georgia, serif; font-weight: 400; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.12; margin: 16px 0 8px; text-wrap: balance; }
+.ma-lead p { margin: 0; color: var(--soft); max-width: 60ch; }
+.ma-meta { font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; color: var(--gold); }
+.ma-list { display: grid; gap: 22px; align-content: start; }
+.ma-item { display: grid; grid-template-columns: 112px 1fr; gap: 14px; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+.ma-item:last-child { border-bottom: 0; }
+.ma-item .ph { aspect-ratio: 1; border-radius: 4px; }
+.ma-item h4 { margin: 4px 0 0; font-family: "Fraunces", Georgia, serif; font-weight: 400; font-size: 19px; line-height: 1.2; }
+.ma-top5 { background: var(--ink); color: #fff; }
+.ma-top5 .ma-h { border-color: rgba(255,255,255,.4); }
+.ma-top5 ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; }
+.ma-top5 li { display: grid; gap: 10px; align-content: start; }
+.ma-top5 .n { font-family: "Fraunces", Georgia, serif; font-style: italic; font-size: 54px; line-height: .9; color: var(--gold-l); }
+.ma-top5 .ph { aspect-ratio: 3/4; border-radius: 4px; }
+.ma-top5 h4 { margin: 0; font-family: "Fraunces", Georgia, serif; font-weight: 400; font-size: 19px; line-height: 1.2; }
+.ma-top5 p { margin: 0; font-size: 13px; color: rgba(255,255,255,.7); }
+.ma-quart .card { width: min(78vw, 300px); }
+.ma-quart .ph { aspect-ratio: 4/5; border-radius: 4px; }
+.ma-quart h4 { margin: 12px 0 2px; font-family: "Fraunces", Georgia, serif; font-weight: 400; font-size: 22px; }
+.ma-quart p { margin: 0; font-size: 13.5px; color: var(--soft); }
+.ma-quote { text-align: center; padding-block: 64px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.ma-quote blockquote { margin: 0 auto; max-width: 30ch; font-family: "Fraunces", Georgia, serif; font-style: italic; font-size: clamp(24px, 3.2vw, 36px); line-height: 1.25; }
+.ma-quote cite { display: block; margin-top: 16px; font-style: normal; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+.ma-news { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
+.ma-news h2 { margin: 0 0 8px; font-family: "Fraunces", Georgia, serif; font-weight: 400; font-size: clamp(26px, 3.2vw, 36px); }
+.ma-news p { margin: 0; color: var(--soft); }
+.ma-form { display: flex; gap: 8px; flex-wrap: wrap; }
+.ma-form input { flex: 1 1 200px; min-width: 0; border: 1px solid var(--ink); background: transparent; padding: 13px 14px; font: inherit; border-radius: 2px; color: var(--ink); }
+.ma-form button { border: 0; background: var(--ink); color: #fff; padding: 13px 22px; border-radius: 2px; font-weight: 600; }
+.ma-foot { background: var(--ink); color: rgba(255,255,255,.7); font-size: 13px; padding-block: 36px; }
+.ma-foot .inner { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+/* =========================================================
+   B · AGENDA (bleu Paris, rouge, énergie)
+   ========================================================= */
+.mb { --blue: #1d3f8f; --red: #e63950; --ink: #14172b; --soft: #5e6276; --bg: #ffffff; --tint: #eef2fb; --line: #e4e7f0;
+  background: var(--bg); color: var(--ink); }
+.mb-top { background: var(--blue); color: #fff; }
+.mb-top .inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 12px; }
+.mb-logo { display: flex; align-items: center; gap: 10px; }
+.mb-logo b { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; font-size: 25px; line-height: 1; }
+.mb-city { display: inline-flex; align-items: center; gap: 6px; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 600; background: transparent; color: #fff; }
+.mb-hero { background: var(--blue); color: #fff; padding-block: 28px 40px; }
+.mb-date { font-size: 13px; font-weight: 600; color: #ffb3bd; }
+.mb-hero h1 { margin: 8px 0 20px; font-family: "DM Serif Display", Georgia, serif; font-weight: 400; font-size: clamp(36px, 6.4vw, 76px); line-height: .98; letter-spacing: -0.01em; max-width: 14ch; }
+.mb-hero h1 em { color: #ffb3bd; }
+.mb-chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+.mb-chips button { flex: 0 0 auto; border: 1px solid rgba(255,255,255,.35); background: transparent; color: #fff; border-radius: 999px; padding: 9px 16px; font-size: 14px; font-weight: 600; }
+.mb-chips button.on { background: #fff; color: var(--blue); border-color: #fff; }
+.mb-sec { padding-block: 40px; }
+.mb-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+.mb-h h2 { margin: 0; font-family: "DM Serif Display", Georgia, serif; font-weight: 400; font-size: clamp(26px, 3.4vw, 36px); }
+.mb-h a { font-size: 13.5px; font-weight: 700; color: var(--red); white-space: nowrap; }
+.mb-feed { display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; }
+.mb-big { position: relative; border-radius: 18px; overflow: hidden; min-height: 380px; color: #fff; display: flex; align-items: flex-end; }
+.mb-big .ph { position: absolute; inset: 0; }
+.mb-big::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,14,40,.1) 20%, rgba(10,14,40,.9) 75%); }
+.mb-big .txt { position: relative; z-index: 2; padding: 22px; }
+.mb-big h3 { margin: 10px 0 6px; font-family: "DM Serif Display", Georgia, serif; font-weight: 400; font-size: clamp(24px, 2.8vw, 34px); line-height: 1.08; }
+.mb-big p { margin: 0; color: rgba(255,255,255,.85); font-size: 14px; }
+.tag { justify-self: start; display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 4px 9px; border-radius: 6px; background: var(--red); color: #fff; }
+.tag.b { background: var(--blue); }
+.tag.g { background: #148a5b; }
+.tag.o { background: #e7792b; }
+.mb-rows { display: grid; gap: 4px; align-content: start; }
+.mb-row { display: grid; grid-template-columns: 54px 1fr 84px; gap: 14px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.mb-row time { font-size: 12.5px; font-weight: 700; color: var(--soft); font-variant-numeric: tabular-nums; }
+.mb-row h4 { margin: 4px 0 0; font-size: 15.5px; font-weight: 600; line-height: 1.3; }
+.mb-row .ph { aspect-ratio: 1; border-radius: 12px; }
+.mb-band { background: var(--tint); }
+.mb-ev { width: min(72vw, 260px); background: #fff; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); }
+.mb-ev .ph { aspect-ratio: 4/3; }
+.mb-ev .d { position: absolute; top: 10px; left: 10px; background: #fff; color: var(--ink); border-radius: 10px; padding: 6px 9px; text-align: center; line-height: 1; font-weight: 800; font-size: 18px; }
+.mb-ev .d small { display: block; font-size: 10px; font-weight: 700; color: var(--red); letter-spacing: .06em; margin-bottom: 3px; }
+.mb-ev .b { padding: 12px 14px 16px; display: grid; gap: 4px; }
+.mb-ev h4 { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.25; }
+.mb-ev p { margin: 0; font-size: 13px; color: var(--soft); }
+.mb-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.mb-card .ph { aspect-ratio: 1; border-radius: 16px; }
+.mb-card h4 { margin: 10px 0 2px; font-size: 16px; font-weight: 700; }
+.mb-card p { margin: 0; font-size: 13px; color: var(--soft); }
+.mb-card .rate { color: var(--red); font-weight: 700; }
+.mb-free { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.mb-free div { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 18px; display: grid; gap: 6px; }
+.mb-free b { font-size: 12px; color: #148a5b; letter-spacing: .06em; text-transform: uppercase; }
+.mb-free h4 { margin: 0; font-size: 16.5px; font-weight: 700; }
+.mb-free p { margin: 0; font-size: 13.5px; color: var(--soft); }
+.mb-nl { background: var(--red); color: #fff; border-radius: 22px; padding: 30px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: center; }
+.mb-nl h2 { margin: 0 0 4px; font-family: "DM Serif Display", Georgia, serif; font-weight: 400; font-size: clamp(26px, 3vw, 34px); }
+.mb-nl p { margin: 0; color: rgba(255,255,255,.9); }
+.mb-nl form { display: flex; gap: 8px; flex-wrap: wrap; }
+.mb-nl input { flex: 1 1 180px; min-width: 0; border: 0; border-radius: 999px; padding: 13px 16px; font: inherit; color: var(--ink); background: #fff; }
+.mb-nl button { border: 0; border-radius: 999px; padding: 13px 20px; background: var(--ink); color: #fff; font-weight: 700; }
+.mb-foot { padding-block: 30px; font-size: 13px; color: var(--soft); border-top: 1px solid var(--line); margin-top: 40px; }
+
+/* =========================================================
+   C · STORIES (coucher de soleil, mobile d'abord)
+   ========================================================= */
+.mc { --ink: #1f2550; --soft: #6b6f8e; --coral: #f2587a; --orange: #ffb36b; --violet: #8f6be0; --bg: #fff9f6; --line: #f0e4e0;
+  --grad: linear-gradient(135deg, #8f6be0, #ff6b8b 55%, #ffb36b);
+  background: var(--bg); color: var(--ink); padding-bottom: 90px; }
+.mc .narrow { max-width: 760px; margin: 0 auto; }
+.mc-top .inner { display: flex; align-items: center; justify-content: space-between; padding-block: 14px; }
+.mc-logo { display: flex; align-items: center; gap: 10px; }
+.mc-logo b { font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 22px; line-height: 1; }
+.mc-logo small { display: block; font-size: 9.5px; letter-spacing: .32em; color: var(--coral); font-weight: 700; margin-top: 3px; }
+.mc-av { width: 36px; height: 36px; border-radius: 50%; background: var(--grad); display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 14px; }
+.mc-hello { padding-block: 6px 14px; }
+.mc-hello p { margin: 0; color: var(--soft); font-size: 14px; }
+.mc-hello h1 { margin: 2px 0 0; font-family: "Playfair Display", Georgia, serif; font-weight: 500; font-size: clamp(28px, 5vw, 40px); line-height: 1.1; }
+.mc-hello h1 em { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.mc-stories { display: flex; gap: 14px; overflow-x: auto; padding-block: 6px 12px; }
+.mc-story { flex: 0 0 auto; width: 74px; display: grid; justify-items: center; gap: 6px; font-size: 12px; font-weight: 600; background: none; border: 0; padding: 0; color: var(--ink); }
+.mc-story .ring { width: 70px; height: 70px; border-radius: 50%; padding: 3px; background: var(--grad); }
+.mc-story .ring .ph { width: 100%; height: 100%; border-radius: 50%; border: 3px solid var(--bg); }
+.mc-search { display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 12px 16px; color: var(--soft); font-size: 14.5px; box-shadow: 0 6px 20px rgba(31,37,80,.06); }
+.mc-h { display: flex; align-items: baseline; justify-content: space-between; margin: 30px 0 14px; gap: 10px; }
+.mc-h h2 { margin: 0; font-family: "Playfair Display", Georgia, serif; font-weight: 600; font-size: 24px; }
+.mc-h a { font-size: 13px; font-weight: 700; color: var(--coral); }
+.mc-snap .big { width: min(84vw, 380px); height: min(118vw, 520px); border-radius: 26px; position: relative; overflow: hidden; color: #fff; }
+.mc-snap .big .ph { position: absolute; inset: 0; }
+.mc-snap .big::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(20,16,50,.82)); }
+.mc-snap .big .txt { position: absolute; z-index: 2; inset: auto 0 0; padding: 20px; display: grid; gap: 6px; }
+.mc-snap .big h3 { margin: 0; font-family: "Playfair Display", Georgia, serif; font-weight: 500; font-size: 28px; line-height: 1.08; }
+.mc-snap .big p { margin: 0; font-size: 14px; color: rgba(255,255,255,.88); }
+.mc-pill { justify-self: start; font-size: 11.5px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: rgba(255,255,255,.22); backdrop-filter: blur(6px); }
+.mc-heart { position: absolute; z-index: 3; top: 14px; right: 14px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(255,255,255,.9); display: grid; place-items: center; }
+.mc-heart svg { width: 20px; height: 20px; }
+.mc-heart[aria-pressed="true"] path { fill: var(--coral); stroke: var(--coral); }
+.mc-envies { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.mc-envie { position: relative; aspect-ratio: 16/10; border-radius: 20px; overflow: hidden; color: #fff; }
+.mc-envie .ph { position: absolute; inset: 0; }
+.mc-envie::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(20,16,50,.65), rgba(20,16,50,0) 60%); }
+.mc-envie span { position: absolute; z-index: 2; left: 14px; bottom: 12px; font-weight: 700; font-size: 16px; }
+.mc-near { display: grid; gap: 10px; }
+.mc-near a { display: grid; grid-template-columns: 64px 1fr auto; gap: 14px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 10px; }
+.mc-near .ph { aspect-ratio: 1; border-radius: 12px; }
+.mc-near h4 { margin: 0; font-size: 15.5px; font-weight: 700; }
+.mc-near p { margin: 2px 0 0; font-size: 13px; color: var(--soft); }
+.mc-near em { font-style: normal; font-size: 12.5px; font-weight: 700; color: var(--coral); font-variant-numeric: tabular-nums; }
+.mc-tabbar { position: fixed; z-index: 40; left: 0; right: 0; bottom: 0; background: rgba(255,255,255,.94); backdrop-filter: blur(10px); border-top: 1px solid var(--line);
+  padding-bottom: env(safe-area-inset-bottom, 0px); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.mc-tabbar nav { max-width: 520px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); }
+.mc-tabbar a { display: grid; justify-items: center; gap: 2px; padding: 9px 0 10px; font-size: 11px; font-weight: 600; color: var(--soft); }
+.mc-tabbar a.on { color: var(--coral); }
+.mc-tabbar svg { width: 22px; height: 22px; }
+
+.credits { max-width: 1240px; margin: 0 auto; padding-block: 28px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); font-size: 12px; color: var(--chrome-soft); }
+.credits summary { cursor: pointer; font-weight: 600; color: var(--chrome-ink); }
+.credits ul { margin: 10px 0 0; padding-left: 18px; }
+
+@media (max-width: 900px) {
+  .ma-nav { display: none; }
+  .ma-une, .ma-news, .mb-feed, .mb-nl { grid-template-columns: 1fr; }
+  .ma-top5 ol { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(60vw, 220px); overflow-x: auto; padding-bottom: 8px; }
+  .mb-grid { grid-template-columns: repeat(2, 1fr); }
+  .mb-free { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .ma-item { grid-template-columns: 88px 1fr; }
+  .mb-row { grid-template-columns: 44px 1fr 64px; gap: 10px; }
+  .mb-big { min-height: 320px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ph img { transition: transform .6s ease; }
+  a:hover .ph img, .card:hover .ph img { transform: scale(1.04); }
+}
+</style>
+
+<div class="chrome">
+  <div class="chrome-in">
+    <div class="chrome-title">Maquettes de page d'accueil<small>insider in · Paris · textes d'exemple</small></div>
+    <div class="tabs" role="tablist" aria-label="Choisir une maquette">
+      <button type="button" role="tab" id="tab-magazine" data-v="magazine" aria-selected="true">A · Magazine</button>
+      <button type="button" role="tab" id="tab-agenda" data-v="agenda" aria-selected="false">B · Agenda</button>
+      <button type="button" role="tab" id="tab-stories" data-v="stories" aria-selected="false">C · Stories</button>
+    </div>
+  </div>
+</div>
+<p class="intro" id="intro"></p>
+
+<!-- =============== A · MAGAZINE =============== -->
+<section class="mock ma" id="v-magazine" role="tabpanel" aria-labelledby="tab-magazine">
+  <header class="ma-top"><div class="inner">
+    <a href="#magazine" class="ma-logo">
+      <svg width="38" height="38" viewBox="0 0 68 68" aria-hidden="true"><rect width="68" height="68" rx="18" fill="#161a3a"/><g fill="none" stroke="#f0c674" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M34 10V16M32.6 16C32.6 31 31.3 45 25 58M35.4 16C35.4 31 36.7 45 43 58M31 33H37M28.8 46H39.2M27 58Q34 50 41 58"/></g><path d="M16 12Q16 18 22 18Q16 18 16 24Q16 18 10 18Q16 18 16 12Z" fill="#f7d98b"/><path d="M53 22Q53 26 57 26Q53 26 53 30Q53 26 49 26Q53 26 53 22Z" fill="#ff9ec0"/></svg>
+      <span><b>insider in</b><small>PARIS</small></span>
+    </a>
+    <nav class="ma-nav" aria-label="Rubriques"><a href="#magazine">Actualités</a><a href="#magazine">Restaurants</a><a href="#magazine">Sorties</a><a href="#magazine">Hôtels</a><a href="#magazine">Quartiers</a></nav>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-label="Rechercher"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+  </div></header>
+
+  <div class="ma-hero">
+    <div class="ph"><img data-p="seine" alt="La Seine et la tour Eiffel vues de la tour Saint-Jacques"></div>
+    <div class="cap"><div class="inner">
+      <div class="ma-kick">Le guide de la saison</div>
+      <h1>Paris en hiver, nos adresses pour les soirées douces</h1>
+      <p>Bars cachés, salons de thé, cinémas de quartier et dîners au coin du feu : la sélection de la rédaction pour décembre.</p>
+    </div></div>
+  </div>
+
+  <div class="inner ma-sec">
+    <div class="ma-h"><h2>À la une</h2><a href="#magazine">Toute l'actualité →</a></div>
+    <div class="ma-une">
+      <a href="#magazine" class="ma-lead card">
+        <div class="ph"><img data-p="opera" alt="Façade du Palais Garnier"></div>
+        <h3>Le Palais Garnier comme on ne l'a jamais vu : la visite des coulisses</h3>
+        <p>Des ateliers de costumes au toit où vivent des ruches, on vous emmène derrière le rideau de l'opéra le plus célèbre de Paris.</p>
+        <div class="ma-meta" style="margin-top:12px">Culture · 6 min de lecture</div>
+      </a>
+      <div class="ma-list">
+        <a href="#magazine" class="ma-item card"><div class="ph"><img data-p="shakespeare" alt="Librairie Shakespeare and Company"></div><div><div class="ma-meta">Rive gauche</div><h4>Les librairies où l'on reste des heures, face à Notre-Dame</h4></div></a>
+        <a href="#magazine" class="ma-item card"><div class="ph"><img data-p="canal" alt="Le canal Saint-Martin"></div><div><div class="ma-meta">Balade</div><h4>Un dimanche le long du canal Saint-Martin, de l'écluse au bistrot</h4></div></a>
+        <a href="#magazine" class="ma-item card"><div class="ph"><img data-p="louvre" alt="La pyramide du Louvre"></div><div><div class="ma-meta">Expositions</div><h4>Les nocturnes du vendredi : visiter les musées après 18 h</h4></div></a>
+      </div>
+    </div>
+  </div>
+
+  <section class="ma-top5 ma-sec"><div class="inner">
+    <div class="ma-h"><h2>Le top 5 de la semaine</h2><a href="#magazine" style="color:var(--gold-l)">Voir le classement →</a></div>
+    <ol>
+      <li><span class="n">1</span><div class="ph"><img data-p="eiffel" alt="La tour Eiffel"></div><h4>Dîner face à la tour Eiffel</h4><p>Une table au 2e étage, réservée des semaines à l'avance.</p></li>
+      <li><span class="n">2</span><div class="ph"><img data-p="vivienne" alt="La galerie Vivienne"></div><h4>Flâner dans les passages couverts</h4><p>Galerie Vivienne, passage des Panoramas : le Paris d'avant.</p></li>
+      <li><span class="n">3</span><div class="ph"><img data-p="orsay" alt="Le musée d'Orsay"></div><h4>L'horloge du musée d'Orsay</h4><p>La plus belle vue sur Montmartre, à travers le cadran.</p></li>
+      <li><span class="n">4</span><div class="ph"><img data-p="lafayette" alt="La coupole des Galeries Lafayette"></div><h4>La coupole des Galeries Lafayette</h4><p>Et le toit-terrasse, gratuit, au-dessus des boulevards.</p></li>
+      <li><span class="n">5</span><div class="ph"><img data-p="vosges" alt="La place des Vosges"></div><h4>Un café sous les arcades</h4><p>Place des Vosges, la plus ancienne place de Paris.</p></li>
+    </ol>
+  </div></section>
+
+  <div class="inner ma-sec ma-quart">
+    <div class="ma-h"><h2>Par quartier</h2><a href="#magazine">Les 20 arrondissements →</a></div>
+    <div class="hscroll">
+      <a href="#magazine" class="card"><div class="ph"><img data-p="vosges" alt=""></div><h4>Le Marais</h4><p>3e et 4e · boutiques, falafels, hôtels particuliers</p></a>
+      <a href="#magazine" class="card"><div class="ph"><img data-p="shakespeare" alt=""></div><h4>Saint-Germain</h4><p>6e · cafés littéraires et galeries</p></a>
+      <a href="#magazine" class="card"><div class="ph"><img data-p="moulin" alt=""></div><h4>Montmartre</h4><p>18e · ruelles, vignes et cabarets</p></a>
+      <a href="#magazine" class="card"><div class="ph"><img data-p="canal" alt=""></div><h4>Canal Saint-Martin</h4><p>10e · bistrots et apéros au bord de l'eau</p></a>
+      <a href="#magazine" class="card"><div class="ph"><img data-p="luxembourg" alt=""></div><h4>Luxembourg</h4><p>6e · jardin, chaises vertes et pâtisseries</p></a>
+    </div>
+  </div>
+
+  <div class="inner ma-quote">
+    <blockquote>« Le vrai Paris se cache à deux rues des files d'attente. »</blockquote>
+    <cite>L'œil de l'insider</cite>
+  </div>
+
+  <div class="inner ma-sec">
+    <div class="ma-news">
+      <div><h2>La lettre du jeudi</h2><p>Chaque jeudi, cinq adresses et les sorties du week-end. Gratuit, sans publicité.</p></div>
+      <form class="ma-form" onsubmit="event.preventDefault()"><input id="ma-mail" type="email" placeholder="Votre e-mail" aria-label="Votre e-mail"><button type="submit">S'inscrire</button></form>
+    </div>
+  </div>
+  <footer class="ma-foot"><div class="inner"><span>insider in · Paris</span><span>Bientôt : Londres, New York, Dubaï</span></div></footer>
+</section>
+
+<!-- =============== B · AGENDA =============== -->
+<section class="mock mb" id="v-agenda" role="tabpanel" aria-labelledby="tab-agenda">
+  <header class="mb-top"><div class="inner">
+    <a href="#agenda" class="mb-logo">
+      <svg width="32" height="40" viewBox="0 0 52 74" aria-hidden="true"><path d="M26 72C13 60 3 49 3 33A11.5 11.5 0 0 1 26 28A11.5 11.5 0 0 1 49 33C49 49 39 60 26 72Z" fill="#e63950"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M26 30V34M25.1 34C25.1 44 24 51 20.6 58M26.9 34C26.9 44 28 51 31.4 58M24.3 43H27.7M22.9 50.5H29.1M21.8 58Q26 52.5 30.2 58"/></g></svg>
+      <b>insider in</b>
+    </a>
+    <button type="button" class="mb-city">Paris <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 4.5l3 3 3-3"/></svg></button>
+  </div></header>
+
+  <div class="mb-hero"><div class="inner">
+    <div class="mb-date">Dimanche 7 décembre · 6 °C, éclaircies</div>
+    <h1>Que faire à Paris <em>ce week-end ?</em></h1>
+    <div class="mb-chips" role="group" aria-label="Filtres">
+      <button type="button" class="on">Ce week-end</button><button type="button">Aujourd'hui</button><button type="button">Gratuit</button><button type="button">En famille</button><button type="button">Soirée</button><button type="button">Expos</button><button type="button">Restos</button>
+    </div>
+  </div></div>
+
+  <div class="inner mb-sec">
+    <div class="mb-h"><h2>Le fil d'actu</h2><a href="#agenda">Tout voir →</a></div>
+    <div class="mb-feed">
+      <a href="#agenda" class="mb-big card">
+        <div class="ph"><img data-p="night" alt="Paris la nuit"></div>
+        <div class="txt"><span class="tag">À la une</span><h3>Illuminations de Noël : le parcours à faire à pied ce soir</h3><p>Des Champs-Élysées aux grands magasins, 4 km de lumières.</p></div>
+      </a>
+      <div class="mb-rows">
+        <a href="#agenda" class="mb-row"><time>09:40</time><div><span class="tag o">Resto</span><h4>Un nouveau bistrot ouvre dans le Haut-Marais</h4></div><div class="ph"><img data-p="croissant" alt=""></div></a>
+        <a href="#agenda" class="mb-row"><time>08:15</time><div><span class="tag b">Expo</span><h4>Les nocturnes du Louvre reviennent le vendredi</h4></div><div class="ph"><img data-p="louvre" alt=""></div></a>
+        <a href="#agenda" class="mb-row"><time>Hier</time><div><span class="tag g">Gratuit</span><h4>Le toit des Galeries Lafayette, la vue à 0 €</h4></div><div class="ph"><img data-p="lafayette" alt=""></div></a>
+        <a href="#agenda" class="mb-row"><time>Hier</time><div><span class="tag">Sortie</span><h4>Cabaret : les soirées à réserver avant les fêtes</h4></div><div class="ph"><img data-p="moulin" alt=""></div></a>
+      </div>
+    </div>
+  </div>
+
+  <section class="mb-band mb-sec"><div class="inner">
+    <div class="mb-h"><h2>Ce week-end</h2><a href="#agenda">Agenda complet →</a></div>
+    <div class="hscroll">
+      <a href="#agenda" class="mb-ev card"><div class="ph"><img data-p="opera" alt=""><span class="d"><small>SAM</small>13</span></div><div class="b"><span class="tag b">Spectacle</span><h4>Casse-Noisette à l'Opéra</h4><p>Palais Garnier · 9e · dès 15 €</p></div></a>
+      <a href="#agenda" class="mb-ev card"><div class="ph"><img data-p="luxembourg" alt=""><span class="d"><small>SAM</small>13</span></div><div class="b"><span class="tag g">Gratuit</span><h4>Balade guidée au Luxembourg</h4><p>Jardin du Luxembourg · 6e</p></div></a>
+      <a href="#agenda" class="mb-ev card"><div class="ph"><img data-p="macarons" alt=""><span class="d"><small>DIM</small>14</span></div><div class="b"><span class="tag o">Atelier</span><h4>Atelier macarons en famille</h4><p>Saint-Germain · 6e · 45 €</p></div></a>
+      <a href="#agenda" class="mb-ev card"><div class="ph"><img data-p="canal" alt=""><span class="d"><small>DIM</small>14</span></div><div class="b"><span class="tag">Marché</span><h4>Brocante du canal Saint-Martin</h4><p>Quai de Valmy · 10e</p></div></a>
+    </div>
+  </div></section>
+
+  <div class="inner mb-sec">
+    <div class="mb-h"><h2>Les incontournables</h2><a href="#agenda">Tout le guide →</a></div>
+    <div class="mb-grid">
+      <a href="#agenda" class="mb-card card"><div class="ph"><img data-p="eiffel" alt=""></div><h4>Tour Eiffel</h4><p><span class="rate">★ 4,8</span> · 7e · Monument</p></a>
+      <a href="#agenda" class="mb-card card"><div class="ph"><img data-p="orsay" alt=""></div><h4>Musée d'Orsay</h4><p><span class="rate">★ 4,9</span> · 7e · Musée</p></a>
+      <a href="#agenda" class="mb-card card"><div class="ph"><img data-p="shakespeare" alt=""></div><h4>Shakespeare and Co.</h4><p><span class="rate">★ 4,7</span> · 5e · Librairie</p></a>
+      <a href="#agenda" class="mb-card card"><div class="ph"><img data-p="arc" alt=""></div><h4>Arc de Triomphe</h4><p><span class="rate">★ 4,7</span> · 8e · Vue</p></a>
+    </div>
+  </div>
+
+  <div class="inner mb-sec" style="padding-top:0">
+    <div class="mb-h"><h2>Bons plans gratuits</h2></div>
+    <div class="mb-free">
+      <div><b>Chaque 1er dimanche</b><h4>Musées nationaux gratuits</h4><p>Orsay, Orangerie, Picasso : arrivez à l'ouverture.</p></div>
+      <div><b>Tous les jours</b><h4>La vue du toit des grands magasins</h4><p>Paris à 360°, sans payer l'ascenseur d'un monument.</p></div>
+      <div><b>Le dimanche</b><h4>Les berges piétonnes de la Seine</h4><p>Vélo, pique-nique et coucher de soleil.</p></div>
+    </div>
+  </div>
+
+  <div class="inner"><div class="mb-nl">
+    <div><h2>Le week-end en 5 minutes</h2><p>Chaque vendredi à 8 h, le meilleur de Paris dans votre boîte mail.</p></div>
+    <form onsubmit="event.preventDefault()"><input id="mb-mail" type="email" placeholder="Votre e-mail" aria-label="Votre e-mail"><button type="submit">Je m'abonne</button></form>
+  </div></div>
+  <div class="inner"><footer class="mb-foot">insider in · Paris — et bientôt d'autres villes</footer></div>
+</section>
+
+<!-- =============== C · STORIES =============== -->
+<section class="mock mc" id="v-stories" role="tabpanel" aria-labelledby="tab-stories">
+  <div class="inner narrow">
+    <header class="mc-top"><div class="inner" style="padding-left:0;padding-right:0">
+      <a href="#stories" class="mc-logo">
+        <svg width="38" height="38" viewBox="0 0 72 72" aria-hidden="true"><defs><linearGradient id="mcsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f6be0"/><stop offset=".45" stop-color="#ff6b8b"/><stop offset=".68" stop-color="#ffb36b"/></linearGradient><clipPath id="mcdisc"><circle cx="36" cy="36" r="34"/></clipPath></defs><g clip-path="url(#mcdisc)"><rect width="72" height="72" fill="url(#mcsky)"/><circle cx="36" cy="47" r="11" fill="#ffe4a0"/><rect y="47" width="72" height="26" fill="#24306e"/><path d="M36 9L36.9 15H37.8L39.2 29H40.6L44.6 47H40.6Q36 40 31.4 47H27.4L31.4 29H32.8L34.2 15H35.1Z" fill="#24306e"/></g></svg>
+        <span><b>insider in</b><small>PARIS</small></span>
+      </a>
+      <span class="mc-av" aria-hidden="true">M</span>
+    </div></header>
+
+    <div class="mc-hello"><p>Dimanche 7 décembre · 6 °C</p><h1>Bonsoir, on sort <em>où ce soir ?</em></h1></div>
+
+    <div class="mc-stories" role="group" aria-label="Thèmes">
+      <button type="button" class="mc-story"><span class="ring"><span class="ph"><img data-p="croissant" alt=""></span></span>Restos</button>
+      <button type="button" class="mc-story"><span class="ring"><span class="ph"><img data-p="lafayette" alt=""></span></span>Rooftops</button>
+      <button type="button" class="mc-story"><span class="ring"><span class="ph"><img data-p="louvre" alt=""></span></span>Expos</button>
+      <button type="button" class="mc-story"><span class="ring"><span class="ph"><img data-p="canal" alt=""></span></span>Balades</button>
+      <button type="button" class="mc-story"><span class="ring"><span class="ph"><img data-p="moulin" alt=""></span></span>La nuit</button>
+      <button type="button" class="mc-story"><span class="ring"><span class="ph"><img data-p="macarons" alt=""></span></span>Douceurs</button>
+      <button type="button" class="mc-story"><span class="ring"><span class="ph"><img data-p="vivienne" alt=""></span></span>Shopping</button>
+    </div>
+
+    <div class="mc-search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Un resto, un quartier, une envie…</div>
+
+    <div class="mc-h"><h2>Coups de cœur du jour</h2><a href="#stories">Tout voir</a></div>
+    <div class="hscroll mc-snap">
+      <div class="big card"><div class="ph"><img data-p="eiffelnight" alt="La tour Eiffel la nuit"></div><button type="button" class="mc-heart" aria-pressed="true" aria-label="Favori"><svg viewBox="0 0 24 24" fill="none" stroke="#1f2550" stroke-width="2"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button><div class="txt"><span class="mc-pill">Ce soir · 7e</span><h3>Le scintillement de 21 h, vu du Trocadéro</h3><p>5 minutes de magie, chaque heure à la tombée de la nuit.</p></div></div>
+      <div class="big card"><div class="ph"><img data-p="shakespeare" alt=""></div><button type="button" class="mc-heart" aria-pressed="false" aria-label="Favori"><svg viewBox="0 0 24 24" fill="none" stroke="#1f2550" stroke-width="2"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button><div class="txt"><span class="mc-pill">Après-midi · 5e</span><h3>Lire à l'étage de la librairie, face à la Seine</h3><p>Puis un chocolat chaud au café d'à côté.</p></div></div>
+      <div class="big card"><div class="ph"><img data-p="opera" alt=""></div><button type="button" class="mc-heart" aria-pressed="false" aria-label="Favori"><svg viewBox="0 0 24 24" fill="none" stroke="#1f2550" stroke-width="2"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button><div class="txt"><span class="mc-pill">Ce week-end · 9e</span><h3>Un ballet sous le plafond de Chagall</h3><p>Places de dernière minute, à partir de 15 €.</p></div></div>
+    </div>
+
+    <div class="mc-h"><h2>Envie de…</h2></div>
+    <div class="mc-envies">
+      <a href="#stories" class="mc-envie"><span class="ph"><img data-p="vosges" alt=""></span><span>Un brunch</span></a>
+      <a href="#stories" class="mc-envie"><span class="ph"><img data-p="night" alt=""></span><span>Un verre avec vue</span></a>
+      <a href="#stories" class="mc-envie"><span class="ph"><img data-p="luxembourg" alt=""></span><span>Prendre l'air</span></a>
+      <a href="#stories" class="mc-envie"><span class="ph"><img data-p="arc" alt=""></span><span>Voir Paris d'en haut</span></a>
+    </div>
+
+    <div class="mc-h"><h2>Près de vous · Le Marais</h2><a href="#stories">Carte</a></div>
+    <div class="mc-near">
+      <a href="#stories"><span class="ph"><img data-p="vosges" alt=""></span><div><h4>Place des Vosges</h4><p>Jardin · galeries sous les arcades</p></div><em>350 m</em></a>
+      <a href="#stories"><span class="ph"><img data-p="croissant" alt=""></span><div><h4>Boulangerie de quartier</h4><p>Les meilleurs croissants du 3e</p></div><em>500 m</em></a>
+      <a href="#stories"><span class="ph"><img data-p="penseur" alt=""></span><div><h4>Musée en accès libre</h4><p>Collections permanentes gratuites</p></div><em>800 m</em></a>
+    </div>
+  </div>
+
+  <div class="mc-tabbar"><nav aria-label="Navigation de l'application">
+    <a href="#stories" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 11l8-7 8 7v9H4z"/></svg>Accueil</a>
+    <a href="#stories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Explorer</a>
+    <a href="#stories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Agenda</a>
+    <a href="#stories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Favoris</a>
+  </nav></div>
+</section>
+
+<details class="credits"><summary>Crédits photos (Wikimedia Commons)</summary><ul id="credits"></ul></details>
+
+<script>
+// Photos : clé -> fichier publié à côté de la page. Une clé absente reprend une photo voisine.
+const PHOTOS = {"seine": "img/seine.jpg", "shakespeare": "img/shakespeare.jpg", "opera": "img/opera.jpg", "eiffel": "img/eiffel.jpg", "canal": "img/canal.jpg", "luxembourg": "img/luxembourg.jpg", "louvre": "img/louvre.jpg", "champ": "img/champ.jpg", "arc": "img/arc.jpg", "vosges": "img/vosges.jpg", "night": "img/night.jpg", "eiffelnight": "img/eiffelnight.jpg", "orsay": "img/orsay.jpg", "lafayette": "img/opera.jpg", "macarons": "img/luxembourg.jpg", "croissant": "img/canal.jpg", "penseur": "img/louvre.jpg", "vivienne": "img/opera.jpg", "moulin": "img/night.jpg"};
+const CREDITS = ["commons.wikimedia.org/wiki/File:Tour_Eiffel_Wikimedia_Commons.jpg (auteur et licence sur la page du fichier)", "commons.wikimedia.org/wiki/File:Seine_and_Eiffel_Tower_from_Tour_Saint_Jacques_2013-08.JPG (auteur et licence sur la page du fichier)", "commons.wikimedia.org/wiki/File:Paris_Opera_full_frontal_architecture,_May_2009.jpg (auteur et licence sur la page du fichier)", "commons.wikimedia.org/wiki/File:Canal_Saint-Martin.jpg (auteur et licence sur la page du fichier)", "commons.wikimedia.org/wiki/File:Jardin_du_Luxembourg.jpg (auteur et licence sur la page du fichier)", "commons.wikimedia.org/wiki/File:Shakespeare_and_Company,_Paris.jpg (auteur et licence sur la page du fichier)", "commons.wikimedia.org/wiki/File:Louvre_Museum_Wikimedia_Commons.jpg (auteur et licence sur la page du fichier)", "commons.wikimedia.org/wiki/File:Paris_-_Eiffelturm_und_Marsfeld2.jpg (auteur et licence sur la page du fichier)", "commons.wikimedia.org/wiki/File:Arc_Triomphe.jpg (auteur et licence sur la page du fichier)", "commons.wikimedia.org/wiki/File:Place_des_Vosges.jpg (auteur et licence sur la page du fichier)", "commons.wikimedia.org/wiki/File:Paris_Night.jpg (auteur et licence sur la page du fichier)", "commons.wikimedia.org/wiki/File:Eiffel_Tower_at_night.jpg (auteur et licence sur la page du fichier)", "commons.wikimedia.org/wiki/File:Musée_d'Orsay,_North-West_view,_Paris_7e_140402.jpg (auteur et licence sur la page du fichier)"];
+
+document.querySelectorAll("img[data-p]").forEach(img => {
+  const f = PHOTOS[img.dataset.p];
+  if (f) { img.src = f; img.loading = "lazy"; }
+  else img.remove();
+});
+const ul = document.getElementById("credits");
+CREDITS.forEach(c => { const li = document.createElement("li"); li.textContent = c; ul.append(li); });
+
+const INTROS = {
+  magazine: "<b>A · Magazine.</b> Inspiré des grands magazines de voyage : une grande photo plein écran, des titres élégants, un classement de la semaine et des quartiers à faire défiler. Le ton le plus chic.",
+  agenda: "<b>B · Agenda.</b> Inspiré des sites de sorties et d'actualité de la ville : « que faire ce week-end », filtres rapides, fil d'actu à l'heure, événements datés et bons plans gratuits. Le plus vivant et le plus utile au quotidien.",
+  stories: "<b>C · Stories.</b> Inspiré des applications de voyage et d'Instagram : thèmes en bulles, grandes cartes à faire glisser du pouce, favoris en cœur, adresses près de vous et barre d'onglets en bas. Pensé d'abord pour le téléphone."
+};
+const VIEWS = ["magazine", "agenda", "stories"];
+function show(v) {
+  if (!VIEWS.includes(v)) v = "magazine";
+  VIEWS.forEach(k => {
+    document.getElementById("v-" + k).classList.toggle("on", k === v);
+    document.getElementById("tab-" + k).setAttribute("aria-selected", String(k === v));
+  });
+  document.getElementById("intro").innerHTML = INTROS[v];
+}
+document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => {
+  if (location.hash !== "#" + b.dataset.v) location.hash = b.dataset.v; else show(b.dataset.v);
+  window.scrollTo({ top: 0 });
+}));
+window.addEventListener("hashchange", () => show(location.hash.slice(1)));
+show(location.hash.slice(1));
+
+document.querySelectorAll(".mc-heart").forEach(h => h.addEventListener("click", () => h.setAttribute("aria-pressed", String(h.getAttribute("aria-pressed") !== "true"))));
+document.querySelectorAll(".mb-chips button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".mb-chips button").forEach(x => x.classList.toggle("on", x === b));
+}));
+</script>
