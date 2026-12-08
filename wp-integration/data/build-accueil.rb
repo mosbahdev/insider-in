@@ -13,7 +13,7 @@ require "json"
 DIRS = { "" => :fr, "en/" => :en, "ar/" => :ar }
 PAGES = %w[restaurants hotels activites a-visiter]
 OTHER_PAGES = %w[restaurants hotels activites a-visiter reserver salons]
-VERSION = "26"
+VERSION = "27"
 
 def strip(h) = h.to_s.gsub(/<[^>]+>/, "").gsub("&amp;", "&").gsub(/\s+/, " ").strip
 def esc(s) = s.to_s.gsub("&", "&amp;").gsub("<", "&lt;").gsub(">", "&gt;").gsub('"', "&quot;")
@@ -53,6 +53,10 @@ GEO = {
   "Bateaux Mouches" => [48.8637, 2.3056], "Bateaux Parisiens" => [48.8598, 2.2918], "Vedettes de Paris" => [48.8573, 2.2902],
   "Batobus" => [48.8521, 2.3478], "Paris Seine · Maxim's" => [48.8611, 2.3237], "Ducasse sur Seine" => [48.8626, 2.2938],
   "Le Diamant Bleu · Trattoria en Seine" => [48.8544, 2.2806],
+  "Hôtel particulier du Marais" => [48.8590, 2.3600], "Boutique-hôtel de Saint-Germain" => [48.8535, 2.3330],
+  "Hôtel design près de l'Opéra" => [48.8718, 2.3340], "Chambre calme côté 7e" => [48.8560, 2.3030],
+  "Chambres familiales au Quartier latin" => [48.8475, 2.3460], "Appart-hôtel à Bastille" => [48.8540, 2.3720],
+  "Petit hôtel de Montmartre" => [48.8855, 2.3390], "Hôtel simple des Grands Boulevards" => [48.8710, 2.3480],
 }
 
 # ---------- 1. Cartes et index de recherche ----------
