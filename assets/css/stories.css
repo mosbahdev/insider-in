@@ -188,3 +188,13 @@ a:focus-visible, button:focus-visible { outline-color: var(--mc-coral); }
 .mc-stories { align-items: flex-start; }
 .mc-story { width: 84px; line-height: 1.25; text-wrap: balance; align-content: start; }
 @media (min-width: 1000px) { .mc-story { width: 124px; } }
+
+/* Où dormir à Paris ? : partie à part pour les hôtels */
+.mc-stay { margin-top: 34px; padding: 4px 16px 18px; border-radius: 26px; background: #f6f6f8; border: 1px solid var(--mc-line); }
+.mc-stay .mc-h { margin-top: 18px; }
+.mc-hotels .big { width: min(74vw, 300px); height: min(96vw, 380px); }
+@media (min-width: 1000px) {
+  .mc-stay { margin-top: 56px; padding: 6px 28px 28px; }
+  .mc-snap.hscroll.mc-hotels { grid-template-columns: repeat(4, 1fr); }
+  .mc-hotels .big { width: auto; height: 340px; }
+}

@@ -13,7 +13,7 @@ require "json"
 DIRS = { "" => :fr, "en/" => :en, "ar/" => :ar }
 PAGES = %w[restaurants hotels activites a-visiter]
 OTHER_PAGES = %w[restaurants hotels activites a-visiter reserver salons]
-VERSION = "21"
+VERSION = "22"
 
 def strip(h) = h.to_s.gsub(/<[^>]+>/, "").gsub("&amp;", "&").gsub(/\s+/, " ").strip
 def esc(s) = s.to_s.gsub("&", "&amp;").gsub("<", "&lt;").gsub(">", "&gt;").gsub('"', "&quot;")
@@ -101,13 +101,13 @@ T = {
     desc: "Le guide de Paris par ceux qui y vivent : restaurants, boulangeries, hôtels, sorties et adresses près de vous.",
     day: "Bonjour, on fait <em>quoi aujourd'hui ?</em>", night: "Bonsoir, on sort <em>où ce soir ?</em>",
     themes: "Thèmes", search: "Un resto, un quartier, une envie…", search_label: "Rechercher dans le guide",
-    picks: "Coups de cœur du jour", all: "Tout voir", envies_h: "Envie de…",
+    picks: "Coups de cœur du jour", all: "Tout voir", hotels_h: "Où dormir à Paris ?", hotels_lead: "Nos hôtels testés, quartier par quartier.", hotels_all: "Tous les hôtels", envies_h: "Envie de…",
     near: "Près de vous", near_default: "Le Marais", around: "Autour de moi", map: "Carte",
     tab_home: "Accueil", tab_explore: "Explorer", tab_agenda: "Agenda", tab_fav: "Favoris",
     fav_h1: "Mes <em>favoris</em>", fav_lead: "Les adresses que vous avez aimées, gardées sur cet appareil.",
     nav: "Navigation de l'application", lang: "Langue",
     stories: [["À table !", "restaurants.html", "restaurant"], ["Croissant & pain au chocolat", "restaurants.html?cat=boulangerie#restaurants", "boulangerie"],
-              ["Café & brunch", "restaurants.html?cat=cafe#restaurants", "cafe"], ["Où dormir", "hotels.html", "hotel"],
+              ["Café & brunch", "restaurants.html?cat=cafe#restaurants", "cafe"],
               ["Musées & monuments", "a-visiter.html?cat=musee,monument#lieux", "musee"], ["Balades & croisières", "activites.html?cat=balade,croisiere#activites", "croisiere"],
               ["Bars & clubs", "activites.html?cat=soiree#activites", "soiree"], ["Cabarets & shows", "activites.html?cat=spectacle#activites", "spectacle"], ["Salons 2027", "salons.html", "salon"]],
     envies: [["Un brunch", "restaurants.html?cat=cafe#restaurants", "brach"], ["Un croissant", "restaurants.html?cat=boulangerie#restaurants", "stohrer"],
@@ -118,13 +118,13 @@ T = {
     desc: "The Paris guide by people who live there: restaurants, bakeries, hotels, outings and places near you.",
     day: "Good morning, what shall we <em>do today?</em>", night: "Good evening, where shall we <em>go tonight?</em>",
     themes: "Themes", search: "A restaurant, a neighbourhood, a craving…", search_label: "Search the guide",
-    picks: "Today's favourites", all: "See all", envies_h: "In the mood for…",
+    picks: "Today's favourites", all: "See all", hotels_h: "Where to stay in Paris?", hotels_lead: "Our tried-and-tested hotels, area by area.", hotels_all: "All hotels", envies_h: "In the mood for…",
     near: "Near you", near_default: "Le Marais", around: "Around me", map: "Map",
     tab_home: "Home", tab_explore: "Explore", tab_agenda: "Agenda", tab_fav: "Favourites",
     fav_h1: "My <em>favourites</em>", fav_lead: "The places you liked, saved on this device.",
     nav: "App navigation", lang: "Language",
     stories: [["Let's eat", "restaurants.html", "restaurant"], ["Croissants & pains au chocolat", "restaurants.html?cat=boulangerie#restaurants", "boulangerie"],
-              ["Coffee & brunch", "restaurants.html?cat=cafe#restaurants", "cafe"], ["Where to stay", "hotels.html", "hotel"],
+              ["Coffee & brunch", "restaurants.html?cat=cafe#restaurants", "cafe"],
               ["Museums & monuments", "a-visiter.html?cat=musee,monument#lieux", "musee"], ["Walks & cruises", "activites.html?cat=balade,croisiere#activites", "croisiere"],
               ["Bars & clubs", "activites.html?cat=soiree#activites", "soiree"], ["Cabarets & shows", "activites.html?cat=spectacle#activites", "spectacle"], ["Trade fairs 2027", "salons.html", "salon"]],
     envies: [["A brunch", "restaurants.html?cat=cafe#restaurants", "brach"], ["A croissant", "restaurants.html?cat=boulangerie#restaurants", "stohrer"],
@@ -135,13 +135,13 @@ T = {
     desc: "دليل باريس من سكانها: مطاعم ومخابز وفنادق ونزهات وعناوين بالقرب منك.",
     day: "صباح الخير، <em>ماذا نفعل اليوم؟</em>", night: "مساء الخير، <em>أين نخرج الليلة؟</em>",
     themes: "مواضيع", search: "مطعم، حيّ، رغبة…", search_label: "ابحث في الدليل",
-    picks: "مختارات اليوم", all: "عرض الكل", envies_h: "رغبة في…",
+    picks: "مختارات اليوم", all: "عرض الكل", hotels_h: "أين تقيم في باريس؟", hotels_lead: "فنادق جرّبناها، حيّاً بحيّ.", hotels_all: "كل الفنادق", envies_h: "رغبة في…",
     near: "بالقرب منك", near_default: "لو ماريه", around: "حولي", map: "الخريطة",
     tab_home: "الرئيسية", tab_explore: "استكشف", tab_agenda: "المواعيد", tab_fav: "المفضلة",
     fav_h1: "<em>مفضلاتي</em>", fav_lead: "العناوين التي أعجبتك، محفوظة على هذا الجهاز.",
     nav: "تنقل التطبيق", lang: "اللغة",
     stories: [["إلى المائدة!", "restaurants.html", "restaurant"], ["كرواسون وبان أو شوكولا", "restaurants.html?cat=boulangerie#restaurants", "boulangerie"],
-              ["قهوة وبرانش", "restaurants.html?cat=cafe#restaurants", "cafe"], ["أين تنام", "hotels.html", "hotel"],
+              ["قهوة وبرانش", "restaurants.html?cat=cafe#restaurants", "cafe"],
               ["متاحف ومعالم", "a-visiter.html?cat=musee,monument#lieux", "musee"], ["نزهات ورحلات نهرية", "activites.html?cat=balade,croisiere#activites", "croisiere"],
               ["بارات وملاهٍ ليلية", "activites.html?cat=soiree#activites", "soiree"], ["كاباريه وعروض", "activites.html?cat=spectacle#activites", "spectacle"], ["صالونات 2027", "salons.html", "salon"]],
     envies: [["برانش", "restaurants.html?cat=cafe#restaurants", "brach"], ["كرواسون", "restaurants.html?cat=boulangerie#restaurants", "stohrer"],
@@ -256,6 +256,12 @@ DIRS.each do |dir, lang|
           <div class="mc-h"><h2>#{t[:near]} · <span id="mc-area">#{t[:near_default]}</span></h2><a href="https://www.openstreetmap.org/#map=15/48.8576/2.3622" id="mc-map" target="_blank" rel="noopener">#{t[:map]}</a></div>
           <button type="button" class="mc-locate" id="mc-locate">#{PIN_SVG}#{t[:around]}</button>
           <div class="mc-near" id="mc-near"></div>
+
+          <section class="mc-stay" aria-labelledby="mc-stay-h">
+            <div class="mc-h"><h2 id="mc-stay-h">#{t[:hotels_h]}</h2><a href="hotels.html">#{t[:hotels_all]}</a></div>
+            <p class="mc-note">#{t[:hotels_lead]}</p>
+            <div class="hscroll mc-snap mc-hotels" id="mc-hotels"></div>
+          </section>
         </div>
       </div>
 
