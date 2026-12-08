@@ -13,7 +13,7 @@ require "json"
 DIRS = { "" => :fr, "en/" => :en, "ar/" => :ar }
 PAGES = %w[restaurants hotels activites a-visiter]
 OTHER_PAGES = %w[restaurants hotels activites a-visiter reserver salons]
-VERSION = "16"
+VERSION = "17"
 
 def strip(h) = h.to_s.gsub(/<[^>]+>/, "").gsub("&amp;", "&").gsub(/\s+/, " ").strip
 def esc(s) = s.to_s.gsub("&", "&amp;").gsub("<", "&lt;").gsub(">", "&gt;").gsub('"', "&quot;")
@@ -35,6 +35,14 @@ GEO = {
   "Le Fouquet's" => [48.8719, 2.3003], "La Fermette Marbeuf" => [48.8689, 2.3022],
   "Maison Kayser" => [48.8495, 2.3510], "Poilâne" => [48.8511, 2.3283], "Stohrer" => [48.8648, 2.3468],
   "Du Pain et des Idées" => [48.8705, 2.3631], "Utopie" => [48.8663, 2.3716], "Le Grenier à Pain" => [48.8846, 2.3381],
+  "Le musée d'Orsay" => [48.8600, 2.3266], "Le musée de l'Orangerie" => [48.8638, 2.3227],
+  "Bourse de Commerce – Pinault Collection" => [48.8629, 2.3428], "Fondation Louis Vuitton" => [48.8766, 2.2633],
+  "La Galerie Dior" => [48.8663, 2.3046], "Maison Gainsbourg" => [48.8580, 2.3308],
+  "L'Atelier des Lumières" => [48.8619, 2.3807], "L'Hôtel de la Marine" => [48.8668, 2.3228],
+  "Le Grand Palais" => [48.8661, 2.3125], "Muséum d'Histoire naturelle – Grande Galerie de l'Évolution" => [48.8423, 2.3561],
+  "La Cité des sciences et de l'industrie" => [48.8956, 2.3880], "La Cité de l'architecture et du patrimoine" => [48.8627, 2.2884],
+  "La Sainte-Chapelle et la Conciergerie" => [48.8555, 2.3450], "Les Catacombes de Paris" => [48.8338, 2.3324],
+  "L'Opéra Garnier" => [48.8720, 2.3316], "Le château de Versailles" => [48.8049, 2.1204],
 }
 
 # ---------- 1. Cartes et index de recherche ----------
