@@ -421,10 +421,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .mc-story .ring {
   position: relative; width: 100%; height: 128px; padding: 0; overflow: hidden; background: var(--gp-paper);
   border-radius: 4px var(--gp-r) 4px var(--gp-r); box-shadow: var(--gp-shadow-1);
+  border: var(--gp-frame) solid #fff;
   transition: box-shadow .35s var(--gp-ease);
 }
 [dir="rtl"] .mc-story .ring { border-radius: var(--gp-r) 4px var(--gp-r) 4px; }
-.mc-story .ring .ph { border: 0; border-radius: 0; height: 100%; }
+.mc-story .ring .ph { border: 0; border-radius: 2px calc(var(--gp-r) - var(--gp-frame)) 2px calc(var(--gp-r) - var(--gp-frame)); height: 100%; overflow: hidden; }
+[dir="rtl"] .mc-story .ring .ph { border-radius: calc(var(--gp-r) - var(--gp-frame)) 2px calc(var(--gp-r) - var(--gp-frame)) 2px; }
 .mc-story .ring .ph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,30,58,0) 45%, rgba(10,30,58,.45)); }
 .mc-story .lbl { display: block; font-size: 13px; font-weight: 700; line-height: 1.2; color: var(--gp-navy); padding-inline-start: 2px; }
 .mc-story .lbl::before { content: counter(gp, decimal-leading-zero); display: block; margin-bottom: 3px; font-family: var(--gp-serif); font-style: italic; font-weight: 600; font-size: 12px; color: var(--gp-red); }
@@ -432,13 +434,13 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .mc-story:hover .ring { transform: none; box-shadow: var(--gp-shadow-2); }
 [dir="rtl"] .mc-story:hover { transform: translateY(-5px) rotate(1.2deg); }
 .mc-story:active { transform: scale(.96); }
-:root { --gp-r: 20px; }
+:root { --gp-r: 20px; --gp-frame: 5px; }
 @media (min-width: 1000px) {
   .mc-stories { gap: 18px; justify-content: space-between; }
   .mc-story { width: calc((100% - 7 * 18px) / 8); font-size: 15px; }
   .mc-story .ring { width: 100%; height: 172px; padding: 0; }
   .mc-story .lbl { font-size: 15px; }
-  :root { --gp-r: 26px; }
+  :root { --gp-r: 26px; --gp-frame: 7px; }
 }
 
 /* ---------- Apparition au défilement ---------- */
