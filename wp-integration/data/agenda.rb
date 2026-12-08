@@ -242,6 +242,24 @@ EVENTS = [
          "On the third Thursday of November, “le Beaujolais nouveau est arrivé”: bistros chalk up the boards and pour the year's first wine with charcuterie."],
     ar: ["نبيذ بوجوليه الجديد", "أمسية", "المطاعم الشعبية وحانات النبيذ",
          "في الخميس الثالث من نوفمبر يُعلن «وصل بوجوليه الجديد»: تكتب المطاعم الشعبية لوحاتها وتقدّم نبيذ العام الأول مع اللحوم المقددة."] },
+  # Fête des mères : dernier dimanche de mai (Pentecôte le 16 mai 2027, donc le 30 mai).
+  # Noël 2027 : dates des marchés pas encore annoncées, fenêtre estimée d'après 2026.
+  { f: "2027-05-30", t: "2027-05-30", u: "restaurants.html?cat=cafe#restaurants",
+    i: C + "b/b6/Bunch_tulip_Paris_2011.jpg/960px-Bunch_tulip_Paris_2011.jpg", cr: "Jebulon · CC0",
+    fr: ["Fête des mères", "Fête", "Fleuristes, brunchs et pâtisseries",
+         "Le dernier dimanche de mai : un bouquet chez le fleuriste, un brunch en terrasse ou une pâtisserie fine pour gâter sa maman. Pensez à réserver le brunch."],
+    en: ["Mother's Day (France)", "Celebration", "Florists, brunches and pastry shops",
+         "The last Sunday of May: flowers from the florist, brunch on a terrace or a fine pastry to spoil your mum. Book the brunch ahead."],
+    ar: ["عيد الأم", "عيد", "محلات الزهور والبرانش والحلويات",
+         "الأحد الأخير من مايو: باقة من محل الزهور، أو برانش في شرفة مقهى، أو حلوى فاخرة لتدليل الأم. احجزوا البرانش مسبقاً."] },
+  { f: "2027-11-20", t: "2027-12-25", u: nil,
+    i: C + "5/51/Illuminations_de_No%C3%ABl_2024_des_Champs-%C3%89lys%C3%A9es.jpg/960px-Illuminations_de_No%C3%ABl_2024_des_Champs-%C3%89lys%C3%A9es.jpg", cr: "Tangopaso · domaine public",
+    fr: ["Noël à Paris", "Marché de Noël", "Partout à Paris",
+         "Marchés de Noël, illuminations des Champs-Élysées, vitrines des grands magasins et patinoires reviennent fin novembre. Dates 2027 annoncées à l'automne."],
+    en: ["Christmas in Paris", "Christmas market", "All over Paris",
+         "Christmas markets, the Champs-Élysées lights, department store windows and ice rinks return in late November. 2027 dates announced in the autumn."],
+    ar: ["عيد الميلاد في باريس", "سوق عيد الميلاد", "في كل أنحاء باريس",
+         "تعود أسواق عيد الميلاد وأضواء الشانزليزيه وواجهات المتاجر الكبرى وحلبات التزلج في أواخر نوفمبر. تُعلن مواعيد 2027 في الخريف."] },
 ]
 
 MOIS = %w[janvier février mars avril mai juin juillet août septembre octobre novembre décembre]
