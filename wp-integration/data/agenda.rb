@@ -99,6 +99,24 @@ EVENTS = [
          "Department stores, Marais and Saint-Germain boutiques: four weeks of sales, from 8 am on day one."],
     ar: ["تخفيضات الشتاء", "تسوّق", "في كل أنحاء باريس",
          "المتاجر الكبرى ومحلات حي ماريه وسان جيرمان: أربعة أسابيع من التخفيضات، تبدأ في الثامنة صباحاً من اليوم الأول."] },
+  # Nouvel An chinois : 6 février 2027 (année de la Chèvre). Les festivités durent plusieurs semaines ;
+  # la date du grand défilé du 13e est annoncée par la mairie du 13e et l'ARFOI.
+  { f: "2027-02-06", t: "2027-02-28", u: maps("Avenue de Choisy Paris"),
+    i: C + "3/34/D%C3%A9fil%C3%A9_du_nouvel_an_chinois_%283248172355%29.jpg/960px-D%C3%A9fil%C3%A9_du_nouvel_an_chinois_%283248172355%29.jpg", cr: "Adrian Tombu · CC BY 2.0",
+    fr: ["Nouvel An chinois", "Fête", "Quartier asiatique, 13e · Belleville · Marais",
+         "L'année de la Chèvre commence le 6 février : danses du lion et du dragon, tambours et pétards dans le 13e, à Belleville et dans le Marais. Date du grand défilé du 13e annoncée par la mairie."],
+    en: ["Chinese New Year", "Celebration", "Chinatown, 13th · Belleville · Marais",
+         "The Year of the Goat begins on 6 February: lion and dragon dances, drums and firecrackers in the 13th, Belleville and the Marais. The date of the big 13th-arrondissement parade is announced by the town hall."],
+    ar: ["رأس السنة الصينية", "احتفال", "الحي الآسيوي، الدائرة 13 · بيلفيل · ماريه",
+         "تبدأ سنة الماعز في 6 فبراير: رقصات الأسد والتنين وطبول ومفرقعات في الدائرة 13 وبيلفيل وحي ماريه. تعلن بلدية الدائرة 13 موعد الموكب الكبير."] },
+  { f: "2027-06-21", t: "2027-06-21", u: nil,
+    i: C + "7/77/F%C3%AAte_de_la_musique_le_21_juin_2004_%C3%A0_Paris_5.jpg/960px-F%C3%AAte_de_la_musique_le_21_juin_2004_%C3%A0_Paris_5.jpg", cr: "Syced · CC0",
+    fr: ["Fête de la musique", "Fête", "Partout à Paris",
+         "Le soir le plus long de l'année, Paris joue dehors : concerts gratuits dans les rues, les bars, les parcs et devant les monuments, jusque tard dans la nuit."],
+    en: ["Fête de la Musique", "Celebration", "All over Paris",
+         "On the longest evening of the year, Paris plays outdoors: free concerts in the streets, bars, parks and in front of monuments, until late into the night."],
+    ar: ["عيد الموسيقى", "احتفال", "في كل أنحاء باريس",
+         "في أطول أمسية في السنة تعزف باريس في الهواء الطلق: حفلات مجانية في الشوارع والمقاهي والحدائق وأمام المعالم حتى ساعة متأخرة من الليل."] },
 ]
 
 MOIS = %w[janvier février mars avril mai juin juillet août septembre octobre novembre décembre]
