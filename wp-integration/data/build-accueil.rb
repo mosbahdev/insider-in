@@ -13,7 +13,7 @@ require "json"
 DIRS = { "" => :fr, "en/" => :en, "ar/" => :ar }
 PAGES = %w[restaurants hotels activites a-visiter]
 OTHER_PAGES = %w[restaurants hotels activites a-visiter reserver salons]
-VERSION = "29"
+VERSION = "30"
 
 def strip(h) = h.to_s.gsub(/<[^>]+>/, "").gsub("&amp;", "&").gsub(/\s+/, " ").strip
 def esc(s) = s.to_s.gsub("&", "&amp;").gsub("<", "&lt;").gsub(">", "&gt;").gsub('"', "&quot;")
@@ -48,7 +48,7 @@ GEO = {
   "Little Red Door" => [48.8635, 2.3633], "Candelaria" => [48.8631, 2.3637], "Le Syndicat" => [48.8710, 2.3536], "Danico" => [48.8664, 2.3394],
   "Bar Hemingway (Ritz Paris)" => [48.8682, 2.3285], "Harry's New York Bar" => [48.8696, 2.3317], "Le Perchoir" => [48.8674, 2.3843],
   "Moulin Rouge" => [48.8841, 2.3322], "Crazy Horse" => [48.8668, 2.3010], "Paradis Latin" => [48.8466, 2.3519],
-  "Madame Brasserie" => [48.8584, 2.2945], "Bus Toqué" => [48.8735, 2.2985],
+  "Madame Brasserie" => [48.8570, 2.2990], "Bus Toqué" => [48.8735, 2.2985],
   "Croisière au coucher du soleil" => [48.8573, 2.3403], "Les quais, de Notre-Dame au Pont-Neuf" => [48.8540, 2.3460],
   "Bateaux Mouches" => [48.8637, 2.3056], "Bateaux Parisiens" => [48.8598, 2.2918], "Vedettes de Paris" => [48.8573, 2.2902],
   "Batobus" => [48.8521, 2.3478], "Paris Seine · Maxim's" => [48.8611, 2.3237], "Ducasse sur Seine" => [48.8626, 2.2938],
