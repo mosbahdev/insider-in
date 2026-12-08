@@ -1,0 +1,138 @@
+# Agenda « En ce moment à Paris » de l'accueil (FR / EN / AR).
+# Génère assets/js/agenda-{fr,en,ar}.js : les événements de saison ci-dessous
+# + tous les salons de salons.html qui ont des dates précises.
+# Le script stories.js n'affiche que ce qui a lieu aujourd'hui (et ce qui arrive bientôt).
+# Lancer depuis la racine : LANG=en_US.UTF-8 ruby -Eutf-8:utf-8 wp-integration/data/agenda.rb
+require "json"
+require "date"
+
+C = "https://upload.wikimedia.org/wikipedia/commons/thumb/"
+def maps(q) = "https://www.google.com/maps/search/?api=1&query=" + q.gsub(" ", "+")
+
+# Dates vérifiées début décembre 2026 (presse et sites d'agenda parisiens).
+EVENTS = [
+  { f: "2026-11-22", t: "2027-01-04", u: maps("Avenue des Champs-Élysées Paris"),
+    i: C + "5/51/Illuminations_de_No%C3%ABl_2024_des_Champs-%C3%89lys%C3%A9es.jpg/960px-Illuminations_de_No%C3%ABl_2024_des_Champs-%C3%89lys%C3%A9es.jpg", cr: "Tangopaso · domaine public",
+    fr: ["Illuminations et marché de Noël des Champs-Élysées", "Marché de Noël", "Avenue des Champs-Élysées, 8e",
+         "L'avenue s'illumine jusqu'à l'Arc de Triomphe, et les chalets de Noël reviennent sur les Champs après près de dix ans d'absence."],
+    en: ["Champs-Élysées Christmas lights and market", "Christmas market", "Avenue des Champs-Élysées, 8th",
+         "The avenue is lit all the way up to the Arc de Triomphe, and Christmas chalets are back on the Champs after nearly ten years."],
+    ar: ["أضواء وسوق عيد الميلاد في الشانزليزيه", "سوق عيد الميلاد", "جادة الشانزليزيه، الدائرة 8",
+         "تتلألأ الجادة حتى قوس النصر، وتعود أكواخ عيد الميلاد إلى الشانزليزيه بعد غياب دام قرابة عشر سنوات."] },
+  { f: "2026-11-14", t: "2027-01-03", u: maps("Jardin des Tuileries Paris"),
+    i: C + "f/f6/Le_march%C3%A9_de_No%C3%ABl_europ%C3%A9en_au_Trocad%C3%A9ro_%28Paris%29_%284174451343%29.jpg/960px-Le_march%C3%A9_de_No%C3%ABl_europ%C3%A9en_au_Trocad%C3%A9ro_%28Paris%29_%284174451343%29.jpg", cr: "Jean-Pierre Dalbéra · CC BY 2.0",
+    fr: ["La Magie de Noël aux Tuileries", "Marché de Noël", "Jardin des Tuileries, 1er",
+         "Chalets, gourmandises et animations dans le jardin des Tuileries, entre le Louvre et la Concorde."],
+    en: ["Christmas Magic at the Tuileries", "Christmas market", "Jardin des Tuileries, 1st",
+         "Chalets, treats and fairground fun in the Tuileries garden, between the Louvre and Place de la Concorde."],
+    ar: ["سحر عيد الميلاد في حديقة التويلري", "سوق عيد الميلاد", "حديقة التويلري، الدائرة 1",
+         "أكواخ وحلويات وأنشطة في حديقة التويلري، بين اللوفر وساحة الكونكورد."] },
+  { f: "2026-11-26", t: "2026-12-27", u: maps("Square René-Viviani Paris"),
+    i: C + "f/ff/P%C3%A8re_No%C3%ABl_%C3%A0_Notre_Dame.jpg/960px-P%C3%A8re_No%C3%ABl_%C3%A0_Notre_Dame.jpg", cr: "Ninaceline63 · CC BY-SA 4.0",
+    fr: ["Marché de Noël de Notre-Dame", "Marché de Noël", "Square René-Viviani, 5e",
+         "Des chalets d'artisans et de producteurs face à Notre-Dame, de l'autre côté de la Seine, dans le square René-Viviani."],
+    en: ["Notre-Dame Christmas market", "Christmas market", "Square René-Viviani, 5th",
+         "Craft and food chalets facing Notre-Dame, across the Seine in Square René-Viviani."],
+    ar: ["سوق عيد الميلاد في نوتردام", "سوق عيد الميلاد", "حديقة رينيه فيفياني، الدائرة 5",
+         "أكواخ للحرفيين والمنتجين قبالة كاتدرائية نوتردام، على الضفة الأخرى من السين في حديقة رينيه فيفياني."] },
+  { f: "2026-12-04", t: "2027-01-03", u: maps("Place de l'Hôtel-de-Ville Paris"),
+    i: C + "b/b3/Sapins_No%C3%ABl_Place_H%C3%B4tel_Ville_Esplanade_Lib%C3%A9ration_-_Paris_IV_%28FR75%29_-_2021-12-20_-_1.jpg/960px-Sapins_No%C3%ABl_Place_H%C3%B4tel_Ville_Esplanade_Lib%C3%A9ration_-_Paris_IV_%28FR75%29_-_2021-12-20_-_1.jpg", cr: "Chabe01 · CC BY-SA 4.0",
+    fr: ["Village de Noël de l'Hôtel de Ville", "Marché de Noël", "Place de l'Hôtel-de-Ville, 4e",
+         "Un village de Noël et un grand sapin illuminé sur le parvis de l'Hôtel de Ville, en accès libre."],
+    en: ["Hôtel de Ville Christmas village", "Christmas market", "Place de l'Hôtel-de-Ville, 4th",
+         "A Christmas village and a big lit-up tree on the square in front of City Hall, free to enter."],
+    ar: ["قرية عيد الميلاد أمام مبنى البلدية", "سوق عيد الميلاد", "ساحة مبنى البلدية، الدائرة 4",
+         "قرية لعيد الميلاد وشجرة كبيرة مضاءة في الساحة أمام مبنى بلدية باريس، والدخول مجاني."] },
+  { f: "2026-12-02", t: "2026-12-18", u: maps("Gare de l'Est Paris"),
+    i: C + "6/68/Gare_de_l%27Est_red.jpg/960px-Gare_de_l%27Est_red.jpg", cr: "Tangopaso · domaine public",
+    fr: ["Marché de Noël alsacien de la gare de l'Est", "Marché de Noël", "Gare de l'Est, 10e",
+         "Bredele, vin chaud et spécialités d'Alsace dans la gare d'où partent les trains pour Strasbourg."],
+    en: ["Alsatian Christmas market at Gare de l'Est", "Christmas market", "Gare de l'Est, 10th",
+         "Bredele biscuits, mulled wine and Alsatian specialities in the station where the trains to Strasbourg leave."],
+    ar: ["سوق عيد الميلاد الألزاسي في محطة الشرق", "سوق عيد الميلاد", "محطة الشرق (Gare de l'Est)، الدائرة 10",
+         "بسكويت «بريدله» ونبيذ ساخن ومأكولات من الألزاس في المحطة التي تنطلق منها القطارات إلى ستراسبورغ."] },
+  { f: "2026-11-12", t: "2026-12-31", u: maps("Parvis de La Défense"),
+    i: C + "2/2a/March%C3%A9_de_no%C3%ABl_%C3%A0_La_D%C3%A9fense_4.jpg/960px-March%C3%A9_de_no%C3%ABl_%C3%A0_La_D%C3%A9fense_4.jpg", cr: "JJ Georges · CC BY-SA 4.0",
+    fr: ["Marché de Noël de La Défense", "Marché de Noël", "Parvis de La Défense",
+         "L'un des plus grands marchés de Noël d'Île-de-France, au pied des tours, à quelques stations de la ligne 1."],
+    en: ["La Défense Christmas market", "Christmas market", "Parvis de La Défense",
+         "One of the biggest Christmas markets around Paris, at the foot of the towers, a few stops along metro line 1."],
+    ar: ["سوق عيد الميلاد في لا ديفانس", "سوق عيد الميلاد", "ساحة لا ديفانس",
+         "من أكبر أسواق عيد الميلاد في منطقة باريس، عند أقدام الأبراج، على بعد محطات قليلة من خط المترو 1."] },
+  { f: "2026-12-12", t: "2027-01-06", u: maps("Grand Palais Paris"),
+    i: C + "0/0d/Bear_sculpture_at_the_Grand_Palais_ice_rink.jpg/960px-Bear_sculpture_at_the_Grand_Palais_ice_rink.jpg", cr: "Lexane Sirac · CC0",
+    fr: ["Grand Palais des Glaces", "Patinoire", "Grand Palais, 8e",
+         "La patinoire géante sous la verrière du Grand Palais, de jour comme de nuit. Billets en ligne uniquement, patins compris."],
+    en: ["Grand Palais ice rink", "Ice rink", "Grand Palais, 8th",
+         "A giant ice rink under the Grand Palais glass roof, by day and by night. Tickets online only, skates included."],
+    ar: ["حلبة التزلج في القصر الكبير", "تزلج على الجليد", "القصر الكبير (Grand Palais)، الدائرة 8",
+         "حلبة تزلج عملاقة تحت السقف الزجاجي للقصر الكبير، نهاراً وليلاً. التذاكر عبر الإنترنت فقط، والزلاجات مشمولة."] },
+  { f: "2026-11-12", t: "2027-01-03", u: maps("Galeries Lafayette Haussmann Paris"),
+    i: C + "6/6b/Galerie_Lafayette_Haussmann_Dome.jpg/960px-Galerie_Lafayette_Haussmann_Dome.jpg", cr: "Benh LIEU SONG · CC BY-SA 3.0",
+    fr: ["Vitrines de Noël des grands magasins", "Vitrines", "Boulevard Haussmann, 9e",
+         "Aux Galeries Lafayette, « Au cœur de Noël » signé Castelbajac et le sapin géant sous la coupole ; au Printemps, « Un Noël bien tricoté ». Gratuit."],
+    en: ["Department store Christmas windows", "Windows", "Boulevard Haussmann, 9th",
+         "At Galeries Lafayette, Castelbajac's “Au cœur de Noël” and the giant tree under the dome; at Printemps, “Un Noël bien tricoté”. Free."],
+    ar: ["واجهات عيد الميلاد في المتاجر الكبرى", "واجهات", "بوليفار هوسمان، الدائرة 9",
+         "في غاليري لافاييت واجهات «في قلب عيد الميلاد» من تصميم كاستلباجاك والشجرة العملاقة تحت القبة، وفي «برانتان» واجهات «عيد ميلاد محبوك». مجاناً."] },
+  { f: "2026-12-10", t: "2026-12-13", u: maps("Paris expo Porte de Versailles"),
+    i: C + "c/ce/Salon_des_Vins_des_Vignerons_Ind%C3%A9pendants_Strasbourg.jpg/960px-Salon_des_Vins_des_Vignerons_Ind%C3%A9pendants_Strasbourg.jpg", cr: "Lantus · CC BY-SA 3.0",
+    fr: ["Salon des Vins des Vignerons Indépendants", "Salon", "Paris expo Porte de Versailles, 15e",
+         "Des vignerons de toute la France font déguster et vendent leurs vins en direct : la 48e édition, juste à temps pour les fêtes."],
+    en: ["Independent Winegrowers' Wine Fair", "Fair", "Paris expo Porte de Versailles, 15th",
+         "Winegrowers from all over France pour tastings and sell direct: the 48th edition, just in time for the holidays."],
+    ar: ["معرض نبيذ المزارعين المستقلين", "معرض", "باريس إكسبو بورت دو فرساي، الدائرة 15",
+         "مزارعو كروم من كل أنحاء فرنسا يقدّمون التذوق ويبيعون منتجاتهم مباشرة: الدورة الثامنة والأربعون، قبيل الأعياد."] },
+  { f: "2026-12-31", t: "2026-12-31", u: maps("Arc de Triomphe Paris"),
+    i: "https://upload.wikimedia.org/wikipedia/commons/0/03/Eiffeltower_1-1-2000_kl_00.01.jpg", cr: "BKP · CC BY-SA 3.0",
+    fr: ["Nouvel An sur les Champs-Élysées", "Fête", "Champs-Élysées et Arc de Triomphe, 8e",
+         "Comme chaque année, compte à rebours, spectacle de lumières et feu d'artifice sur l'Arc de Triomphe. Programme annoncé par la Ville de Paris."],
+    en: ["New Year's Eve on the Champs-Élysées", "Celebration", "Champs-Élysées and Arc de Triomphe, 8th",
+         "As every year: the countdown, a light show and fireworks over the Arc de Triomphe. Programme announced by the City of Paris."],
+    ar: ["ليلة رأس السنة في الشانزليزيه", "احتفال", "الشانزليزيه وقوس النصر، الدائرة 8",
+         "كما في كل عام: العدّ التنازلي وعرض أضواء وألعاب نارية فوق قوس النصر. تعلن بلدية باريس البرنامج."] },
+  { f: "2027-01-06", t: "2027-02-02", u: nil,
+    i: C + "f/f5/Christmas_decorations_Paris%2C_France.jpg/960px-Christmas_decorations_Paris%2C_France.jpg", cr: "TorbeyCharbel · CC BY 4.0",
+    fr: ["Soldes d'hiver", "Shopping", "Partout à Paris",
+         "Grands magasins, boutiques du Marais et de Saint-Germain : quatre semaines de soldes, à partir de 8 h le premier jour."],
+    en: ["Winter sales", "Shopping", "All over Paris",
+         "Department stores, Marais and Saint-Germain boutiques: four weeks of sales, from 8 am on day one."],
+    ar: ["تخفيضات الشتاء", "تسوّق", "في كل أنحاء باريس",
+         "المتاجر الكبرى ومحلات حي ماريه وسان جيرمان: أربعة أسابيع من التخفيضات، تبدأ في الثامنة صباحاً من اليوم الأول."] },
+]
+
+MOIS = %w[janvier février mars avril mai juin juillet août septembre octobre novembre décembre]
+def iso(d, m, y) = format("%04d-%02d-%02d", y.to_i, MOIS.index(m) + 1, d.to_i)
+def strip(h) = h.to_s.gsub(/<[^>]+>/, "").gsub("&amp;", "&").gsub(/\s+/, " ").strip
+
+def fairs(file)
+  File.read(file).split('<li class="fair"').drop(1).map do |b|
+    { n: strip(b[%r{<h3>(.*?)</h3>}m, 1]), m: strip(b[%r{class="fair__venue">(.*?)</p>}m, 1]),
+      c: strip(b[%r{class="fair__cat">(.*?)</span>}m, 1]), i: b[/<img src="([^"]+)"/, 1],
+      d: strip(b[%r{</figure>\s*<p>(.*?)</p>}m, 1]), dates: strip(b[%r{<dd>(.*?)</dd>}m, 1]) }
+  end
+end
+
+fr_fairs = fairs("salons.html")
+dates = fr_fairs.map do |f|
+  case f[:dates]
+  when /\A(\d+)\s*–\s*(\d+) (\p{L}+) (\d{4})\z/ then [iso($1, $3, $4), iso($2, $3, $4)]
+  when /\A(\d+)(?:er)? (\p{L}+) – (\d+)(?:er)? (\p{L}+) (\d{4})\z/ then [iso($1, $2, $5), iso($3, $4, $5)]
+  end
+end
+
+{ "fr" => "", "en" => "en/", "ar" => "ar/" }.each do |lang, dir|
+  list = EVENTS.map do |e|
+    n, c, m, d = e[lang.to_sym]
+    { n: n, c: c, m: m, d: d, i: e[:i], cr: e[:cr], u: e[:u], f: e[:f], t: e[:t] }
+  end
+  fairs("#{dir}salons.html").each_with_index do |f, k|
+    next unless dates[k]
+    next if Date.parse(dates[k][1]) - Date.parse(dates[k][0]) > 45 # plusieurs saisons (Fashion Week) : pas une actualité du jour
+    list << { n: f[:n], c: f[:c], m: f[:m], d: f[:d], i: f[:i], u: "salons.html", f: dates[k][0], t: dates[k][1] }
+  end
+  list.sort_by! { |e| e[:f] }
+  out = "assets/js/agenda-#{lang}.js"
+  File.write(out, "/* Généré par wp-integration/data/agenda.rb, ne pas modifier à la main */\nwindow.AGENDA = #{JSON.generate(list.map(&:compact))};\n")
+  puts "#{out} : #{list.size} événements (#{EVENTS.size} de saison + #{list.size - EVENTS.size} salons)"
+end
