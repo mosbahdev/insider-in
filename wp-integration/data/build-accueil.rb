@@ -13,7 +13,7 @@ require "json"
 DIRS = { "" => :fr, "en/" => :en, "ar/" => :ar }
 PAGES = %w[restaurants hotels activites a-visiter]
 OTHER_PAGES = %w[restaurants hotels activites a-visiter reserver salons]
-VERSION = "18"
+VERSION = "19"
 
 def strip(h) = h.to_s.gsub(/<[^>]+>/, "").gsub("&amp;", "&").gsub(/\s+/, " ").strip
 def esc(s) = s.to_s.gsub("&", "&amp;").gsub("<", "&lt;").gsub(">", "&gt;").gsub('"', "&quot;")
@@ -43,6 +43,10 @@ GEO = {
   "La Cité des sciences et de l'industrie" => [48.8956, 2.3880], "La Cité de l'architecture et du patrimoine" => [48.8627, 2.2884],
   "La Sainte-Chapelle et la Conciergerie" => [48.8555, 2.3450], "Les Catacombes de Paris" => [48.8338, 2.3324],
   "L'Opéra Garnier" => [48.8720, 2.3316], "Le château de Versailles" => [48.8049, 2.1204],
+  "Rex Club" => [48.8706, 2.3473], "Badaboum" => [48.8536, 2.3746], "La Machine du Moulin Rouge" => [48.8839, 2.3322],
+  "Djoon" => [48.8350, 2.3727], "Wanderlust" => [48.8405, 2.3705], "Raspoutine" => [48.8712, 2.3007], "L'Arc Paris" => [48.8728, 2.2941],
+  "Little Red Door" => [48.8635, 2.3633], "Candelaria" => [48.8631, 2.3637], "Le Syndicat" => [48.8710, 2.3536], "Danico" => [48.8664, 2.3394],
+  "Bar Hemingway (Ritz Paris)" => [48.8682, 2.3285], "Harry's New York Bar" => [48.8696, 2.3317], "Le Perchoir" => [48.8674, 2.3843],
 }
 
 # ---------- 1. Cartes et index de recherche ----------
