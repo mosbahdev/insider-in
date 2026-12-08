@@ -3,7 +3,7 @@
 # Faits vérifiés le 6 décembre 2026 (sites des maisons, Wikipédia, Ville de Paris, Paris je t'aime, Sortir à Paris, Gault&Millau).
 # Photos des devantures : Wikimedia Commons, sous licence libre, avec auteur et licence affichés sous chaque photo.
 # Maison Landemaine (26 rue des Martyrs) écartée : plusieurs sources indiquent que cette boutique a fermé.
-# Textes rédigés par insider in.
+# Textes rédigés par GO PARIS.
 # Usage (depuis la racine du projet) : LANG=en_US.UTF-8 ruby -Eutf-8:utf-8 wp-integration/data/boulangeries.rb
 
 COMMONS = "https://upload.wikimedia.org/wikipedia/commons/thumb/"

@@ -4,7 +4,7 @@
 # Sainte-Chapelle et Conciergerie, Catacombes, Opéra Garnier, Château de Versailles.
 # Tarifs donnés en fourchettes (€ = moins de 25 €, €€ = 25 à 60 €) : ils changent, le bouton mène au site officiel.
 # Photos : Wikimedia Commons, sous licence libre, avec auteur et licence affichés sous chaque photo.
-# Textes rédigés par insider in. Le script est idempotent.
+# Textes rédigés par GO PARIS. Le script est idempotent.
 # Usage (depuis la racine du projet) : LANG=en_US.UTF-8 ruby -Eutf-8:utf-8 wp-integration/data/musees.rb
 # puis : LANG=en_US.UTF-8 ruby -Eutf-8:utf-8 wp-integration/data/build-accueil.rb (index de recherche, cœurs)
 

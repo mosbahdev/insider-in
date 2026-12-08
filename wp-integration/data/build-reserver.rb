@@ -7,7 +7,7 @@ require "erb"
 
 L = {
   fr: {
-    dir: "", src: "a-visiter.html", col: 1, title: "Réserver vos billets et visites à Paris — insider in",
+    dir: "", src: "a-visiter.html", col: 1, title: "Réserver vos billets et visites à Paris — GO PARIS",
     desc: "Musées, croisières, cabarets, excursions, transferts aéroport : demandez votre réservation à notre conciergerie.",
     crumb: "Réserver", h1: "Réservez vos visites avec nous",
     lead: "Musées, croisières, cabarets, excursions ou transferts depuis l'aéroport : choisissez ce qui vous fait envie, on s'occupe de la réservation.",
@@ -26,7 +26,7 @@ L = {
     prefill: "Je souhaite réserver : ",
   },
   en: {
-    dir: "en/", src: "en/a-visiter.html", col: 2, title: "Book tickets and tours in Paris — insider in",
+    dir: "en/", src: "en/a-visiter.html", col: 2, title: "Book tickets and tours in Paris — GO PARIS",
     desc: "Museums, cruises, cabarets, day trips, airport transfers: send your booking request to our concierge.",
     crumb: "Book", h1: "Book your Paris experiences with us",
     lead: "Museums, cruises, cabarets, day trips or airport transfers: pick what you fancy and we'll take care of the booking.",
@@ -45,7 +45,7 @@ L = {
     prefill: "I would like to book: ",
   },
   ar: {
-    dir: "ar/", src: "ar/a-visiter.html", col: 3, title: "احجز تذاكرك وجولاتك في باريس — insider in",
+    dir: "ar/", src: "ar/a-visiter.html", col: 3, title: "احجز تذاكرك وجولاتك في باريس — GO PARIS",
     desc: "متاحف ورحلات نهرية وعروض كباريه ورحلات خارج باريس ونقل من المطار: أرسل طلب الحجز إلى خدمة الكونسيرج لدينا.",
     crumb: "احجز", h1: "احجز تجاربك في باريس معنا",
     lead: "متاحف ورحلات نهرية وعروض كباريه ورحلات خارج باريس أو نقل من المطار: اختر ما يعجبك ونحن نتولّى الحجز.",

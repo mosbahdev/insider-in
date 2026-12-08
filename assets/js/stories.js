@@ -232,9 +232,9 @@
   /* ---------- Carte de toutes les adresses citées ---------- */
   const mapBox = $("#mc-bigmap");
   if (mapBox) {
-    // Une couleur par famille d'adresses, dans la palette rose et gris du site
-    const COLORS = { restos: "#e8457f", croissants: "#f49cbd", brunch: "#b8326a", culture: "#4a4a52",
-      balades: "#9c9ca5", nuit: "#2e2e34", cabarets: "#c2185b", hotels: "#8a1c4a" };
+    // Une couleur par famille d'adresses, dans la charte GO PARIS (marine, rouge, ivoire, gris)
+    const COLORS = { restos: "#D92532", croissants: "#E8877F", brunch: "#B07A35", culture: "#24439A",
+      balades: "#5B7DB1", nuit: "#172C6B", cabarets: "#8E1B25", hotels: "#8A94A6" };
     const groupOf = (e) => {
       if (e.u.startsWith("hotels.html")) return "hotels";
       if (e.t === "boulangerie") return "croissants";
@@ -314,4 +314,31 @@
 
   renderFavs();
   syncHearts();
+
+  /* ---------- GO PARIS : apparition douce des cartes au défilement ---------- */
+  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.documentElement.classList.add("gp-anim");
+    const SEL = ".place, .mc-snap .big, .mc-envie, .mc-near .item, .mc-story, .area, .story, .fair, .perk, .mc-h, .mc-bigmap, .head";
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        const el = en.target;
+        io.unobserve(el);
+        el.classList.add("is-in");
+        // Une fois apparue, la carte retrouve ses propres effets de survol
+        setTimeout(() => { el.classList.remove("gp-reveal", "is-in"); el.style.removeProperty("--gp-d"); }, 1200);
+      });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    const watch = (root) => $$(SEL, root).forEach((el) => {
+      if (el.dataset.gp) return;
+      el.dataset.gp = "1";
+      const sib = el.parentElement ? [...el.parentElement.children].indexOf(el) : 0;
+      el.style.setProperty("--gp-d", `${Math.min(sib, 6) * 0.06}s`);
+      el.classList.add("gp-reveal");
+      io.observe(el);
+    });
+    watch(document);
+    // Cartes ajoutées plus tard (recherche, près de vous, favoris)
+    new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach((n) => { if (n.nodeType === 1) watch(n.parentElement || n); }))).observe(document.body, { childList: true, subtree: true });
+  }
 })();

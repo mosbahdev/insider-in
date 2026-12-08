@@ -1,4 +1,4 @@
-# Fiche maquette — insider in (référence d'intégration WordPress)
+# Fiche maquette — GO PARIS (référence d'intégration WordPress)
 
 Mesurée par script (`wp-integration/audit.js`) sur `index.html` à 1440, 768 et 375. Langues : FR (référence), EN, AR (RTL).
 

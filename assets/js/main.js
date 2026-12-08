@@ -1,4 +1,4 @@
-// insider in — comportements partagés
+// GO PARIS — comportements partagés
 (function () {
   const $ = (s, root) => (root || document).querySelector(s);
   const $$ = (s, root) => Array.from((root || document).querySelectorAll(s));

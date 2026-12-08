@@ -3,7 +3,7 @@
 # Lieux : Moulin Rouge, Crazy Horse, Paradis Latin, Madame Brasserie (tour Eiffel), Bus Toqué.
 # Faits vérifiés le 8 décembre 2026 (Paris je t'aime, tour Eiffel, Sortir à Paris, Agenda culturel) ; tarifs en fourchettes.
 # Photos : Wikimedia Commons, sous licence libre, avec auteur et licence affichés sous chaque photo.
-# Textes rédigés par insider in. Le script est idempotent.
+# Textes rédigés par GO PARIS. Le script est idempotent.
 # Usage (depuis la racine du projet) : LANG=en_US.UTF-8 ruby -Eutf-8:utf-8 wp-integration/data/spectacles.rb
 # puis : LANG=en_US.UTF-8 ruby -Eutf-8:utf-8 wp-integration/data/build-accueil.rb
 

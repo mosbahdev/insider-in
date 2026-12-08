@@ -1,4 +1,4 @@
-# Articles des salons 2027 : textes rédigés par insider in (aucun texte repris des organisateurs),
+# Articles des salons 2027 : textes rédigés par GO PARIS (aucun texte repris des organisateurs),
 # photo d'illustration Unsplash (thème du salon, pas une photo officielle) et accès en transports.
 # Clé = nom exact du salon dans salons-2027.rb.
 
