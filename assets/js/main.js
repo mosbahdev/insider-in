@@ -76,15 +76,17 @@
 
   function applyFilters() {
     let shown = 0;
+    // Plusieurs catégories possibles, séparées par une virgule (ex. « balade,croisiere »)
+    const cats = state.cat.split(",");
     places.forEach((p) => {
       const ok =
-        (state.cat === "all" || p.dataset.cat === state.cat) &&
+        (state.cat === "all" || cats.includes(p.dataset.cat)) &&
         (state.quartier === "all" || p.dataset.quartier === state.quartier || p.dataset.quartier === T.everywhere) &&
         (state.budget === "all" || p.dataset.budget === state.budget);
       p.hidden = !ok;
       if (ok) shown++;
     });
-    tabs.forEach((t) => t.setAttribute("aria-pressed", String(t.dataset.cat === state.cat)));
+    tabs.forEach((t) => t.setAttribute("aria-pressed", String(t.dataset.cat === state.cat || (state.cat !== "all" && cats.includes(t.dataset.cat)))));
     if (empty) empty.hidden = shown > 0;
     // Page Salons : masque les mois vides et met à jour le compteur
     $$(".fair-month").forEach((m) => { m.hidden = !$$(".fair", m).some((f) => !f.hidden); });
@@ -94,7 +96,7 @@
 
   function setCategory(cat) {
     state.cat = cat;
-    if (form) form.cat.value = cat;
+    if (form) form.cat.value = [...form.cat.options].some((o) => o.value === cat) ? cat : "all";
     applyFilters();
   }
 
@@ -118,7 +120,7 @@
 
   // Catégorie passée dans l'adresse (ex. index.html?cat=restaurant#adresses)
   const wanted = new URLSearchParams(location.search).get("cat");
-  if (wanted && tabs.some((t) => t.dataset.cat === wanted)) setCategory(wanted);
+  if (wanted && wanted.split(",").every((c) => tabs.some((t) => t.dataset.cat === c))) setCategory(wanted);
 
   const reset = $("#reset-filters");
   if (reset) {

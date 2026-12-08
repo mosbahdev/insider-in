@@ -104,7 +104,8 @@
     const t = new Date();
     let seed = t.getFullYear() * 10000 + (t.getMonth() + 1) * 100 + t.getDate();
     const rand = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648);
-    const groups = [["restaurants", 2], ["a-visiter", 2], ["activites", 1], ["hotels", 1]];
+    // Les hôtels ont leur propre partie plus bas (« Où dormir à Paris ? »)
+    const groups = [["restaurants", 2], ["a-visiter", 2], ["activites", 2]];
     const picks = [];
     groups.forEach(([page, n]) => {
       const pool = INDEX.filter((e) => e.u.startsWith(page + ".html") && e.i && e.d);
@@ -114,6 +115,16 @@
       `<article class="big"><span class="ph"><img src="${esc(e.i)}" alt="" loading="lazy"></span>` +
       `<a class="mc-cover" href="${esc(e.u)}" aria-label="${esc(e.n)}"></a>${heart(e.k)}` +
       `<div class="txt"><span class="mc-pill">${esc([e.c, e.m.split(" · ").pop()].filter(Boolean).join(" · "))}</span>` +
+      `<h3><bdi>${esc(e.n)}</bdi></h3><p>${esc(e.d)}</p></div></article>`).join("");
+  }
+
+  // Où dormir à Paris ? : tous les hôtels du guide
+  const hotelsBox = $("#mc-hotels");
+  if (hotelsBox) {
+    hotelsBox.innerHTML = INDEX.filter((e) => e.u.startsWith("hotels.html") && e.i).map((e) =>
+      `<article class="big"><span class="ph"><img src="${esc(e.i)}" alt="" loading="lazy"></span>` +
+      `<a class="mc-cover" href="${esc(e.u)}" aria-label="${esc(e.n)}"></a>${heart(e.k)}` +
+      `<div class="txt"><span class="mc-pill">${esc(e.m.split(" · ").pop())}</span>` +
       `<h3><bdi>${esc(e.n)}</bdi></h3><p>${esc(e.d)}</p></div></article>`).join("");
   }
 
