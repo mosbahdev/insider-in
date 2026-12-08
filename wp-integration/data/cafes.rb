@@ -1,7 +1,7 @@
 # Cafés célèbres et brunchs de Paris, ajoutés comme cartes « Cafés & brunch » à la page Restaurants (FR, EN, AR).
 # Adresses vérifiées le 5 décembre 2026 (Paris ZigZag, Sortir à Paris, Paris je t'aime, France.fr, PagesJaunes, Yonder, Numéro).
 # Moka : 11 rue du Colisée (une fiche ancienne cite la rue Pierre-Charron).
-# Textes rédigés par insider in ; photos Unsplash d'ambiance (pas les établissements eux-mêmes).
+# Textes rédigés par GO PARIS ; photos Unsplash d'ambiance (pas les établissements eux-mêmes).
 # Usage (depuis la racine du projet) : LANG=en_US.UTF-8 ruby -Eutf-8:utf-8 wp-integration/data/cafes.rb
 
 # [slug, nom, type FR/EN/AR, arr FR/EN/AR, quartier FR/EN/AR, adresse, métro FR/EN/AR, texte FR/EN/AR, puces, budget, photo, alt FR/EN/AR]

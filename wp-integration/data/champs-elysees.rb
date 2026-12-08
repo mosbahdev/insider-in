@@ -1,6 +1,6 @@
 # Restaurants des Champs-Élysées, un par type de cuisine, ajoutés comme cartes à la page Restaurants (FR, EN, AR).
 # Adresses vérifiées le 5 décembre 2026 (Al Ajami devenu Al Fayez, 58 rue François-Iᵉʳ : site officiel alfayez.fr) (Sortir à Paris, Gault&Millau, Bonjour RATP, Paris Gourmand, Paris Select Book).
-# Textes rédigés par insider in ; photos Unsplash d'ambiance (pas les établissements eux-mêmes).
+# Textes rédigés par GO PARIS ; photos Unsplash d'ambiance (pas les établissements eux-mêmes).
 # Usage (depuis la racine du projet) : LANG=en_US.UTF-8 ruby -Eutf-8:utf-8 wp-integration/data/champs-elysees.rb
 
 # [slug, nom, type FR/EN/AR, adresse, métro FR/EN/AR, texte FR/EN/AR, puces FR/EN/AR, budget, photo, alt FR/EN/AR]

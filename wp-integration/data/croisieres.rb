@@ -4,7 +4,7 @@
 # Ducasse sur Seine, Le Diamant Bleu et Trattoria en Seine.
 # Faits vérifiés le 8 décembre 2026 (Paris je t'aime, sites des compagnies et revendeurs) ; tarifs en fourchettes.
 # Photos : Wikimedia Commons, sous licence libre, avec auteur et licence affichés sous chaque photo.
-# Textes rédigés par insider in. Le script est idempotent.
+# Textes rédigés par GO PARIS. Le script est idempotent.
 # Usage (depuis la racine du projet) : LANG=en_US.UTF-8 ruby -Eutf-8:utf-8 wp-integration/data/croisieres.rb
 # puis : LANG=en_US.UTF-8 ruby -Eutf-8:utf-8 wp-integration/data/build-accueil.rb (rond de l'accueil, recherche, cœurs)
 

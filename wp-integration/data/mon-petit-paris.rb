@@ -22,7 +22,7 @@ T = {
   "" => {
     book: "Réserver sur Mon Petit Paris", ext: "",
     title: "Billets et visites à réserver en ligne",
-    note: "Ces billets se réservent sur Mon Petit Paris, un site de réservation indépendant d'insider in. Les prix et conditions sont indiqués sur leur site.",
+    note: "Ces billets se réservent sur Mon Petit Paris, un site de réservation indépendant de GO PARIS. Les prix et conditions sont indiqués sur leur site.",
     names: { eiffel_top: "Tour Eiffel · accès au sommet", eiffel_2nd: "Tour Eiffel · accès réservé au 2ᵉ étage", cruise: "Croisière d'une heure sur la Seine",
              dinner: "Dîner-croisière sur la Seine", notre_dame: "Visite à pied : Notre-Dame et l'île de la Cité", versailles: "Versailles en visite guidée (demi-journée)",
              loire: "Excursion aux châteaux de la Loire", disney: "Disneyland Paris · billet 1 jour", bus: "Bus touristique Tootbus (1 ou 2 jours)" },
@@ -31,7 +31,7 @@ T = {
   "en/" => {
     book: "Book on Mon Petit Paris", ext: " (in French)",
     title: "Tickets and tours to book online",
-    note: "These tickets are booked on Mon Petit Paris, a booking site independent from insider in (French-language site). Prices and conditions are shown on their site.",
+    note: "These tickets are booked on Mon Petit Paris, a booking site independent from GO PARIS (French-language site). Prices and conditions are shown on their site.",
     names: { eiffel_top: "Eiffel Tower · summit access", eiffel_2nd: "Eiffel Tower · reserved access to the 2nd floor", cruise: "One-hour Seine cruise",
              dinner: "Seine dinner cruise", notre_dame: "Walking tour: Notre-Dame and the Île de la Cité", versailles: "Guided tour of Versailles (half day)",
              loire: "Loire Valley châteaux day trip", disney: "Disneyland Paris · 1-day ticket", bus: "Tootbus sightseeing bus (1 or 2 days)" },
@@ -40,7 +40,7 @@ T = {
   "ar/" => {
     book: "احجز عبر Mon Petit Paris", ext: " (بالفرنسية)",
     title: "تذاكر وجولات للحجز عبر الإنترنت",
-    note: "تُحجز هذه التذاكر عبر موقع Mon Petit Paris، وهو موقع حجز مستقل عن insider in (موقع باللغة الفرنسية). الأسعار والشروط معروضة على موقعهم.",
+    note: "تُحجز هذه التذاكر عبر موقع Mon Petit Paris، وهو موقع حجز مستقل عن GO PARIS (موقع باللغة الفرنسية). الأسعار والشروط معروضة على موقعهم.",
     names: { eiffel_top: "برج إيفل · الصعود إلى القمة", eiffel_2nd: "برج إيفل · دخول محجوز إلى الطابق الثاني", cruise: "رحلة نهرية لمدة ساعة على السين",
              dinner: "عشاء على متن رحلة نهرية في السين", notre_dame: "جولة سيرًا: نوتردام وجزيرة لا سيتيه", versailles: "جولة مع مرشد في فرساي (نصف يوم)",
              loire: "رحلة إلى قصور اللوار", disney: "ديزني لاند باريس · تذكرة ليوم واحد", bus: "حافلة Tootbus السياحية (يوم أو يومان)" },

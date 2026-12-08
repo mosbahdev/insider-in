@@ -3,7 +3,7 @@
 # Adresses vérifiées le 8 décembre 2026 (guides 2026 : Paris Zigzag, Time Out, Paris Eater, Numéro, sites des lieux).
 # Les horaires des clubs changent selon la programmation : le bouton ouvre l'itinéraire.
 # Photos : Wikimedia Commons (auteur et licence affichés) ou Unsplash déjà utilisées sur le site.
-# Textes rédigés par insider in. Le script est idempotent.
+# Textes rédigés par GO PARIS. Le script est idempotent.
 # Usage (depuis la racine du projet) : LANG=en_US.UTF-8 ruby -Eutf-8:utf-8 wp-integration/data/nuit.rb
 # puis : LANG=en_US.UTF-8 ruby -Eutf-8:utf-8 wp-integration/data/build-accueil.rb
 

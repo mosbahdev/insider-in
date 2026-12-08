@@ -13,7 +13,7 @@ require "json"
 DIRS = { "" => :fr, "en/" => :en, "ar/" => :ar }
 PAGES = %w[restaurants hotels activites a-visiter]
 OTHER_PAGES = %w[restaurants hotels activites a-visiter reserver salons]
-VERSION = "34"
+VERSION = "36"
 
 def strip(h) = h.to_s.gsub(/<[^>]+>/, "").gsub("&amp;", "&").gsub(/\s+/, " ").strip
 def esc(s) = s.to_s.gsub("&", "&amp;").gsub("<", "&lt;").gsub(">", "&gt;").gsub('"', "&quot;")
@@ -105,7 +105,7 @@ end
 # ---------- Textes ----------
 T = {
   fr: {
-    title: "insider in Paris — on sort où ?", fav_title: "Mes favoris — insider in Paris",
+    title: "GO PARIS — on sort où ?", fav_title: "Mes favoris — GO PARIS",
     desc: "Le guide de Paris par ceux qui y vivent : restaurants, boulangeries, hôtels, sorties et adresses près de vous.",
     day: "Bonjour, on fait <em>quoi aujourd'hui ?</em>", night: "Bonsoir, on sort <em>où ce soir ?</em>",
     themes: "Thèmes", search: "Un resto, un quartier, une envie…", search_label: "Rechercher dans le guide",
@@ -122,7 +122,7 @@ T = {
              ["Voir Paris d'en haut", "a-visiter.html?cat=panorama#lieux", "trocadero"], ["Une soirée", "activites.html?cat=soiree#activites", "soiree"]],
   },
   en: {
-    title: "insider in Paris — where to tonight?", fav_title: "My favourites — insider in Paris",
+    title: "GO PARIS — where to tonight?", fav_title: "My favourites — GO PARIS",
     desc: "The Paris guide by people who live there: restaurants, bakeries, hotels, outings and places near you.",
     day: "Good morning, what shall we <em>do today?</em>", night: "Good evening, where shall we <em>go tonight?</em>",
     themes: "Themes", search: "A restaurant, a neighbourhood, a craving…", search_label: "Search the guide",
@@ -139,7 +139,7 @@ T = {
              ["Paris from above", "a-visiter.html?cat=panorama#lieux", "trocadero"], ["A night out", "activites.html?cat=soiree#activites", "soiree"]],
   },
   ar: {
-    title: "insider in باريس — أين نخرج؟", fav_title: "مفضلاتي — insider in باريس",
+    title: "GO PARIS — أين نخرج؟", fav_title: "مفضلاتي — GO PARIS",
     desc: "دليل باريس من سكانها: مطاعم ومخابز وفنادق ونزهات وعناوين بالقرب منك.",
     day: "صباح الخير، <em>ماذا نفعل اليوم؟</em>", night: "مساء الخير، <em>أين نخرج الليلة؟</em>",
     themes: "مواضيع", search: "مطعم، حيّ، رغبة…", search_label: "ابحث في الدليل",
@@ -169,7 +169,7 @@ def theme_img(lang, cat, url)
 end
 
 LOGO = <<~SVG.chomp
-  <svg width="38" height="38" viewBox="0 0 72 72" aria-hidden="true"><defs><linearGradient id="mcsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbd3e1"/><stop offset=".45" stop-color="#f48fb4"/><stop offset=".68" stop-color="#e8457f"/></linearGradient><clipPath id="mcdisc"><circle cx="36" cy="36" r="34"/></clipPath></defs><g clip-path="url(#mcdisc)"><rect width="72" height="72" fill="url(#mcsky)"/><circle cx="36" cy="47" r="11" fill="#ffffff"/><rect y="47" width="72" height="26" fill="#4a4a52"/><path d="M36 9L36.9 15H37.8L39.2 29H40.6L44.6 47H40.6Q36 40 31.4 47H27.4L31.4 29H32.8L34.2 15H35.1Z" fill="#4a4a52"/></g></svg>
+  <svg class="gp-mark" viewBox="0 0 48 48" aria-hidden="true"><defs><g id="gpt-h"><rect x="21.4" y="2.2" width="1.2" height="5.4" rx=".6"/><path d="M20.7 7.4h2.6l1.5 9.6h-5.6z"/><rect x="17.9" y="16.6" width="8.2" height="1.8" rx=".5"/><path d="M19.4 18.4h5.2l2.2 8h-9.6z"/><rect x="15.9" y="26.2" width="12.2" height="2" rx=".6"/><path d="M16.9 28.2h10.2l3.6 11.4h-4.1q-2.2-6.8-4.6-6.8t-4.6 6.8h-4.1z"/></g><mask id="gpm-h"><rect width="48" height="48" fill="#fff"/><use href="#gpt-h" fill="#000" stroke="#000" stroke-width="3.2" stroke-linejoin="round"/></mask></defs><path mask="url(#gpm-h)" d="M38.6 13.2A18 18 0 1 0 41.8 27H31" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><use href="#gpt-h" fill="#D92532"/></svg>
 SVG
 ICON = {
   home: '<path d="M4 11l8-7 8 7v9H4z"/>', explore: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
@@ -220,7 +220,7 @@ DIRS.each do |dir, lang|
   html_open = src[/<!doctype html>\s*<html[^>]*>/mi] or abort("#{dir}index.html : <html> introuvable")
 
   stories = t[:stories].map do |label, href, cat|
-    %(<a class="mc-story" href="#{href}"><span class="ring"><span class="ph"><img src="#{theme_img(lang, cat, href)}" alt="" loading="lazy"></span></span>#{label}</a>)
+    %(<a class="mc-story" href="#{href}"><span class="ring"><span class="ph"><img src="#{theme_img(lang, cat, href)}" alt="" loading="lazy"></span></span><span class="lbl">#{label}</span></a>)
   end
   envies = t[:envies].map do |label, href, cat|
     %(<a href="#{href}" class="mc-envie"><span class="ph"><img src="#{theme_img(lang, cat, href)}" alt="" loading="lazy"></span><span>#{label}</span></a>)
@@ -234,9 +234,9 @@ DIRS.each do |dir, lang|
       <div class="mc">
         <div class="narrow">
           <header class="mc-top">
-            <a href="index.html" class="mc-logo" aria-label="insider in Paris">
+            <a href="index.html" class="mc-logo" aria-label="GO PARIS">
               #{LOGO}
-              <span><b>insider in</b><small>PARIS</small></span>
+              <span class="gp-word">GO <span>PARIS</span></span>
             </a>
             #{lang_switch(t, lang, "index.html")}
           </header>
@@ -304,9 +304,9 @@ DIRS.each do |dir, lang|
       <div class="mc">
         <div class="narrow">
           <header class="mc-top">
-            <a href="index.html" class="mc-logo" aria-label="insider in Paris">
+            <a href="index.html" class="mc-logo" aria-label="GO PARIS">
               #{LOGO}
-              <span><b>insider in</b><small>PARIS</small></span>
+              <span class="gp-word">GO <span>PARIS</span></span>
             </a>
             #{lang_switch(t, lang, "favoris.html")}
           </header>
