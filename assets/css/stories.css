@@ -168,3 +168,18 @@ a:focus-visible, button:focus-visible { outline-color: var(--mc-coral); }
   .mc-near .ph { width: 84px; }
   .mc-near + * , .mc .narrow > :last-child { margin-bottom: 40px; }
 }
+
+/* ===== Toutes les pages en pleine largeur sur ordinateur ===== */
+:root { --wrap: 100%; }
+@media (min-width: 1000px) { :root { --gutter: clamp(32px, 3.5vw, 72px); } }
+@media (min-width: 1700px) {
+  .places { grid-template-columns: repeat(5, 1fr); }
+  .areas { grid-template-columns: repeat(4, 1fr); }
+  .fair-list { grid-template-columns: repeat(3, 1fr); }
+  .mc-snap.hscroll { grid-template-columns: repeat(3, 1fr); }
+}
+@media (min-width: 2200px) {
+  .places { grid-template-columns: repeat(6, 1fr); }
+  .mc-snap.hscroll { grid-template-columns: repeat(6, 1fr); }
+  .mc-envies { grid-template-columns: repeat(4, 1fr); }
+}
