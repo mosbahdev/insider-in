@@ -174,6 +174,24 @@ EVENTS = [
          "On the third weekend of September, ministries, palaces and usually closed places open their doors, often for free. Book the most popular visits early."],
     ar: ["أيام التراث الأوروبي", "ثقافة", "في كل أنحاء باريس",
          "في عطلة نهاية الأسبوع الثالثة من سبتمبر تفتح الوزارات والقصور وأماكن مغلقة عادةً أبوابها، ومجاناً في الغالب. احجزوا باكراً للزيارات الأكثر طلباً."] },
+  # Dates 2027 pas encore officielles : estimées d'après 2026 (Paris Plages du 4 juillet au 30 août,
+  # Fête des vendanges du 7 au 11 octobre). La carte le précise.
+  { f: "2027-07-03", t: "2027-08-29", u: maps("Parc Rives de Seine Paris"),
+    i: C + "b/bf/Paris_Plages_2013_DSC_0822w.jpg/960px-Paris_Plages_2013_DSC_0822w.jpg", cr: "P e z i · CC BY-SA 3.0",
+    fr: ["Paris Plages", "Été", "Rives de Seine · bassin de la Villette",
+         "Transats, parasols, baignade gratuite et activités sur les quais de Seine et au bassin de la Villette, tout l'été. Dates 2027 à confirmer par la Ville de Paris."],
+    en: ["Paris Plages", "Summer", "Seine riverbanks · Bassin de la Villette",
+         "Deckchairs, parasols, free swimming and activities on the Seine riverbanks and at the Bassin de la Villette, all summer long. 2027 dates to be confirmed by the City of Paris."],
+    ar: ["شواطئ باريس", "صيف", "ضفاف السين · حوض لا فيليت",
+         "كراسي استلقاء ومظلات وسباحة مجانية وأنشطة على ضفاف السين وفي حوض لا فيليت طوال الصيف. تؤكد بلدية باريس مواعيد 2027."] },
+  { f: "2027-10-06", t: "2027-10-10", u: maps("Butte Montmartre Paris"),
+    i: C + "c/c0/F%C3%AAte_des_vendanges_de_Montmartre_2017.jpg/960px-F%C3%AAte_des_vendanges_de_Montmartre_2017.jpg", cr: "Xenophôn · CC BY-SA 4.0",
+    fr: ["Fête des vendanges de Montmartre", "Fête", "Butte Montmartre, 18e",
+         "La vigne du Clos Montmartre fête ses vendanges : stands de produits du terroir sur la Butte, défilé, concerts et feu d'artifice. Gratuit, dates 2027 à confirmer."],
+    en: ["Montmartre Grape Harvest Festival", "Celebration", "Butte Montmartre, 18th",
+         "The Clos Montmartre vineyard celebrates its harvest: regional food stalls on the hill, a parade, concerts and fireworks. Free, 2027 dates to be confirmed."],
+    ar: ["عيد قطاف العنب في مونمارتر", "احتفال", "تلة مونمارتر، الدائرة 18",
+         "يحتفل كرم «كلو مونمارتر» بموسم القطاف: أكشاك لمنتجات الأقاليم على التلة وموكب وحفلات موسيقية وألعاب نارية. مجاناً، ومواعيد 2027 لم تُؤكَّد بعد."] },
 ]
 
 MOIS = %w[janvier février mars avril mai juin juillet août septembre octobre novembre décembre]
