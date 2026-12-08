@@ -2,8 +2,8 @@
 
 :root {
   /* GO PARIS : bleu marine, rouge français, ivoire chaud */
-  --navy: #102B50;
-  --navy-deep: #0A1E3A;
+  --navy: #24439A;
+  --navy-deep: #172C6B;
   --red: #D92532;
   --red-deep: #B81D29;
   --ivory: #F5EFE6;
@@ -25,8 +25,8 @@
   --r-lg: 28px;
   --r-md: 20px;
   --r-sm: 14px;
-  --shadow-1: 0 1px 2px rgba(16, 43, 80, .06), 0 6px 18px rgba(16, 43, 80, .06);
-  --shadow-2: 0 2px 6px rgba(16, 43, 80, .08), 0 22px 48px rgba(16, 43, 80, .14);
+  --shadow-1: 0 1px 2px rgba(36, 67, 154, .06), 0 6px 18px rgba(36, 67, 154, .06);
+  --shadow-2: 0 2px 6px rgba(36, 67, 154, .08), 0 22px 48px rgba(36, 67, 154, .14);
 }
 
 *,

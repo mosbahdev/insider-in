@@ -233,8 +233,8 @@
   const mapBox = $("#mc-bigmap");
   if (mapBox) {
     // Une couleur par famille d'adresses, dans la charte GO PARIS (marine, rouge, ivoire, gris)
-    const COLORS = { restos: "#D92532", croissants: "#E8877F", brunch: "#B07A35", culture: "#102B50",
-      balades: "#5B7DB1", nuit: "#0A1E3A", cabarets: "#8E1B25", hotels: "#8A94A6" };
+    const COLORS = { restos: "#D92532", croissants: "#E8877F", brunch: "#B07A35", culture: "#24439A",
+      balades: "#5B7DB1", nuit: "#172C6B", cabarets: "#8E1B25", hotels: "#8A94A6" };
     const groupOf = (e) => {
       if (e.u.startsWith("hotels.html")) return "hotels";
       if (e.t === "boulangerie") return "croissants";

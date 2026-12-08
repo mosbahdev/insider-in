@@ -12,8 +12,8 @@
     <mask id="m"><rect width="48" height="48" fill="#fff"/><use href="#t" fill="#000" stroke="#000" stroke-width="3.2" stroke-linejoin="round"/></mask>
   </defs>
   <g transform="translate(2 4)">
-    <path mask="url(#m)" d="M38.6 13.2A18 18 0 1 0 41.8 27H31" fill="none" stroke="#102B50" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path mask="url(#m)" d="M38.6 13.2A18 18 0 1 0 41.8 27H31" fill="none" stroke="#24439A" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
     <use href="#t" fill="#D92532"/>
   </g>
-  <text x="60" y="38" font-family="'Playfair Display', Georgia, serif" font-size="27" font-weight="700" letter-spacing="2.4" fill="#102B50">GO <tspan fill="#D92532">PARIS</tspan></text>
+  <text x="60" y="38" font-family="'Playfair Display', Georgia, serif" font-size="27" font-weight="700" letter-spacing="2.4" fill="#24439A">GO <tspan fill="#D92532">PARIS</tspan></text>
 </svg>
