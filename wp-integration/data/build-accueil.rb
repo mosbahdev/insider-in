@@ -13,7 +13,7 @@ require "json"
 DIRS = { "" => :fr, "en/" => :en, "ar/" => :ar }
 PAGES = %w[restaurants hotels activites a-visiter]
 OTHER_PAGES = %w[restaurants hotels activites a-visiter reserver salons]
-VERSION = "24"
+VERSION = "25"
 
 def strip(h) = h.to_s.gsub(/<[^>]+>/, "").gsub("&amp;", "&").gsub(/\s+/, " ").strip
 def esc(s) = s.to_s.gsub("&", "&amp;").gsub("<", "&lt;").gsub(">", "&gt;").gsub('"', "&quot;")
@@ -101,7 +101,7 @@ T = {
     desc: "Le guide de Paris par ceux qui y vivent : restaurants, boulangeries, hôtels, sorties et adresses près de vous.",
     day: "Bonjour, on fait <em>quoi aujourd'hui ?</em>", night: "Bonsoir, on sort <em>où ce soir ?</em>",
     themes: "Thèmes", search: "Un resto, un quartier, une envie…", search_label: "Rechercher dans le guide",
-    picks: "Coups de cœur du jour", all: "Tout voir", hotels_h: "Où dormir à Paris ?", hotels_lead: "Nos hôtels testés, quartier par quartier.", hotels_all: "Tous les hôtels", envies_h: "Envie de…",
+    picks: "Coups de cœur du jour", all: "Tout voir", hotels_h: "Où dormir à Paris ?", hotels_lead: "Nos hôtels testés, quartier par quartier.", hotels_all: "Tous les hôtels", map_label: "Carte de toutes nos adresses", envies_h: "Envie de…",
     near: "Près de vous", near_default: "Le Marais", around: "Autour de moi", map: "Carte",
     tab_home: "Accueil", tab_explore: "Explorer", tab_agenda: "Agenda", tab_fav: "Favoris",
     fav_h1: "Mes <em>favoris</em>", fav_lead: "Les adresses que vous avez aimées, gardées sur cet appareil.",
@@ -118,7 +118,7 @@ T = {
     desc: "The Paris guide by people who live there: restaurants, bakeries, hotels, outings and places near you.",
     day: "Good morning, what shall we <em>do today?</em>", night: "Good evening, where shall we <em>go tonight?</em>",
     themes: "Themes", search: "A restaurant, a neighbourhood, a craving…", search_label: "Search the guide",
-    picks: "Today's favourites", all: "See all", hotels_h: "Where to stay in Paris?", hotels_lead: "Our tried-and-tested hotels, area by area.", hotels_all: "All hotels", envies_h: "In the mood for…",
+    picks: "Today's favourites", all: "See all", hotels_h: "Where to stay in Paris?", hotels_lead: "Our tried-and-tested hotels, area by area.", hotels_all: "All hotels", map_label: "Map of all our places", envies_h: "In the mood for…",
     near: "Near you", near_default: "Le Marais", around: "Around me", map: "Map",
     tab_home: "Home", tab_explore: "Explore", tab_agenda: "Agenda", tab_fav: "Favourites",
     fav_h1: "My <em>favourites</em>", fav_lead: "The places you liked, saved on this device.",
@@ -135,7 +135,7 @@ T = {
     desc: "دليل باريس من سكانها: مطاعم ومخابز وفنادق ونزهات وعناوين بالقرب منك.",
     day: "صباح الخير، <em>ماذا نفعل اليوم؟</em>", night: "مساء الخير، <em>أين نخرج الليلة؟</em>",
     themes: "مواضيع", search: "مطعم، حيّ، رغبة…", search_label: "ابحث في الدليل",
-    picks: "مختارات اليوم", all: "عرض الكل", hotels_h: "أين تقيم في باريس؟", hotels_lead: "فنادق جرّبناها، حيّاً بحيّ.", hotels_all: "كل الفنادق", envies_h: "رغبة في…",
+    picks: "مختارات اليوم", all: "عرض الكل", hotels_h: "أين تقيم في باريس؟", hotels_lead: "فنادق جرّبناها، حيّاً بحيّ.", hotels_all: "كل الفنادق", map_label: "خريطة كل عناويننا", envies_h: "رغبة في…",
     near: "بالقرب منك", near_default: "لو ماريه", around: "حولي", map: "الخريطة",
     tab_home: "الرئيسية", tab_explore: "استكشف", tab_agenda: "المواعيد", tab_fav: "المفضلة",
     fav_h1: "<em>مفضلاتي</em>", fav_lead: "العناوين التي أعجبتك، محفوظة على هذا الجهاز.",
@@ -262,6 +262,10 @@ DIRS.each do |dir, lang|
           <div class="mc-h"><h2>#{t[:near]} · <span id="mc-area">#{t[:near_default]}</span></h2><a href="https://www.openstreetmap.org/#map=15/48.8576/2.3622" id="mc-map" target="_blank" rel="noopener">#{t[:map]}</a></div>
           <button type="button" class="mc-locate" id="mc-locate">#{PIN_SVG}#{t[:around]}</button>
           <div class="mc-near" id="mc-near"></div>
+          <div class="mc-mapwrap">
+            <div class="mc-bigmap" id="mc-bigmap" dir="ltr" role="region" aria-label="#{t[:map_label]}"></div>
+            <ul class="mc-legend" id="mc-legend"></ul>
+          </div>
         </div>
       </div>
 
