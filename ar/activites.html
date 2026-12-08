@@ -8,12 +8,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/style.css?v=17">
+  <link rel="stylesheet" href="../assets/css/style.css?v=18">
   <link rel="icon" href="../assets/img/logo-mark.svg" type="image/svg+xml">
   <link rel="alternate" hreflang="fr" href="../activites.html">
   <link rel="alternate" hreflang="en" href="../en/activites.html">
   <link rel="alternate" hreflang="ar" href="activites.html">
-  <link rel="stylesheet" href="../assets/css/stories.css?v=17">
+  <link rel="stylesheet" href="../assets/css/stories.css?v=18">
 </head>
 <body>
 
@@ -86,6 +86,7 @@
             <option value="balade">نزهات</option>
             <option value="gourmand">تذوّق</option>
             <option value="soiree">سهرات</option>
+            <option value="croisiere">رحلات نهرية</option>
           </select>
         </div>
         <div class="field">
@@ -141,6 +142,7 @@
           <button class="tab" data-cat="balade" aria-pressed="false">نزهات</button>
           <button class="tab" data-cat="gourmand" aria-pressed="false">تذوّق</button>
           <button class="tab" data-cat="soiree" aria-pressed="false">سهرات</button>
+          <button class="tab" data-cat="croisiere" aria-pressed="false">رحلات نهرية</button>
         </div>
 
         <div class="places" id="places">
@@ -282,6 +284,145 @@
               </div>
             </div>
           </article>
+
+          <article class="place" data-key="bateaux-mouches" data-place="bateaux-mouches" data-cat="croisiere" data-quartier="الشانزليزيه" data-budget="1">
+          <div class="place__media">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Bateaux_Mouches_Paris_2011.jpg/960px-Bateaux_Mouches_Paris_2011.jpg" alt="قارب من باتو موش على نهر السين" loading="lazy">
+            <span class="pill pill--light">رحلة مع تعليق</span>
+          </div>
+          <p class="bakery__credit">صورة : <a href="https://commons.wikimedia.org/wiki/File:Bateaux_Mouches_Paris_2011.jpg" target="_blank" rel="noopener">Daniel Stockman, CC BY-SA 2.0</a> · Wikimedia Commons</p>
+          <div class="place__body">
+            <span class="place__meta">الدائرة 8 · الشانزليزيه</span>
+            <h3><bdi>Bateaux Mouches</bdi></h3>
+            <p class="place__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><bdi>ميناء لا كونفيرانس، جسر ألما، 75008</bdi></p>
+                <p class="place__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M8 21l2-4M16 21l-2-4M9 13h.01M15 13h.01M5 9h14"/></svg><bdi>المترو 9 محطة ألما – مارسو</bdi></p>
+            <p>الشركة التي أعطت اسمها لقوارب النزهة في باريس، على نهر السين منذ 1949. جولة مع تعليق لنحو ساعة وعشر دقائق أمام برج إيفل واللوفر ونوتردام، مع غداء وعشاء على متن القارب.</p>
+            <ul class="chips"><li>منذ 1949</li><li>ساعة و10 دقائق</li><li>عروض الميلاد ورأس السنة</li></ul>
+            <div class="place__foot">
+              <div class="place__price"><strong>€</strong><span>أقل من 25 € للجولة</span></div>
+              <a href="https://www.bateaux-mouches.fr/" class="btn btn--dark btn--sm" target="_blank" rel="noopener">معلومات وحجز</a>
+            </div>
+          </div>
+        </article>
+
+          <article class="place" data-key="bateaux-parisiens" data-place="bateaux-parisiens" data-cat="croisiere" data-quartier="برج إيفل" data-budget="1">
+          <div class="place__media">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Paris_75007_Port_de_La_Bourdonnais_Bateaux_Parisiens_20161101_%2802%29.jpg/960px-Paris_75007_Port_de_La_Bourdonnais_Bateaux_Parisiens_20161101_%2802%29.jpg" alt="قوارب باتو باريزيان في ميناء لا بوردونيه" loading="lazy">
+            <span class="pill pill--light">رحلة مع تعليق</span>
+          </div>
+          <p class="bakery__credit">صورة : <a href="https://commons.wikimedia.org/wiki/File:Paris_75007_Port_de_La_Bourdonnais_Bateaux_Parisiens_20161101_%2802%29.jpg" target="_blank" rel="noopener">Guilhem Vellut, CC BY 2.0</a> · Wikimedia Commons</p>
+          <div class="place__body">
+            <span class="place__meta">الدائرة 7 · برج إيفل</span>
+            <h3><bdi>Bateaux Parisiens</bdi></h3>
+            <p class="place__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><bdi>ميناء لا بوردونيه، عند سفح برج إيفل، 75007</bdi></p>
+                <p class="place__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M8 21l2-4M16 21l-2-4M9 13h.01M15 13h.01M5 9h14"/></svg><bdi>القطار RER C محطة شان دو مارس – برج إيفل · المترو 6 بير حكيم</bdi></p>
+            <p>تصعد إلى القارب عند سفح برج إيفل في جولة مع تعليق لنحو ساعة. وفي المساء، يُعدّ العشاء على متن القارب أمام المعالم المضاءة من كلاسيكيات المناسبات الخاصة.</p>
+            <ul class="chips"><li>الانطلاق من برج إيفل</li><li>عشاء على القارب</li><li>عروض الميلاد ورأس السنة</li></ul>
+            <div class="place__foot">
+              <div class="place__price"><strong>€</strong><span>أقل من 25 € للجولة</span></div>
+              <a href="https://www.bateauxparisiens.com/" class="btn btn--dark btn--sm" target="_blank" rel="noopener">معلومات وحجز</a>
+            </div>
+          </div>
+        </article>
+
+          <article class="place" data-key="vedettes-de-paris" data-place="vedettes-de-paris" data-cat="croisiere" data-quartier="برج إيفل" data-budget="1">
+          <div class="place__media">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Vedettes_de_Paris%2C_10_September_2016.jpg/960px-Vedettes_de_Paris%2C_10_September_2016.jpg" alt="قارب من فيديت دو باري على نهر السين" loading="lazy">
+            <span class="pill pill--light">رحلة مع تعليق</span>
+          </div>
+          <p class="bakery__credit">صورة : <a href="https://commons.wikimedia.org/wiki/File:Vedettes_de_Paris%2C_10_September_2016.jpg" target="_blank" rel="noopener">Guilhem Vellut, CC BY 2.0</a> · Wikimedia Commons</p>
+          <div class="place__body">
+            <span class="place__meta">الدائرة 7 · برج إيفل</span>
+            <h3><bdi>Vedettes de Paris</bdi></h3>
+            <p class="place__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><bdi>ميناء سوفرن، عند سفح برج إيفل، 75007</bdi></p>
+                <p class="place__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M8 21l2-4M16 21l-2-4M9 13h.01M15 13h.01M5 9h14"/></svg><bdi>المترو 6 بير حكيم</bdi></p>
+            <p>قوارب أصغر وأكثر حميمية تنطلق من ميناء سوفرن. جولة مع تعليق لمدة ساعة، مع عروض تشمل كأس شمبانيا أو وجبة خفيفة على متن القارب.</p>
+            <ul class="chips"><li>قوارب صغيرة</li><li>ساعة واحدة</li></ul>
+            <div class="place__foot">
+              <div class="place__price"><strong>€</strong><span>أقل من 25 € للجولة</span></div>
+              <a href="https://www.vedettesdeparis.fr/" class="btn btn--dark btn--sm" target="_blank" rel="noopener">معلومات وحجز</a>
+            </div>
+          </div>
+        </article>
+
+          <article class="place" data-key="batobus" data-place="batobus" data-cat="croisiere" data-quartier="كل باريس" data-budget="1">
+          <div class="place__media">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Batobus_on_the_Seine.jpg/960px-Batobus_on_the_Seine.jpg" alt="قارب باتوبوس على نهر السين" loading="lazy">
+            <span class="pill pill--light">قارب نقل</span>
+          </div>
+          <p class="bakery__credit">صورة : <a href="https://commons.wikimedia.org/wiki/File:Batobus_on_the_Seine.jpg" target="_blank" rel="noopener">DiscoA340, CC BY-SA 4.0</a> · Wikimedia Commons</p>
+          <div class="place__body">
+            <span class="place__meta">كل باريس · ضفاف السين</span>
+            <h3><bdi>Batobus</bdi></h3>
+            <p class="place__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><bdi>محطات عند برج إيفل ومتحف أورسيه وسان جيرمان دي بري ونوتردام وحديقة النباتات والبلدية واللوفر والشانزليزيه</bdi></p>
+            <p>قارب نقل نهري بمحطات حرّة: بتذكرة ليوم أو يومين، تصعد وتنزل في كل محطة على راحتك. عملي للتنقّل بين المتاحف الكبرى دون ركوب المترو.</p>
+            <ul class="chips"><li>تذكرة ليوم أو يومين</li><li>محطات حرّة</li></ul>
+            <div class="place__foot">
+              <div class="place__price"><strong>€</strong><span>أقل من 25 € لتذكرة يوم</span></div>
+              <a href="https://www.batobus.com/" class="btn btn--dark btn--sm" target="_blank" rel="noopener">معلومات وحجز</a>
+            </div>
+          </div>
+        </article>
+
+          <article class="place" data-key="paris-seine-maxims" data-place="paris-seine-maxims" data-cat="croisiere" data-quartier="سان جيرمان دي بري" data-budget="3">
+          <div class="place__media">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/View_of_the_Seine_River_from_a_boat_with_a_reflexion_of_the_Eiffel_Tower_at_night.jpg/960px-View_of_the_Seine_River_from_a_boat_with_a_reflexion_of_the_Eiffel_Tower_at_night.jpg" alt="نهر السين ليلاً من على متن قارب" loading="lazy">
+            <span class="pill pill--light">عشاء على متن قارب</span>
+          </div>
+          <p class="bakery__credit">صورة : <a href="https://commons.wikimedia.org/wiki/File:View_of_the_Seine_River_from_a_boat_with_a_reflexion_of_the_Eiffel_Tower_at_night.jpg" target="_blank" rel="noopener">Corinne Potet, CC BY 3.0</a> · Wikimedia Commons</p>
+          <div class="place__body">
+            <span class="place__meta">الدائرة 7 · سان جيرمان دي بري</span>
+            <h3><bdi>Paris Seine · Maxim's</bdi></h3>
+            <p class="place__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><bdi>ميناء سولفيرينو، أسفل متحف أورسيه، 75007</bdi></p>
+                <p class="place__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M8 21l2-4M16 21l-2-4M9 13h.01M15 13h.01M5 9h14"/></svg><bdi>القطار RER C محطة متحف أورسيه · المترو 12 سولفيرينو</bdi></p>
+            <p>عشاء على متن قارب في دورتين كل مساء من ميناء سولفيرينو. عرض «ماكسيمز»، المستوحى من المطعم الشهير في شارع رويال، يقدّم قائمة مع الشمبانيا على أنغام البيانو وصوت مغنٍّ بأسلوب الجاز.</p>
+            <ul class="chips"><li>ماكسيمز</li><li>موسيقى حيّة</li><li>عروض الميلاد ورأس السنة</li></ul>
+            <div class="place__foot">
+              <div class="place__price"><strong>€€€</strong><span>أكثر من 60 € / للشخص</span></div>
+              <a href="https://www.parisseine.com/" class="btn btn--dark btn--sm" target="_blank" rel="noopener">معلومات وحجز</a>
+            </div>
+          </div>
+        </article>
+
+          <article class="place" data-key="ducasse-sur-seine" data-place="ducasse-sur-seine" data-cat="croisiere" data-quartier="تروكاديرو" data-budget="3">
+          <div class="place__media">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/View_up_the_Seine_from_Pont_d%27I%C3%A9na%2C_Paris%2C_2016.jpg/960px-View_up_the_Seine_from_Pont_d%27I%C3%A9na%2C_Paris%2C_2016.jpg" alt="نهر السين من جسر إيينا بجوار ميناء دوبيي" loading="lazy">
+            <span class="pill pill--light">عشاء على متن قارب</span>
+          </div>
+          <p class="bakery__credit">صورة : <a href="https://commons.wikimedia.org/wiki/File:View_up_the_Seine_from_Pont_d%27I%C3%A9na%2C_Paris%2C_2016.jpg" target="_blank" rel="noopener">DimiTalen, CC0</a> · Wikimedia Commons</p>
+          <div class="place__body">
+            <span class="place__meta">الدائرة 16 · تروكاديرو</span>
+            <h3><bdi>Ducasse sur Seine</bdi></h3>
+            <p class="place__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><bdi>ميناء دوبيي، قرب جسر إيينا، 75116</bdi></p>
+                <p class="place__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M8 21l2-4M16 21l-2-4M9 13h.01M15 13h.01M5 9h14"/></svg><bdi>المترو 6 و9 محطة تروكاديرو · المترو 6 باسي</bdi></p>
+            <p>قارب-مطعم ألان دوكاس، الكهربائي بالكامل، يبحر بصمت أمام برج إيفل منذ 2018. غداء وعشاء فاخران يُحضَّران على متن القارب: رحلة المناسبات الكبرى.</p>
+            <ul class="chips"><li>قارب كهربائي</li><li>مطبخ فاخر</li></ul>
+            <div class="place__foot">
+              <div class="place__price"><strong>€€€</strong><span>أكثر من 60 € / للشخص</span></div>
+              <a href="https://www.ducasse-seine.com/" class="btn btn--dark btn--sm" target="_blank" rel="noopener">معلومات وحجز</a>
+            </div>
+          </div>
+        </article>
+
+          <article class="place" data-key="diamant-bleu-trattoria-en-seine" data-place="diamant-bleu-trattoria-en-seine" data-cat="croisiere" data-quartier="باسي" data-budget="3">
+          <div class="place__media">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Le_port_de_Passy_depuis_l%27%C3%AEle_aux_Cygnes_-_A40355.jpg/960px-Le_port_de_Passy_depuis_l%27%C3%AEle_aux_Cygnes_-_A40355.jpg" alt="ميناء باسي من جزيرة البجع" loading="lazy">
+            <span class="pill pill--light">عشاء على متن قارب</span>
+          </div>
+          <p class="bakery__credit">صورة : <a href="https://commons.wikimedia.org/wiki/File:Le_port_de_Passy_depuis_l%27%C3%AEle_aux_Cygnes_-_A40355.jpg" target="_blank" rel="noopener">Chevalier Georges, CC BY-SA 4.0</a> · Wikimedia Commons</p>
+          <div class="place__body">
+            <span class="place__meta">الدائرة 16 · باسي</span>
+            <h3><bdi>Le Diamant Bleu · Trattoria en Seine</bdi></h3>
+            <p class="place__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><bdi>ميناء باسي، 75016 (2 شارع رانيلاغ؛ تحقّق من الرصيف على تذكرتك)</bdi></p>
+                <p class="place__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M8 21l2-4M16 21l-2-4M9 13h.01M15 13h.01M5 9h14"/></svg><bdi>القطار RER C محطة أفنيو دو بريزيدان كينيدي</bdi></p>
+            <p>أجواء مختلفة في ميناء باسي: «لو ديامان بلو»، عشاء فاخر على القارب مع موسيقى وحلبة رقص، و«تراتوريا أون سين» على متن قارب «تيو» بقائمة إيطالية (مقبلات ومعكرونة وتيراميسو) للغداء أو العشاء.</p>
+            <ul class="chips"><li>حلبة رقص</li><li>مطبخ إيطالي</li><li>عروض الميلاد ورأس السنة</li></ul>
+            <div class="place__foot">
+              <div class="place__price"><strong>€€€</strong><span>أكثر من 60 € / للشخص</span></div>
+              <a href="https://parisjetaime.com/restaurant/le-diamant-bleu-la-croisiere-gourmande-p3433" class="btn btn--dark btn--sm" target="_blank" rel="noopener">معلومات وحجز</a>
+            </div>
+          </div>
+        </article>
         </div>
 
         <div class="empty" id="empty" hidden>
@@ -532,8 +673,8 @@
     <a href="salons.html" data-tab="agenda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>المواعيد</a>
     <a href="favoris.html" data-tab="fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>المفضلة</a>
   </nav></div>
-  <script src="../assets/js/main.js?v=17"></script>
-  <script src="../assets/js/index-ar.js?v=17"></script>
-  <script src="../assets/js/stories.js?v=17"></script>
+  <script src="../assets/js/main.js?v=18"></script>
+  <script src="../assets/js/index-ar.js?v=18"></script>
+  <script src="../assets/js/stories.js?v=18"></script>
 </body>
 </html>
