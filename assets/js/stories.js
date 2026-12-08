@@ -130,7 +130,7 @@
     const next = all.filter((e) => e.f > today && e.f <= soon).sort((x, y) => x.f.localeCompare(y.f));
     const list = live.concat(next).slice(0, 10);
     const when = (e) => {
-      if (e.f > today) return L.from + day(e.f);
+      if (e.f > today) return (e.f === e.t ? L.on : L.from) + day(e.f);
       if (e.f === e.t) return L.today;
       if (e.t === today) return L.lastDay;
       if (e.t <= lastDays) return L.last + " · " + L.until + day(e.t);
