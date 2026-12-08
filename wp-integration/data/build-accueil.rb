@@ -13,7 +13,7 @@ require "json"
 DIRS = { "" => :fr, "en/" => :en, "ar/" => :ar }
 PAGES = %w[restaurants hotels activites a-visiter]
 OTHER_PAGES = %w[restaurants hotels activites a-visiter reserver salons]
-VERSION = "19"
+VERSION = "20"
 
 def strip(h) = h.to_s.gsub(/<[^>]+>/, "").gsub("&amp;", "&").gsub(/\s+/, " ").strip
 def esc(s) = s.to_s.gsub("&", "&amp;").gsub("<", "&lt;").gsub(">", "&gt;").gsub('"', "&quot;")
@@ -47,6 +47,8 @@ GEO = {
   "Djoon" => [48.8350, 2.3727], "Wanderlust" => [48.8405, 2.3705], "Raspoutine" => [48.8712, 2.3007], "L'Arc Paris" => [48.8728, 2.2941],
   "Little Red Door" => [48.8635, 2.3633], "Candelaria" => [48.8631, 2.3637], "Le Syndicat" => [48.8710, 2.3536], "Danico" => [48.8664, 2.3394],
   "Bar Hemingway (Ritz Paris)" => [48.8682, 2.3285], "Harry's New York Bar" => [48.8696, 2.3317], "Le Perchoir" => [48.8674, 2.3843],
+  "Moulin Rouge" => [48.8841, 2.3322], "Crazy Horse" => [48.8668, 2.3010], "Paradis Latin" => [48.8466, 2.3519],
+  "Madame Brasserie" => [48.8584, 2.2945], "Bus Toqué" => [48.8735, 2.2985],
 }
 
 # ---------- 1. Cartes et index de recherche ----------
@@ -107,7 +109,7 @@ T = {
     stories: [["Restos", "restaurants.html", "restaurant"], ["Boulangeries", "restaurants.html?cat=boulangerie#restaurants", "boulangerie"],
               ["Cafés", "restaurants.html?cat=cafe#restaurants", "cafe"], ["Hôtels", "hotels.html", "hotel"],
               ["Musées", "a-visiter.html?cat=musee#lieux", "musee"], ["Balades", "activites.html?cat=balade#activites", "balade"], ["Croisières", "activites.html?cat=croisiere#activites", "croisiere"],
-              ["La nuit", "activites.html?cat=soiree#activites", "soiree"], ["Salons", "salons.html", "salon"]],
+              ["La nuit", "activites.html?cat=soiree#activites", "soiree"], ["Shows", "activites.html?cat=spectacle#activites", "spectacle"], ["Salons", "salons.html", "salon"]],
     envies: [["Un brunch", "restaurants.html?cat=cafe#restaurants", "brach"], ["Un croissant", "restaurants.html?cat=boulangerie#restaurants", "stohrer"],
              ["Voir Paris d'en haut", "a-visiter.html?cat=panorama#lieux", "trocadero"], ["Une soirée", "activites.html?cat=soiree#activites", "soiree"]],
   },
@@ -124,7 +126,7 @@ T = {
     stories: [["Restaurants", "restaurants.html", "restaurant"], ["Bakeries", "restaurants.html?cat=boulangerie#restaurants", "boulangerie"],
               ["Cafés", "restaurants.html?cat=cafe#restaurants", "cafe"], ["Hotels", "hotels.html", "hotel"],
               ["Museums", "a-visiter.html?cat=musee#lieux", "musee"], ["Walks", "activites.html?cat=balade#activites", "balade"], ["Cruises", "activites.html?cat=croisiere#activites", "croisiere"],
-              ["Nightlife", "activites.html?cat=soiree#activites", "soiree"], ["Fairs", "salons.html", "salon"]],
+              ["Nightlife", "activites.html?cat=soiree#activites", "soiree"], ["Shows", "activites.html?cat=spectacle#activites", "spectacle"], ["Fairs", "salons.html", "salon"]],
     envies: [["A brunch", "restaurants.html?cat=cafe#restaurants", "brach"], ["A croissant", "restaurants.html?cat=boulangerie#restaurants", "stohrer"],
              ["Paris from above", "a-visiter.html?cat=panorama#lieux", "trocadero"], ["A night out", "activites.html?cat=soiree#activites", "soiree"]],
   },
@@ -141,7 +143,7 @@ T = {
     stories: [["مطاعم", "restaurants.html", "restaurant"], ["مخابز", "restaurants.html?cat=boulangerie#restaurants", "boulangerie"],
               ["مقاهٍ", "restaurants.html?cat=cafe#restaurants", "cafe"], ["فنادق", "hotels.html", "hotel"],
               ["متاحف", "a-visiter.html?cat=musee#lieux", "musee"], ["نزهات", "activites.html?cat=balade#activites", "balade"], ["رحلات نهرية", "activites.html?cat=croisiere#activites", "croisiere"],
-              ["السهر", "activites.html?cat=soiree#activites", "soiree"], ["معارض", "salons.html", "salon"]],
+              ["السهر", "activites.html?cat=soiree#activites", "soiree"], ["عروض", "activites.html?cat=spectacle#activites", "spectacle"], ["معارض", "salons.html", "salon"]],
     envies: [["برانش", "restaurants.html?cat=cafe#restaurants", "brach"], ["كرواسون", "restaurants.html?cat=boulangerie#restaurants", "stohrer"],
              ["باريس من الأعلى", "a-visiter.html?cat=panorama#lieux", "trocadero"], ["سهرة", "activites.html?cat=soiree#activites", "soiree"]],
   },

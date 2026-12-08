@@ -8,12 +8,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/style.css?v=19">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20">
   <link rel="icon" href="../assets/img/logo-mark.svg" type="image/svg+xml">
   <link rel="alternate" hreflang="fr" href="../activites.html">
   <link rel="alternate" hreflang="en" href="activites.html">
   <link rel="alternate" hreflang="ar" href="../ar/activites.html">
-  <link rel="stylesheet" href="../assets/css/stories.css?v=19">
+  <link rel="stylesheet" href="../assets/css/stories.css?v=20">
 </head>
 <body>
 
@@ -87,6 +87,7 @@
             <option value="gourmand">Food</option>
             <option value="soiree">Nights out</option>
             <option value="croisiere">Cruises</option>
+            <option value="spectacle">Shows</option>
           </select>
         </div>
         <div class="field">
@@ -143,6 +144,7 @@
           <button class="tab" data-cat="gourmand" aria-pressed="false">Food</button>
           <button class="tab" data-cat="soiree" aria-pressed="false">Nights out</button>
           <button class="tab" data-cat="croisiere" aria-pressed="false">Cruises</button>
+          <button class="tab" data-cat="spectacle" aria-pressed="false">Shows</button>
         </div>
 
         <div class="places" id="places">
@@ -699,6 +701,106 @@
             </div>
           </div>
         </article>
+
+          <article class="place" data-key="moulin-rouge" data-place="moulin-rouge" data-cat="spectacle" data-quartier="Pigalle" data-budget="3">
+          <div class="place__media">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Moulin_Rouge%2C_Paris_April_2011.jpg/960px-Moulin_Rouge%2C_Paris_April_2011.jpg" alt="The Moulin Rouge lit up on boulevard de Clichy" loading="lazy">
+            <span class="pill pill--light">Cabaret</span>
+          </div>
+          <p class="bakery__credit">Photo : <a href="https://commons.wikimedia.org/wiki/File:Moulin_Rouge%2C_Paris_April_2011.jpg" target="_blank" rel="noopener">Christine Zenino, CC BY 2.0</a> · Wikimedia Commons</p>
+          <div class="place__body">
+            <span class="place__meta">18th arr. · Pigalle</span>
+            <h3><bdi>Moulin Rouge</bdi></h3>
+            <p class="place__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><bdi>82 boulevard de Clichy, 75018</bdi></p>
+            <p class="place__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M8 21l2-4M16 21l-2-4M9 13h.01M15 13h.01M5 9h14"/></svg><bdi>Metro 2 Blanche</bdi></p>
+            <p>The world's most famous cabaret, born in 1889 beneath its red windmill, home of the French cancan. Feathers, rhinestones and grand tableaux: show with champagne or dinner and show.</p>
+            <ul class="chips"><li>Since 1889</li><li>French cancan</li></ul>
+            <div class="place__foot">
+              <div class="place__price"><strong>€€€</strong><span>Over €60 / person</span></div>
+              <a href="https://www.moulinrouge.fr/" class="btn btn--dark btn--sm" target="_blank" rel="noopener">Info and booking</a>
+            </div>
+          </div>
+        </article>
+
+          <article class="place" data-key="crazy-horse" data-place="crazy-horse" data-cat="spectacle" data-quartier="Champs-Élysées" data-budget="3">
+          <div class="place__media">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/12_avenue_George-V%2C_Paris_8e.jpg/960px-12_avenue_George-V%2C_Paris_8e.jpg" alt="12 avenue George-V, home of the Crazy Horse" loading="lazy">
+            <span class="pill pill--light">Cabaret</span>
+          </div>
+          <p class="bakery__credit">Photo : <a href="https://commons.wikimedia.org/wiki/File:12_avenue_George-V%2C_Paris_8e.jpg" target="_blank" rel="noopener">Polymagou, CC BY-SA 4.0</a> · Wikimedia Commons</p>
+          <div class="place__body">
+            <span class="place__meta">8th arr. · Champs-Élysées</span>
+            <h3><bdi>Crazy Horse</bdi></h3>
+            <p class="place__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><bdi>12 avenue George-V, 75008</bdi></p>
+            <p class="place__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M8 21l2-4M16 21l-2-4M9 13h.01M15 13h.01M5 9h14"/></svg><bdi>Metro 9 Alma – Marceau · Metro 1 George V</bdi></p>
+            <p>Founded in 1951, the chic cabaret on avenue George-V turned the art of the nude into a show of light: dancers, projections and very graphic staging. An elegant, daring night out for adults.</p>
+            <ul class="chips"><li>Since 1951</li><li>Adults only</li></ul>
+            <div class="place__foot">
+              <div class="place__price"><strong>€€€</strong><span>Over €60 / person</span></div>
+              <a href="https://www.lecrazyhorseparis.com/" class="btn btn--dark btn--sm" target="_blank" rel="noopener">Info and booking</a>
+            </div>
+          </div>
+        </article>
+
+          <article class="place" data-key="paradis-latin" data-place="paradis-latin" data-cat="spectacle" data-quartier="Latin Quarter" data-budget="3">
+          <div class="place__media">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Paradis_Latin%2C_Paris_23_September_2016.jpg/960px-Paradis_Latin%2C_Paris_23_September_2016.jpg" alt="The front of the Paradis Latin" loading="lazy">
+            <span class="pill pill--light">Cabaret</span>
+          </div>
+          <p class="bakery__credit">Photo : <a href="https://commons.wikimedia.org/wiki/File:Paradis_Latin%2C_Paris_23_September_2016.jpg" target="_blank" rel="noopener">Guilhem Vellut, CC BY 2.0</a> · Wikimedia Commons</p>
+          <div class="place__body">
+            <span class="place__meta">5th arr. · Latin Quarter</span>
+            <h3><bdi>Paradis Latin</bdi></h3>
+            <p class="place__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><bdi>28 rue du Cardinal-Lemoine, 75005</bdi></p>
+            <p class="place__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M8 21l2-4M16 21l-2-4M9 13h.01M15 13h.01M5 9h14"/></svg><bdi>Metro 10 Cardinal Lemoine</bdi></p>
+            <p>The oldest cabaret in Paris, in the heart of the Latin Quarter. Its revue L'Oiseau Paradis, by Kamel Ouali, blends dance, song and acrobatics; Mon Premier Cabaret is made for children.</p>
+            <ul class="chips"><li>Revue by Kamel Ouali</li><li>Children's version</li><li>Christmas and New Year offers</li></ul>
+            <div class="place__foot">
+              <div class="place__price"><strong>€€€</strong><span>Over €60 / person</span></div>
+              <a href="https://www.paradislatin.com/" class="btn btn--dark btn--sm" target="_blank" rel="noopener">Info and booking</a>
+            </div>
+          </div>
+        </article>
+
+          <article class="place" data-key="madame-brasserie" data-place="madame-brasserie" data-cat="spectacle" data-quartier="Eiffel Tower" data-budget="3">
+          <div class="place__media">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/58_Tour_Eiffel_restaurant%2C_Paris_April_2011.jpg/960px-58_Tour_Eiffel_restaurant%2C_Paris_April_2011.jpg" alt="The restaurant on the Eiffel Tower's first floor (2011)" loading="lazy">
+            <span class="pill pill--light">Unusual restaurant</span>
+          </div>
+          <p class="bakery__credit">Photo : <a href="https://commons.wikimedia.org/wiki/File:58_Tour_Eiffel_restaurant%2C_Paris_April_2011.jpg" target="_blank" rel="noopener">Cristian Bortes, CC BY 2.0</a> · Wikimedia Commons</p>
+          <div class="place__body">
+            <span class="place__meta">7th arr. · Eiffel Tower</span>
+            <h3><bdi>Madame Brasserie</bdi></h3>
+            <p class="place__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><bdi>Eiffel Tower, 1st floor, avenue Gustave-Eiffel, 75007</bdi></p>
+            <p class="place__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M8 21l2-4M16 21l-2-4M9 13h.01M15 13h.01M5 9h14"/></svg><bdi>Metro 6 Bir-Hakeim · RER C Champ de Mars – Tour Eiffel</bdi></p>
+            <p>The brasserie on the Eiffel Tower's first floor, opened in 2022 with Michelin-starred chef Thierry Marx: seasonal cooking and views over the Seine. Your booking includes access to the first floor.</p>
+            <ul class="chips"><li>Thierry Marx</li><li>Inside the Eiffel Tower</li></ul>
+            <div class="place__foot">
+              <div class="place__price"><strong>€€€</strong><span>Over €60 / person</span></div>
+              <a href="https://parisjetaime.com/restaurant/madame-brasserie-p3334" class="btn btn--dark btn--sm" target="_blank" rel="noopener">Info and booking</a>
+            </div>
+          </div>
+        </article>
+
+          <article class="place" data-key="bus-toque" data-place="bus-toque" data-cat="spectacle" data-quartier="Champs-Élysées" data-budget="3">
+          <div class="place__media">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Arc_Triomphe.jpg/960px-Arc_Triomphe.jpg" alt="The Arc de Triomphe, on the Bus Toqué route" loading="lazy">
+            <span class="pill pill--light">Unusual restaurant</span>
+          </div>
+          <p class="bakery__credit">Photo : <a href="https://commons.wikimedia.org/wiki/File:Arc_Triomphe.jpg" target="_blank" rel="noopener">Benh Lieu Song, CC BY-SA 3.0</a> · Wikimedia Commons</p>
+          <div class="place__body">
+            <span class="place__meta">8th arr. · Champs-Élysées</span>
+            <h3><bdi>Bus Toqué</bdi></h3>
+            <p class="place__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><bdi>Departs from avenue des Champs-Élysées, 75008 (exact address on booking)</bdi></p>
+            <p class="place__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M8 21l2-4M16 21l-2-4M9 13h.01M15 13h.01M5 9h14"/></svg><bdi>Metro 1, 2 and 6 · RER A Charles de Gaulle – Étoile</bdi></p>
+            <p>A restaurant in a double-decker bus that tours the monuments during lunch or dinner. Two buses, two moods: the Haussmann-style Champs-Élysées and the Art Deco Saint-Germain 1920.</p>
+            <ul class="chips"><li>Champs-Élysées</li><li>Saint-Germain 1920</li></ul>
+            <div class="place__foot">
+              <div class="place__price"><strong>€€€</strong><span>Over €60 / person</span></div>
+              <a href="https://parisjetaime.com/restaurant/bus-toque-p3431" class="btn btn--dark btn--sm" target="_blank" rel="noopener">Info and booking</a>
+            </div>
+          </div>
+        </article>
         </div>
 
         <div class="empty" id="empty" hidden>
@@ -949,8 +1051,8 @@
     <a href="salons.html" data-tab="agenda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Agenda</a>
     <a href="favoris.html" data-tab="fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Favourites</a>
   </nav></div>
-  <script src="../assets/js/main.js?v=19"></script>
-  <script src="../assets/js/index-en.js?v=19"></script>
-  <script src="../assets/js/stories.js?v=19"></script>
+  <script src="../assets/js/main.js?v=20"></script>
+  <script src="../assets/js/index-en.js?v=20"></script>
+  <script src="../assets/js/stories.js?v=20"></script>
 </body>
 </html>

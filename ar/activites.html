@@ -8,12 +8,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/style.css?v=19">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20">
   <link rel="icon" href="../assets/img/logo-mark.svg" type="image/svg+xml">
   <link rel="alternate" hreflang="fr" href="../activites.html">
   <link rel="alternate" hreflang="en" href="../en/activites.html">
   <link rel="alternate" hreflang="ar" href="activites.html">
-  <link rel="stylesheet" href="../assets/css/stories.css?v=19">
+  <link rel="stylesheet" href="../assets/css/stories.css?v=20">
 </head>
 <body>
 
@@ -87,6 +87,7 @@
             <option value="gourmand">تذوّق</option>
             <option value="soiree">سهرات</option>
             <option value="croisiere">رحلات نهرية</option>
+            <option value="spectacle">عروض</option>
           </select>
         </div>
         <div class="field">
@@ -143,6 +144,7 @@
           <button class="tab" data-cat="gourmand" aria-pressed="false">تذوّق</button>
           <button class="tab" data-cat="soiree" aria-pressed="false">سهرات</button>
           <button class="tab" data-cat="croisiere" aria-pressed="false">رحلات نهرية</button>
+          <button class="tab" data-cat="spectacle" aria-pressed="false">عروض</button>
         </div>
 
         <div class="places" id="places">
@@ -699,6 +701,106 @@
             </div>
           </div>
         </article>
+
+          <article class="place" data-key="moulin-rouge" data-place="moulin-rouge" data-cat="spectacle" data-quartier="بيغال" data-budget="3">
+          <div class="place__media">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Moulin_Rouge%2C_Paris_April_2011.jpg/960px-Moulin_Rouge%2C_Paris_April_2011.jpg" alt="الطاحونة الحمراء مضاءة في جادة كليشي" loading="lazy">
+            <span class="pill pill--light">كاباريه</span>
+          </div>
+          <p class="bakery__credit">صورة : <a href="https://commons.wikimedia.org/wiki/File:Moulin_Rouge%2C_Paris_April_2011.jpg" target="_blank" rel="noopener">Christine Zenino, CC BY 2.0</a> · Wikimedia Commons</p>
+          <div class="place__body">
+            <span class="place__meta">الدائرة 18 · بيغال</span>
+            <h3><bdi>Moulin Rouge</bdi></h3>
+            <p class="place__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><bdi>82 جادة كليشي، 75018</bdi></p>
+            <p class="place__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M8 21l2-4M16 21l-2-4M9 13h.01M15 13h.01M5 9h14"/></svg><bdi>المترو 2 محطة بلانش</bdi></p>
+            <p>أشهر كاباريه في العالم، وُلد عام 1889 تحت طاحونته الحمراء، وهو مهد رقصة الكانكان الفرنسية. ريش وبريق ولوحات كبرى: عرض مع الشمبانيا أو عشاء مع العرض.</p>
+            <ul class="chips"><li>منذ 1889</li><li>الكانكان الفرنسي</li></ul>
+            <div class="place__foot">
+              <div class="place__price"><strong>€€€</strong><span>أكثر من 60 € / للشخص</span></div>
+              <a href="https://www.moulinrouge.fr/" class="btn btn--dark btn--sm" target="_blank" rel="noopener">معلومات وحجز</a>
+            </div>
+          </div>
+        </article>
+
+          <article class="place" data-key="crazy-horse" data-place="crazy-horse" data-cat="spectacle" data-quartier="الشانزليزيه" data-budget="3">
+          <div class="place__media">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/12_avenue_George-V%2C_Paris_8e.jpg/960px-12_avenue_George-V%2C_Paris_8e.jpg" alt="12 جادة جورج الخامس، عنوان كريزي هورس" loading="lazy">
+            <span class="pill pill--light">كاباريه</span>
+          </div>
+          <p class="bakery__credit">صورة : <a href="https://commons.wikimedia.org/wiki/File:12_avenue_George-V%2C_Paris_8e.jpg" target="_blank" rel="noopener">Polymagou, CC BY-SA 4.0</a> · Wikimedia Commons</p>
+          <div class="place__body">
+            <span class="place__meta">الدائرة 8 · الشانزليزيه</span>
+            <h3><bdi>Crazy Horse</bdi></h3>
+            <p class="place__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><bdi>12 جادة جورج الخامس، 75008</bdi></p>
+            <p class="place__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M8 21l2-4M16 21l-2-4M9 13h.01M15 13h.01M5 9h14"/></svg><bdi>المترو 9 ألما – مارسو · المترو 1 جورج الخامس</bdi></p>
+            <p>تأسّس عام 1951، وحوّل هذا الكاباريه الأنيق في جادة جورج الخامس فنّ الجسد إلى عرض من الضوء: راقصات وإسقاطات ضوئية وإخراج فنّي جريء. سهرة أنيقة للبالغين.</p>
+            <ul class="chips"><li>منذ 1951</li><li>للبالغين</li></ul>
+            <div class="place__foot">
+              <div class="place__price"><strong>€€€</strong><span>أكثر من 60 € / للشخص</span></div>
+              <a href="https://www.lecrazyhorseparis.com/" class="btn btn--dark btn--sm" target="_blank" rel="noopener">معلومات وحجز</a>
+            </div>
+          </div>
+        </article>
+
+          <article class="place" data-key="paradis-latin" data-place="paradis-latin" data-cat="spectacle" data-quartier="الحي اللاتيني" data-budget="3">
+          <div class="place__media">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Paradis_Latin%2C_Paris_23_September_2016.jpg/960px-Paradis_Latin%2C_Paris_23_September_2016.jpg" alt="واجهة بارادي لاتان" loading="lazy">
+            <span class="pill pill--light">كاباريه</span>
+          </div>
+          <p class="bakery__credit">صورة : <a href="https://commons.wikimedia.org/wiki/File:Paradis_Latin%2C_Paris_23_September_2016.jpg" target="_blank" rel="noopener">Guilhem Vellut, CC BY 2.0</a> · Wikimedia Commons</p>
+          <div class="place__body">
+            <span class="place__meta">الدائرة 5 · الحي اللاتيني</span>
+            <h3><bdi>Paradis Latin</bdi></h3>
+            <p class="place__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><bdi>28 شارع الكاردينال لوموان، 75005</bdi></p>
+            <p class="place__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M8 21l2-4M16 21l-2-4M9 13h.01M15 13h.01M5 9h14"/></svg><bdi>المترو 10 محطة كاردينال لوموان</bdi></p>
+            <p>أقدم كاباريه في باريس، في قلب الحي اللاتيني. عرضه «لوازو بارادي» من إخراج كمال والي يمزج الرقص والغناء والألعاب البهلوانية، و«كاباريهي الأول» مخصّص للأطفال.</p>
+            <ul class="chips"><li>عرض كمال والي</li><li>نسخة للأطفال</li><li>عروض الميلاد ورأس السنة</li></ul>
+            <div class="place__foot">
+              <div class="place__price"><strong>€€€</strong><span>أكثر من 60 € / للشخص</span></div>
+              <a href="https://www.paradislatin.com/" class="btn btn--dark btn--sm" target="_blank" rel="noopener">معلومات وحجز</a>
+            </div>
+          </div>
+        </article>
+
+          <article class="place" data-key="madame-brasserie" data-place="madame-brasserie" data-cat="spectacle" data-quartier="برج إيفل" data-budget="3">
+          <div class="place__media">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/58_Tour_Eiffel_restaurant%2C_Paris_April_2011.jpg/960px-58_Tour_Eiffel_restaurant%2C_Paris_April_2011.jpg" alt="مطعم الطابق الأول في برج إيفل (2011)" loading="lazy">
+            <span class="pill pill--light">مطعم غير مألوف</span>
+          </div>
+          <p class="bakery__credit">صورة : <a href="https://commons.wikimedia.org/wiki/File:58_Tour_Eiffel_restaurant%2C_Paris_April_2011.jpg" target="_blank" rel="noopener">Cristian Bortes, CC BY 2.0</a> · Wikimedia Commons</p>
+          <div class="place__body">
+            <span class="place__meta">الدائرة 7 · برج إيفل</span>
+            <h3><bdi>Madame Brasserie</bdi></h3>
+            <p class="place__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><bdi>برج إيفل، الطابق الأول، جادة غوستاف إيفل، 75007</bdi></p>
+            <p class="place__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M8 21l2-4M16 21l-2-4M9 13h.01M15 13h.01M5 9h14"/></svg><bdi>المترو 6 بير حكيم · القطار RER C شان دو مارس – برج إيفل</bdi></p>
+            <p>مطعم الطابق الأول في برج إيفل، افتُتح عام 2022 مع الطاهي الحائز على نجمة ميشلان تييري ماركس: مطبخ موسمي وإطلالة على السين. الحجز يشمل الصعود إلى الطابق الأول.</p>
+            <ul class="chips"><li>تييري ماركس</li><li>داخل برج إيفل</li></ul>
+            <div class="place__foot">
+              <div class="place__price"><strong>€€€</strong><span>أكثر من 60 € / للشخص</span></div>
+              <a href="https://parisjetaime.com/restaurant/madame-brasserie-p3334" class="btn btn--dark btn--sm" target="_blank" rel="noopener">معلومات وحجز</a>
+            </div>
+          </div>
+        </article>
+
+          <article class="place" data-key="bus-toque" data-place="bus-toque" data-cat="spectacle" data-quartier="الشانزليزيه" data-budget="3">
+          <div class="place__media">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Arc_Triomphe.jpg/960px-Arc_Triomphe.jpg" alt="قوس النصر على مسار باص توكيه" loading="lazy">
+            <span class="pill pill--light">مطعم غير مألوف</span>
+          </div>
+          <p class="bakery__credit">صورة : <a href="https://commons.wikimedia.org/wiki/File:Arc_Triomphe.jpg" target="_blank" rel="noopener">Benh Lieu Song, CC BY-SA 3.0</a> · Wikimedia Commons</p>
+          <div class="place__body">
+            <span class="place__meta">الدائرة 8 · الشانزليزيه</span>
+            <h3><bdi>Bus Toqué</bdi></h3>
+            <p class="place__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><bdi>الانطلاق من جادة الشانزليزيه، 75008 (العنوان الدقيق في الحجز)</bdi></p>
+            <p class="place__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M8 21l2-4M16 21l-2-4M9 13h.01M15 13h.01M5 9h14"/></svg><bdi>المترو 1 و2 و6 · القطار RER A محطة شارل ديغول – إتوال</bdi></p>
+            <p>مطعم داخل حافلة بطابقين تجول بين المعالم أثناء الغداء أو العشاء. حافلتان وأجواء مختلفة: «الشانزليزيه» بطابع هوسماني، و«سان جيرمان 1920» بطابع آرت ديكو.</p>
+            <ul class="chips"><li>الشانزليزيه</li><li>سان جيرمان 1920</li></ul>
+            <div class="place__foot">
+              <div class="place__price"><strong>€€€</strong><span>أكثر من 60 € / للشخص</span></div>
+              <a href="https://parisjetaime.com/restaurant/bus-toque-p3431" class="btn btn--dark btn--sm" target="_blank" rel="noopener">معلومات وحجز</a>
+            </div>
+          </div>
+        </article>
         </div>
 
         <div class="empty" id="empty" hidden>
@@ -949,8 +1051,8 @@
     <a href="salons.html" data-tab="agenda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>المواعيد</a>
     <a href="favoris.html" data-tab="fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>المفضلة</a>
   </nav></div>
-  <script src="../assets/js/main.js?v=19"></script>
-  <script src="../assets/js/index-ar.js?v=19"></script>
-  <script src="../assets/js/stories.js?v=19"></script>
+  <script src="../assets/js/main.js?v=20"></script>
+  <script src="../assets/js/index-ar.js?v=20"></script>
+  <script src="../assets/js/stories.js?v=20"></script>
 </body>
 </html>
