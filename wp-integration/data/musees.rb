@@ -162,7 +162,7 @@ PLACES = [
     ["La galerie des moulages de la Cité de l'architecture", "The cast gallery of the Cité de l'Architecture", "رواق النسخ في مدينة العمارة"]]],
 
   ["sainte-chapelle-et-conciergerie", "monument", MONUMENT, ["La Sainte-Chapelle et la Conciergerie", "Sainte-Chapelle and Conciergerie", "لا سانت شابيل والكونسييرجري"],
-   ["1<sup>er</sup> arr.", "1st arr.", "الدائرة 1"], ["Île de la Cité", "Île de la Cité", "جزيرة لا سيتي"],
+   ["1<sup>er</sup> arr.", "1st arr.", "الدائرة 1"], ["Île de la Cité", "Île de la Cité", "جزيرة لا سيتيه"],
    "10 boulevard du Palais, 75001",
    ["Métro 4 Cité", "Metro 4 Cité", "المترو 4 محطة سيتي"],
    ["Bâtie au XIIIᵉ siècle par Saint Louis, la Sainte-Chapelle est presque entièrement faite de vitraux : par beau temps, la chapelle haute devient un écrin de lumière. Juste à côté, la Conciergerie, où fut emprisonnée Marie-Antoinette.",

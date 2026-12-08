@@ -8,12 +8,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=17">
+  <link rel="stylesheet" href="assets/css/style.css?v=18">
   <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
   <link rel="alternate" hreflang="fr" href="activites.html">
   <link rel="alternate" hreflang="en" href="en/activites.html">
   <link rel="alternate" hreflang="ar" href="ar/activites.html">
-  <link rel="stylesheet" href="assets/css/stories.css?v=17">
+  <link rel="stylesheet" href="assets/css/stories.css?v=18">
 </head>
 <body>
 
@@ -86,6 +86,7 @@
             <option value="balade">Balades</option>
             <option value="gourmand">Gourmand</option>
             <option value="soiree">Soirées</option>
+            <option value="croisiere">Croisières</option>
           </select>
         </div>
         <div class="field">
@@ -141,6 +142,7 @@
           <button class="tab" data-cat="balade" aria-pressed="false">Balades</button>
           <button class="tab" data-cat="gourmand" aria-pressed="false">Gourmand</button>
           <button class="tab" data-cat="soiree" aria-pressed="false">Soirées</button>
+          <button class="tab" data-cat="croisiere" aria-pressed="false">Croisières</button>
         </div>
 
         <div class="places" id="places">
@@ -282,6 +284,145 @@
               </div>
             </div>
           </article>
+
+          <article class="place" data-key="bateaux-mouches" data-place="bateaux-mouches" data-cat="croisiere" data-quartier="Champs-Élysées" data-budget="1">
+          <div class="place__media">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Bateaux_Mouches_Paris_2011.jpg/960px-Bateaux_Mouches_Paris_2011.jpg" alt="Un bateau-mouche sur la Seine" loading="lazy">
+            <span class="pill pill--light">Croisière commentée</span>
+          </div>
+          <p class="bakery__credit">Photo : <a href="https://commons.wikimedia.org/wiki/File:Bateaux_Mouches_Paris_2011.jpg" target="_blank" rel="noopener">Daniel Stockman, CC BY-SA 2.0</a> · Wikimedia Commons</p>
+          <div class="place__body">
+            <span class="place__meta">8<sup>e</sup> arr. · Champs-Élysées</span>
+            <h3><bdi>Bateaux Mouches</bdi></h3>
+            <p class="place__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><bdi>Port de la Conférence, pont de l'Alma, 75008</bdi></p>
+                <p class="place__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M8 21l2-4M16 21l-2-4M9 13h.01M15 13h.01M5 9h14"/></svg><bdi>Métro 9 Alma – Marceau</bdi></p>
+            <p>La compagnie qui a donné son nom aux bateaux-mouches, sur la Seine depuis 1949. Une boucle commentée d'environ 1 h 10 devant la tour Eiffel, le Louvre et Notre-Dame, et des déjeuners et dîners à bord.</p>
+            <ul class="chips"><li>Depuis 1949</li><li>1 h 10</li><li>Offres Noël et Nouvel An</li></ul>
+            <div class="place__foot">
+              <div class="place__price"><strong>€</strong><span>Moins de 25 € la balade</span></div>
+              <a href="https://www.bateaux-mouches.fr/" class="btn btn--dark btn--sm" target="_blank" rel="noopener">Infos et réservation</a>
+            </div>
+          </div>
+        </article>
+
+          <article class="place" data-key="bateaux-parisiens" data-place="bateaux-parisiens" data-cat="croisiere" data-quartier="Tour Eiffel" data-budget="1">
+          <div class="place__media">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Paris_75007_Port_de_La_Bourdonnais_Bateaux_Parisiens_20161101_%2802%29.jpg/960px-Paris_75007_Port_de_La_Bourdonnais_Bateaux_Parisiens_20161101_%2802%29.jpg" alt="Les Bateaux Parisiens au port de la Bourdonnais" loading="lazy">
+            <span class="pill pill--light">Croisière commentée</span>
+          </div>
+          <p class="bakery__credit">Photo : <a href="https://commons.wikimedia.org/wiki/File:Paris_75007_Port_de_La_Bourdonnais_Bateaux_Parisiens_20161101_%2802%29.jpg" target="_blank" rel="noopener">Guilhem Vellut, CC BY 2.0</a> · Wikimedia Commons</p>
+          <div class="place__body">
+            <span class="place__meta">7<sup>e</sup> arr. · Tour Eiffel</span>
+            <h3><bdi>Bateaux Parisiens</bdi></h3>
+            <p class="place__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><bdi>Port de la Bourdonnais, au pied de la tour Eiffel, 75007</bdi></p>
+                <p class="place__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M8 21l2-4M16 21l-2-4M9 13h.01M15 13h.01M5 9h14"/></svg><bdi>RER C Champ de Mars – Tour Eiffel · Métro 6 Bir-Hakeim</bdi></p>
+            <p>On embarque au pied de la tour Eiffel pour une croisière commentée d'environ une heure. Le soir, les dîners-croisières avec vue sur les monuments illuminés sont un classique des grandes occasions.</p>
+            <ul class="chips"><li>Départ tour Eiffel</li><li>Dîners-croisières</li><li>Offres Noël et Nouvel An</li></ul>
+            <div class="place__foot">
+              <div class="place__price"><strong>€</strong><span>Moins de 25 € la balade</span></div>
+              <a href="https://www.bateauxparisiens.com/" class="btn btn--dark btn--sm" target="_blank" rel="noopener">Infos et réservation</a>
+            </div>
+          </div>
+        </article>
+
+          <article class="place" data-key="vedettes-de-paris" data-place="vedettes-de-paris" data-cat="croisiere" data-quartier="Tour Eiffel" data-budget="1">
+          <div class="place__media">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Vedettes_de_Paris%2C_10_September_2016.jpg/960px-Vedettes_de_Paris%2C_10_September_2016.jpg" alt="Un bateau des Vedettes de Paris sur la Seine" loading="lazy">
+            <span class="pill pill--light">Croisière commentée</span>
+          </div>
+          <p class="bakery__credit">Photo : <a href="https://commons.wikimedia.org/wiki/File:Vedettes_de_Paris%2C_10_September_2016.jpg" target="_blank" rel="noopener">Guilhem Vellut, CC BY 2.0</a> · Wikimedia Commons</p>
+          <div class="place__body">
+            <span class="place__meta">7<sup>e</sup> arr. · Tour Eiffel</span>
+            <h3><bdi>Vedettes de Paris</bdi></h3>
+            <p class="place__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><bdi>Port de Suffren, au pied de la tour Eiffel, 75007</bdi></p>
+                <p class="place__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M8 21l2-4M16 21l-2-4M9 13h.01M15 13h.01M5 9h14"/></svg><bdi>Métro 6 Bir-Hakeim</bdi></p>
+            <p>Des bateaux plus petits et plus intimes, au départ du port de Suffren. Croisière commentée d'une heure, et des formules avec une coupe de champagne ou un goûter à bord.</p>
+            <ul class="chips"><li>Petits bateaux</li><li>1 h</li></ul>
+            <div class="place__foot">
+              <div class="place__price"><strong>€</strong><span>Moins de 25 € la balade</span></div>
+              <a href="https://www.vedettesdeparis.fr/" class="btn btn--dark btn--sm" target="_blank" rel="noopener">Infos et réservation</a>
+            </div>
+          </div>
+        </article>
+
+          <article class="place" data-key="batobus" data-place="batobus" data-cat="croisiere" data-quartier="Tout Paris" data-budget="1">
+          <div class="place__media">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Batobus_on_the_Seine.jpg/960px-Batobus_on_the_Seine.jpg" alt="Un Batobus sur la Seine" loading="lazy">
+            <span class="pill pill--light">Bateau-navette</span>
+          </div>
+          <p class="bakery__credit">Photo : <a href="https://commons.wikimedia.org/wiki/File:Batobus_on_the_Seine.jpg" target="_blank" rel="noopener">DiscoA340, CC BY-SA 4.0</a> · Wikimedia Commons</p>
+          <div class="place__body">
+            <span class="place__meta">Tout Paris · Bords de Seine</span>
+            <h3><bdi>Batobus</bdi></h3>
+            <p class="place__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><bdi>Escales tour Eiffel, musée d'Orsay, Saint-Germain-des-Prés, Notre-Dame, Jardin des Plantes, Hôtel de Ville, Louvre, Champs-Élysées</bdi></p>
+            <p>La navette fluviale à arrêts libres : avec un pass d'un ou deux jours, on monte et on descend à chaque escale, au rythme des visites. Pratique pour relier les grands musées sans prendre le métro.</p>
+            <ul class="chips"><li>Pass 1 ou 2 jours</li><li>Arrêts libres</li></ul>
+            <div class="place__foot">
+              <div class="place__price"><strong>€</strong><span>Moins de 25 € le pass 1 jour</span></div>
+              <a href="https://www.batobus.com/" class="btn btn--dark btn--sm" target="_blank" rel="noopener">Infos et réservation</a>
+            </div>
+          </div>
+        </article>
+
+          <article class="place" data-key="paris-seine-maxims" data-place="paris-seine-maxims" data-cat="croisiere" data-quartier="Saint-Germain-des-Prés" data-budget="3">
+          <div class="place__media">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/View_of_the_Seine_River_from_a_boat_with_a_reflexion_of_the_Eiffel_Tower_at_night.jpg/960px-View_of_the_Seine_River_from_a_boat_with_a_reflexion_of_the_Eiffel_Tower_at_night.jpg" alt="La Seine de nuit vue d'un bateau" loading="lazy">
+            <span class="pill pill--light">Dîner-croisière</span>
+          </div>
+          <p class="bakery__credit">Photo : <a href="https://commons.wikimedia.org/wiki/File:View_of_the_Seine_River_from_a_boat_with_a_reflexion_of_the_Eiffel_Tower_at_night.jpg" target="_blank" rel="noopener">Corinne Potet, CC BY 3.0</a> · Wikimedia Commons</p>
+          <div class="place__body">
+            <span class="place__meta">7<sup>e</sup> arr. · Saint-Germain-des-Prés</span>
+            <h3><bdi>Paris Seine · Maxim's</bdi></h3>
+            <p class="place__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><bdi>Port de Solférino, au pied du musée d'Orsay, 75007</bdi></p>
+                <p class="place__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M8 21l2-4M16 21l-2-4M9 13h.01M15 13h.01M5 9h14"/></svg><bdi>RER C Musée d'Orsay · Métro 12 Solférino</bdi></p>
+            <p>Des dîners-croisières en deux services chaque soir au départ du port de Solférino. La formule Maxim's, inspirée du célèbre restaurant de la rue Royale, sert un menu avec champagne au son d'un piano et d'une voix jazzy.</p>
+            <ul class="chips"><li>Maxim's</li><li>Musique live</li><li>Offres Noël et Nouvel An</li></ul>
+            <div class="place__foot">
+              <div class="place__price"><strong>€€€</strong><span>Plus de 60 € / pers.</span></div>
+              <a href="https://www.parisseine.com/" class="btn btn--dark btn--sm" target="_blank" rel="noopener">Infos et réservation</a>
+            </div>
+          </div>
+        </article>
+
+          <article class="place" data-key="ducasse-sur-seine" data-place="ducasse-sur-seine" data-cat="croisiere" data-quartier="Trocadéro" data-budget="3">
+          <div class="place__media">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/View_up_the_Seine_from_Pont_d%27I%C3%A9na%2C_Paris%2C_2016.jpg/960px-View_up_the_Seine_from_Pont_d%27I%C3%A9na%2C_Paris%2C_2016.jpg" alt="La Seine vue du pont d'Iéna, à côté du port Debilly" loading="lazy">
+            <span class="pill pill--light">Dîner-croisière</span>
+          </div>
+          <p class="bakery__credit">Photo : <a href="https://commons.wikimedia.org/wiki/File:View_up_the_Seine_from_Pont_d%27I%C3%A9na%2C_Paris%2C_2016.jpg" target="_blank" rel="noopener">DimiTalen, CC0</a> · Wikimedia Commons</p>
+          <div class="place__body">
+            <span class="place__meta">16<sup>e</sup> arr. · Trocadéro</span>
+            <h3><bdi>Ducasse sur Seine</bdi></h3>
+            <p class="place__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><bdi>Port Debilly, près du pont d'Iéna, 75116</bdi></p>
+                <p class="place__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M8 21l2-4M16 21l-2-4M9 13h.01M15 13h.01M5 9h14"/></svg><bdi>Métro 6 et 9 Trocadéro · Métro 6 Passy</bdi></p>
+            <p>Le bateau-restaurant d'Alain Ducasse, 100 % électrique, glisse en silence face à la tour Eiffel depuis 2018. Déjeuners et dîners gastronomiques préparés à bord : la croisière des grandes occasions.</p>
+            <ul class="chips"><li>Bateau électrique</li><li>Gastronomique</li></ul>
+            <div class="place__foot">
+              <div class="place__price"><strong>€€€</strong><span>Plus de 60 € / pers.</span></div>
+              <a href="https://www.ducasse-seine.com/" class="btn btn--dark btn--sm" target="_blank" rel="noopener">Infos et réservation</a>
+            </div>
+          </div>
+        </article>
+
+          <article class="place" data-key="diamant-bleu-trattoria-en-seine" data-place="diamant-bleu-trattoria-en-seine" data-cat="croisiere" data-quartier="Passy" data-budget="3">
+          <div class="place__media">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Le_port_de_Passy_depuis_l%27%C3%AEle_aux_Cygnes_-_A40355.jpg/960px-Le_port_de_Passy_depuis_l%27%C3%AEle_aux_Cygnes_-_A40355.jpg" alt="Le port de Passy vu de l'île aux Cygnes" loading="lazy">
+            <span class="pill pill--light">Dîner-croisière</span>
+          </div>
+          <p class="bakery__credit">Photo : <a href="https://commons.wikimedia.org/wiki/File:Le_port_de_Passy_depuis_l%27%C3%AEle_aux_Cygnes_-_A40355.jpg" target="_blank" rel="noopener">Chevalier Georges, CC BY-SA 4.0</a> · Wikimedia Commons</p>
+          <div class="place__body">
+            <span class="place__meta">16<sup>e</sup> arr. · Passy</span>
+            <h3><bdi>Le Diamant Bleu · Trattoria en Seine</bdi></h3>
+            <p class="place__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><bdi>Port de Passy, 75016 (2 rue du Ranelagh ; vérifiez le quai sur votre billet)</bdi></p>
+                <p class="place__line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M8 21l2-4M16 21l-2-4M9 13h.01M15 13h.01M5 9h14"/></svg><bdi>RER C Avenue du Président Kennedy</bdi></p>
+            <p>Deux ambiances au port de Passy : le Diamant Bleu, dîner-croisière gourmand avec musique et piste de danse, et Trattoria en Seine à bord du Théo, un menu italien (antipasti, pâtes, tiramisu) au déjeuner ou au dîner.</p>
+            <ul class="chips"><li>Piste de danse</li><li>Cuisine italienne</li><li>Offres Noël et Nouvel An</li></ul>
+            <div class="place__foot">
+              <div class="place__price"><strong>€€€</strong><span>Plus de 60 € / pers.</span></div>
+              <a href="https://parisjetaime.com/restaurant/le-diamant-bleu-la-croisiere-gourmande-p3433" class="btn btn--dark btn--sm" target="_blank" rel="noopener">Infos et réservation</a>
+            </div>
+          </div>
+        </article>
         </div>
 
         <div class="empty" id="empty" hidden>
@@ -532,8 +673,8 @@
     <a href="salons.html" data-tab="agenda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Agenda</a>
     <a href="favoris.html" data-tab="fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Favoris</a>
   </nav></div>
-  <script src="assets/js/main.js?v=17"></script>
-  <script src="assets/js/index-fr.js?v=17"></script>
-  <script src="assets/js/stories.js?v=17"></script>
+  <script src="assets/js/main.js?v=18"></script>
+  <script src="assets/js/index-fr.js?v=18"></script>
+  <script src="assets/js/stories.js?v=18"></script>
 </body>
 </html>

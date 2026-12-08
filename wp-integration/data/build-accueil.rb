@@ -13,7 +13,7 @@ require "json"
 DIRS = { "" => :fr, "en/" => :en, "ar/" => :ar }
 PAGES = %w[restaurants hotels activites a-visiter]
 OTHER_PAGES = %w[restaurants hotels activites a-visiter reserver salons]
-VERSION = "17"
+VERSION = "18"
 
 def strip(h) = h.to_s.gsub(/<[^>]+>/, "").gsub("&amp;", "&").gsub(/\s+/, " ").strip
 def esc(s) = s.to_s.gsub("&", "&amp;").gsub("<", "&lt;").gsub(">", "&gt;").gsub('"', "&quot;")
@@ -102,7 +102,7 @@ T = {
     nav: "Navigation de l'application", lang: "Langue",
     stories: [["Restos", "restaurants.html", "restaurant"], ["Boulangeries", "restaurants.html?cat=boulangerie#restaurants", "boulangerie"],
               ["Cafés", "restaurants.html?cat=cafe#restaurants", "cafe"], ["Hôtels", "hotels.html", "hotel"],
-              ["Musées", "a-visiter.html?cat=musee#lieux", "musee"], ["Balades", "activites.html?cat=balade#activites", "balade"],
+              ["Musées", "a-visiter.html?cat=musee#lieux", "musee"], ["Balades", "activites.html?cat=balade#activites", "balade"], ["Croisières", "activites.html?cat=croisiere#activites", "croisiere"],
               ["La nuit", "activites.html?cat=soiree#activites", "soiree"], ["Salons", "salons.html", "salon"]],
     envies: [["Un brunch", "restaurants.html?cat=cafe#restaurants", "brach"], ["Un croissant", "restaurants.html?cat=boulangerie#restaurants", "stohrer"],
              ["Voir Paris d'en haut", "a-visiter.html?cat=panorama#lieux", "trocadero"], ["Une soirée", "activites.html?cat=soiree#activites", "soiree"]],
@@ -119,7 +119,7 @@ T = {
     nav: "App navigation", lang: "Language",
     stories: [["Restaurants", "restaurants.html", "restaurant"], ["Bakeries", "restaurants.html?cat=boulangerie#restaurants", "boulangerie"],
               ["Cafés", "restaurants.html?cat=cafe#restaurants", "cafe"], ["Hotels", "hotels.html", "hotel"],
-              ["Museums", "a-visiter.html?cat=musee#lieux", "musee"], ["Walks", "activites.html?cat=balade#activites", "balade"],
+              ["Museums", "a-visiter.html?cat=musee#lieux", "musee"], ["Walks", "activites.html?cat=balade#activites", "balade"], ["Cruises", "activites.html?cat=croisiere#activites", "croisiere"],
               ["Nightlife", "activites.html?cat=soiree#activites", "soiree"], ["Fairs", "salons.html", "salon"]],
     envies: [["A brunch", "restaurants.html?cat=cafe#restaurants", "brach"], ["A croissant", "restaurants.html?cat=boulangerie#restaurants", "stohrer"],
              ["Paris from above", "a-visiter.html?cat=panorama#lieux", "trocadero"], ["A night out", "activites.html?cat=soiree#activites", "soiree"]],
@@ -136,7 +136,7 @@ T = {
     nav: "تنقل التطبيق", lang: "اللغة",
     stories: [["مطاعم", "restaurants.html", "restaurant"], ["مخابز", "restaurants.html?cat=boulangerie#restaurants", "boulangerie"],
               ["مقاهٍ", "restaurants.html?cat=cafe#restaurants", "cafe"], ["فنادق", "hotels.html", "hotel"],
-              ["متاحف", "a-visiter.html?cat=musee#lieux", "musee"], ["نزهات", "activites.html?cat=balade#activites", "balade"],
+              ["متاحف", "a-visiter.html?cat=musee#lieux", "musee"], ["نزهات", "activites.html?cat=balade#activites", "balade"], ["رحلات نهرية", "activites.html?cat=croisiere#activites", "croisiere"],
               ["السهر", "activites.html?cat=soiree#activites", "soiree"], ["معارض", "salons.html", "salon"]],
     envies: [["برانش", "restaurants.html?cat=cafe#restaurants", "brach"], ["كرواسون", "restaurants.html?cat=boulangerie#restaurants", "stohrer"],
              ["باريس من الأعلى", "a-visiter.html?cat=panorama#lieux", "trocadero"], ["سهرة", "activites.html?cat=soiree#activites", "soiree"]],
