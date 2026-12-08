@@ -13,7 +13,7 @@ require "json"
 DIRS = { "" => :fr, "en/" => :en, "ar/" => :ar }
 PAGES = %w[restaurants hotels activites a-visiter]
 OTHER_PAGES = %w[restaurants hotels activites a-visiter reserver salons]
-VERSION = "27"
+VERSION = "29"
 
 def strip(h) = h.to_s.gsub(/<[^>]+>/, "").gsub("&amp;", "&").gsub(/\s+/, " ").strip
 def esc(s) = s.to_s.gsub("&", "&amp;").gsub("<", "&lt;").gsub(">", "&gt;").gsub('"', "&quot;")
@@ -109,7 +109,7 @@ T = {
     desc: "Le guide de Paris par ceux qui y vivent : restaurants, boulangeries, hôtels, sorties et adresses près de vous.",
     day: "Bonjour, on fait <em>quoi aujourd'hui ?</em>", night: "Bonsoir, on sort <em>où ce soir ?</em>",
     themes: "Thèmes", search: "Un resto, un quartier, une envie…", search_label: "Rechercher dans le guide",
-    picks: "Coups de cœur du jour", all: "Tout voir", hotels_h: "Où dormir à Paris ?", hotels_lead: "Nos hôtels testés, quartier par quartier.", hotels_all: "Tous les hôtels", map_label: "Carte de toutes nos adresses", envies_h: "Envie de…",
+    picks: "En ce moment à Paris", all: "Tout voir", agenda_all: "Tout l'agenda", hotels_h: "Où dormir à Paris ?", hotels_lead: "Nos hôtels testés, quartier par quartier.", hotels_all: "Tous les hôtels", map_label: "Carte de toutes nos adresses", envies_h: "Envie de…",
     near: "Près de vous", near_default: "Le Marais", around: "Autour de moi", map: "Carte",
     tab_home: "Accueil", tab_explore: "Explorer", tab_agenda: "Agenda", tab_fav: "Favoris",
     fav_h1: "Mes <em>favoris</em>", fav_lead: "Les adresses que vous avez aimées, gardées sur cet appareil.",
@@ -126,7 +126,7 @@ T = {
     desc: "The Paris guide by people who live there: restaurants, bakeries, hotels, outings and places near you.",
     day: "Good morning, what shall we <em>do today?</em>", night: "Good evening, where shall we <em>go tonight?</em>",
     themes: "Themes", search: "A restaurant, a neighbourhood, a craving…", search_label: "Search the guide",
-    picks: "Today's favourites", all: "See all", hotels_h: "Where to stay in Paris?", hotels_lead: "Our tried-and-tested hotels, area by area.", hotels_all: "All hotels", map_label: "Map of all our places", envies_h: "In the mood for…",
+    picks: "Happening in Paris", all: "See all", agenda_all: "Full agenda", hotels_h: "Where to stay in Paris?", hotels_lead: "Our tried-and-tested hotels, area by area.", hotels_all: "All hotels", map_label: "Map of all our places", envies_h: "In the mood for…",
     near: "Near you", near_default: "Le Marais", around: "Around me", map: "Map",
     tab_home: "Home", tab_explore: "Explore", tab_agenda: "Agenda", tab_fav: "Favourites",
     fav_h1: "My <em>favourites</em>", fav_lead: "The places you liked, saved on this device.",
@@ -143,7 +143,7 @@ T = {
     desc: "دليل باريس من سكانها: مطاعم ومخابز وفنادق ونزهات وعناوين بالقرب منك.",
     day: "صباح الخير، <em>ماذا نفعل اليوم؟</em>", night: "مساء الخير، <em>أين نخرج الليلة؟</em>",
     themes: "مواضيع", search: "مطعم، حيّ، رغبة…", search_label: "ابحث في الدليل",
-    picks: "مختارات اليوم", all: "عرض الكل", hotels_h: "أين تقيم في باريس؟", hotels_lead: "فنادق جرّبناها، حيّاً بحيّ.", hotels_all: "كل الفنادق", map_label: "خريطة كل عناويننا", envies_h: "رغبة في…",
+    picks: "يحدث الآن في باريس", all: "عرض الكل", agenda_all: "كل المواعيد", hotels_h: "أين تقيم في باريس؟", hotels_lead: "فنادق جرّبناها، حيّاً بحيّ.", hotels_all: "كل الفنادق", map_label: "خريطة كل عناويننا", envies_h: "رغبة في…",
     near: "بالقرب منك", near_default: "لو ماريه", around: "حولي", map: "الخريطة",
     tab_home: "الرئيسية", tab_explore: "استكشف", tab_agenda: "المواعيد", tab_fav: "المفضلة",
     fav_h1: "<em>مفضلاتي</em>", fav_lead: "العناوين التي أعجبتك، محفوظة على هذا الجهاز.",
@@ -253,7 +253,7 @@ DIRS.each do |dir, lang|
           </form>
           <div class="mc-near mc-results" id="mc-results" aria-live="polite" hidden></div>
 
-          <div class="mc-h"><h2>#{t[:picks]}</h2><a href="a-visiter.html">#{t[:all]}</a></div>
+          <div class="mc-h"><h2>#{t[:picks]}</h2><a href="salons.html">#{t[:agenda_all]}</a></div>
           <div class="hscroll mc-snap" id="mc-picks"></div>
 
           <div class="mc-h"><h2>#{t[:envies_h]}</h2></div>
@@ -287,6 +287,7 @@ DIRS.each do |dir, lang|
 
       <script src="assets/js/main.js?v=#{VERSION}"></script>
       <script src="#{t[:up]}assets/js/index-#{lang}.js?v=#{VERSION}"></script>
+      <script src="#{t[:up]}assets/js/agenda-#{lang}.js?v=#{VERSION}"></script>
       <script src="#{t[:up]}assets/js/stories.js?v=#{VERSION}"></script>
     </body>
     </html>

@@ -213,3 +213,10 @@ a:focus-visible, button:focus-visible { outline-color: var(--mc-coral); }
 .mc-legend button span { width: 12px; height: 12px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.12); }
 .mc-legend button[aria-pressed="false"] { opacity: .45; text-decoration: line-through; }
 @media (min-width: 1000px) { .mc-bigmap { height: 560px; } }
+
+/* En ce moment à Paris : cartes d'événements */
+.mc-event .mc-where { font-size: 12.5px; font-weight: 600; color: rgba(255,255,255,.78); }
+.mc-event .mc-where::before { content: "📍 "; }
+.mc-event .mc-credit { font-size: 10px; color: rgba(255,255,255,.6); }
+.mc-event.is-soon .mc-pill { background: rgba(232,69,127,.85); }
+.mc-event p:not(.mc-where) { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }

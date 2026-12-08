@@ -108,24 +108,43 @@
     greet.innerHTML = h >= 5 && h < 17 ? greet.dataset.day : greet.dataset.night;
   }
 
-  // Coups de cœur du jour : une sélection qui change chaque jour (même sélection pour tous ce jour-là)
+  // En ce moment à Paris : ce qui a lieu aujourd'hui (marchés de Noël, salons, patinoires…),
+  // puis ce qui commence dans les 3 semaines. Données : assets/js/agenda-xx.js (wp-integration/data/agenda.rb)
   const picksBox = $("#mc-picks");
-  if (picksBox && INDEX.length) {
-    const t = new Date();
-    let seed = t.getFullYear() * 10000 + (t.getMonth() + 1) * 100 + t.getDate();
-    const rand = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648);
-    // Les hôtels ont leur propre partie plus bas (« Où dormir à Paris ? »)
-    const groups = [["restaurants", 2], ["a-visiter", 2], ["activites", 2]];
-    const picks = [];
-    groups.forEach(([page, n]) => {
-      const pool = INDEX.filter((e) => e.u.startsWith(page + ".html") && e.i && e.d);
-      for (let i = 0; i < n && pool.length; i++) picks.push(pool.splice(Math.floor(rand() * pool.length), 1)[0]);
-    });
-    picksBox.innerHTML = picks.map((e) =>
-      `<article class="big"><span class="ph"><img src="${esc(e.i)}" alt="" loading="lazy"></span>` +
-      `<a class="mc-cover" href="${esc(e.u)}" aria-label="${esc(e.n)}"></a>${heart(e.k)}` +
-      `<div class="txt"><span class="mc-pill">${esc([e.c, e.m.split(" · ").pop()].filter(Boolean).join(" · "))}</span>` +
-      `<h3><bdi>${esc(e.n)}</bdi></h3><p>${esc(e.d)}</p></div></article>`).join("");
+  if (picksBox) {
+    const L = {
+      fr: { until: "jusqu'au ", from: "dès le ", on: "le ", today: "aujourd'hui", last: "derniers jours", lastDay: "dernier jour", photo: "Photo : " },
+      en: { until: "until ", from: "from ", on: "on ", today: "today", last: "last days", lastDay: "last day", photo: "Photo: " },
+      ar: { until: "حتى ", from: "ابتداءً من ", on: "يوم ", today: "اليوم", last: "الأيام الأخيرة", lastDay: "اليوم الأخير", photo: "صورة: " },
+    }[I.locale.slice(0, 2)];
+    const pad = (n) => String(n).padStart(2, "0");
+    const iso = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    const now = new Date();
+    const today = iso(now);
+    const soon = iso(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 21));
+    const lastDays = iso(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 3));
+    const fmt = new Intl.DateTimeFormat(I.locale, { day: "numeric", month: "short" });
+    const day = (s) => fmt.format(new Date(s + "T12:00:00"));
+    const all = window.AGENDA || [];
+    const live = all.filter((e) => e.f <= today && e.t >= today).sort((x, y) => x.t.localeCompare(y.t));
+    const next = all.filter((e) => e.f > today && e.f <= soon).sort((x, y) => x.f.localeCompare(y.f));
+    const list = live.concat(next).slice(0, 10);
+    const when = (e) => {
+      if (e.f > today) return L.from + day(e.f);
+      if (e.f === e.t) return L.today;
+      if (e.t === today) return L.lastDay;
+      if (e.t <= lastDays) return L.last + " · " + L.until + day(e.t);
+      return L.until + day(e.t);
+    };
+    picksBox.innerHTML = list.map((e) => {
+      const link = e.u ? `<a class="mc-cover" href="${esc(e.u)}"${/^https?:/.test(e.u) ? ' target="_blank" rel="noopener"' : ""} aria-label="${esc(e.n)}"></a>` : "";
+      return `<article class="big mc-event${e.f > today ? " is-soon" : ""}"><span class="ph"><img src="${esc(e.i)}" alt="" loading="lazy"></span>${link}` +
+        `<div class="txt"><span class="mc-pill">${esc(e.c)} · ${esc(when(e))}</span>` +
+        `<h3><bdi>${esc(e.n)}</bdi></h3><p>${esc(e.d)}</p>` +
+        `<p class="mc-where"><bdi>${esc(e.m)}</bdi></p>` +
+        (e.cr ? `<small class="mc-credit">${esc(L.photo + e.cr)}</small>` : "") + `</div></article>`;
+    }).join("");
+    if (!list.length) { picksBox.hidden = true; if (picksBox.previousElementSibling) picksBox.previousElementSibling.hidden = true; }
   }
 
   // Où dormir à Paris ? : tous les hôtels du guide
