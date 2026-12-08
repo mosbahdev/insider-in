@@ -13,7 +13,7 @@ require "json"
 DIRS = { "" => :fr, "en/" => :en, "ar/" => :ar }
 PAGES = %w[restaurants hotels activites a-visiter]
 OTHER_PAGES = %w[restaurants hotels activites a-visiter reserver salons]
-VERSION = "20"
+VERSION = "21"
 
 def strip(h) = h.to_s.gsub(/<[^>]+>/, "").gsub("&amp;", "&").gsub(/\s+/, " ").strip
 def esc(s) = s.to_s.gsub("&", "&amp;").gsub("<", "&lt;").gsub(">", "&gt;").gsub('"', "&quot;")
@@ -106,10 +106,10 @@ T = {
     tab_home: "Accueil", tab_explore: "Explorer", tab_agenda: "Agenda", tab_fav: "Favoris",
     fav_h1: "Mes <em>favoris</em>", fav_lead: "Les adresses que vous avez aimées, gardées sur cet appareil.",
     nav: "Navigation de l'application", lang: "Langue",
-    stories: [["Restos", "restaurants.html", "restaurant"], ["Boulangeries", "restaurants.html?cat=boulangerie#restaurants", "boulangerie"],
-              ["Cafés", "restaurants.html?cat=cafe#restaurants", "cafe"], ["Hôtels", "hotels.html", "hotel"],
-              ["Musées", "a-visiter.html?cat=musee#lieux", "musee"], ["Balades", "activites.html?cat=balade#activites", "balade"], ["Croisières", "activites.html?cat=croisiere#activites", "croisiere"],
-              ["La nuit", "activites.html?cat=soiree#activites", "soiree"], ["Shows", "activites.html?cat=spectacle#activites", "spectacle"], ["Salons", "salons.html", "salon"]],
+    stories: [["À table !", "restaurants.html", "restaurant"], ["Croissant & pain au chocolat", "restaurants.html?cat=boulangerie#restaurants", "boulangerie"],
+              ["Café & brunch", "restaurants.html?cat=cafe#restaurants", "cafe"], ["Où dormir", "hotels.html", "hotel"],
+              ["Musées & monuments", "a-visiter.html?cat=musee,monument#lieux", "musee"], ["Balades & croisières", "activites.html?cat=balade,croisiere#activites", "croisiere"],
+              ["Bars & clubs", "activites.html?cat=soiree#activites", "soiree"], ["Cabarets & shows", "activites.html?cat=spectacle#activites", "spectacle"], ["Salons 2027", "salons.html", "salon"]],
     envies: [["Un brunch", "restaurants.html?cat=cafe#restaurants", "brach"], ["Un croissant", "restaurants.html?cat=boulangerie#restaurants", "stohrer"],
              ["Voir Paris d'en haut", "a-visiter.html?cat=panorama#lieux", "trocadero"], ["Une soirée", "activites.html?cat=soiree#activites", "soiree"]],
   },
@@ -123,10 +123,10 @@ T = {
     tab_home: "Home", tab_explore: "Explore", tab_agenda: "Agenda", tab_fav: "Favourites",
     fav_h1: "My <em>favourites</em>", fav_lead: "The places you liked, saved on this device.",
     nav: "App navigation", lang: "Language",
-    stories: [["Restaurants", "restaurants.html", "restaurant"], ["Bakeries", "restaurants.html?cat=boulangerie#restaurants", "boulangerie"],
-              ["Cafés", "restaurants.html?cat=cafe#restaurants", "cafe"], ["Hotels", "hotels.html", "hotel"],
-              ["Museums", "a-visiter.html?cat=musee#lieux", "musee"], ["Walks", "activites.html?cat=balade#activites", "balade"], ["Cruises", "activites.html?cat=croisiere#activites", "croisiere"],
-              ["Nightlife", "activites.html?cat=soiree#activites", "soiree"], ["Shows", "activites.html?cat=spectacle#activites", "spectacle"], ["Fairs", "salons.html", "salon"]],
+    stories: [["Let's eat", "restaurants.html", "restaurant"], ["Croissants & pains au chocolat", "restaurants.html?cat=boulangerie#restaurants", "boulangerie"],
+              ["Coffee & brunch", "restaurants.html?cat=cafe#restaurants", "cafe"], ["Where to stay", "hotels.html", "hotel"],
+              ["Museums & monuments", "a-visiter.html?cat=musee,monument#lieux", "musee"], ["Walks & cruises", "activites.html?cat=balade,croisiere#activites", "croisiere"],
+              ["Bars & clubs", "activites.html?cat=soiree#activites", "soiree"], ["Cabarets & shows", "activites.html?cat=spectacle#activites", "spectacle"], ["Trade fairs 2027", "salons.html", "salon"]],
     envies: [["A brunch", "restaurants.html?cat=cafe#restaurants", "brach"], ["A croissant", "restaurants.html?cat=boulangerie#restaurants", "stohrer"],
              ["Paris from above", "a-visiter.html?cat=panorama#lieux", "trocadero"], ["A night out", "activites.html?cat=soiree#activites", "soiree"]],
   },
@@ -140,10 +140,10 @@ T = {
     tab_home: "الرئيسية", tab_explore: "استكشف", tab_agenda: "المواعيد", tab_fav: "المفضلة",
     fav_h1: "<em>مفضلاتي</em>", fav_lead: "العناوين التي أعجبتك، محفوظة على هذا الجهاز.",
     nav: "تنقل التطبيق", lang: "اللغة",
-    stories: [["مطاعم", "restaurants.html", "restaurant"], ["مخابز", "restaurants.html?cat=boulangerie#restaurants", "boulangerie"],
-              ["مقاهٍ", "restaurants.html?cat=cafe#restaurants", "cafe"], ["فنادق", "hotels.html", "hotel"],
-              ["متاحف", "a-visiter.html?cat=musee#lieux", "musee"], ["نزهات", "activites.html?cat=balade#activites", "balade"], ["رحلات نهرية", "activites.html?cat=croisiere#activites", "croisiere"],
-              ["السهر", "activites.html?cat=soiree#activites", "soiree"], ["عروض", "activites.html?cat=spectacle#activites", "spectacle"], ["معارض", "salons.html", "salon"]],
+    stories: [["إلى المائدة!", "restaurants.html", "restaurant"], ["كرواسون وبان أو شوكولا", "restaurants.html?cat=boulangerie#restaurants", "boulangerie"],
+              ["قهوة وبرانش", "restaurants.html?cat=cafe#restaurants", "cafe"], ["أين تنام", "hotels.html", "hotel"],
+              ["متاحف ومعالم", "a-visiter.html?cat=musee,monument#lieux", "musee"], ["نزهات ورحلات نهرية", "activites.html?cat=balade,croisiere#activites", "croisiere"],
+              ["بارات وملاهٍ ليلية", "activites.html?cat=soiree#activites", "soiree"], ["كاباريه وعروض", "activites.html?cat=spectacle#activites", "spectacle"], ["صالونات 2027", "salons.html", "salon"]],
     envies: [["برانش", "restaurants.html?cat=cafe#restaurants", "brach"], ["كرواسون", "restaurants.html?cat=boulangerie#restaurants", "stohrer"],
              ["باريس من الأعلى", "a-visiter.html?cat=panorama#lieux", "trocadero"], ["سهرة", "activites.html?cat=soiree#activites", "soiree"]],
   },

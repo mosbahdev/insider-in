@@ -183,3 +183,8 @@ a:focus-visible, button:focus-visible { outline-color: var(--mc-coral); }
   .mc-snap.hscroll { grid-template-columns: repeat(6, 1fr); }
   .mc-envies { grid-template-columns: repeat(4, 1fr); }
 }
+
+/* Bulles de l'accueil : libellés sur deux ou trois lignes */
+.mc-stories { align-items: flex-start; }
+.mc-story { width: 84px; line-height: 1.25; text-wrap: balance; align-content: start; }
+@media (min-width: 1000px) { .mc-story { width: 124px; } }
