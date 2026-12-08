@@ -230,7 +230,6 @@ a:focus-visible, button:focus-visible { outline-color: var(--mc-coral); }
   --gp-navy: #102B50; --gp-navy-deep: #0A1E3A; --gp-red: #D92532; --gp-red-deep: #B81D29;
   --gp-ivory: #F5EFE6; --gp-paper: #FBF8F3; --gp-grey: #E9E5DF;
   --gp-serif: "Playfair Display", Georgia, "Times New Roman", serif;
-  --gp-cut: 22px; /* coin coupé des cartes papier */
   --gp-ease: cubic-bezier(.2, .7, .2, 1);
   --gp-shadow-1: 0 1px 2px rgba(16,43,80,.06), 0 8px 22px rgba(16,43,80,.07);
   --gp-shadow-2: 0 2px 8px rgba(16,43,80,.08), 0 24px 50px rgba(16,43,80,.16);
@@ -413,40 +412,33 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .footer-art::after { background: linear-gradient(180deg, rgba(10,30,58,.35), rgba(10,30,58,.82)); }
 .wordmark { font-family: var(--gp-serif); font-weight: 700; letter-spacing: .02em; color: var(--gp-ivory); }
 
-/* ---------- Catégories : cartes papier à coins coupés ---------- */
+/* ---------- Catégories : même forme que les cartes de l'agenda ---------- */
 .mc-stories { counter-reset: gp; gap: 14px; padding-block: 10px 18px; }
 .mc-story {
   counter-increment: gp; position: relative; width: 108px; gap: 10px; justify-items: stretch; text-align: start;
-  filter: drop-shadow(0 8px 14px rgba(16,43,80,.14)); transition: transform .35s var(--gp-ease), filter .35s;
+  transition: transform .35s var(--gp-ease);
 }
 .mc-story .ring {
-  width: 100%; height: 128px; padding: 0; border-radius: 0; background: var(--gp-paper);
-  clip-path: polygon(0 0, calc(100% - var(--gp-cut)) 0, 100% var(--gp-cut), 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  position: relative; width: 100%; height: 128px; padding: 0; overflow: hidden; background: var(--gp-paper);
+  border-radius: 4px var(--gp-r) 4px var(--gp-r); box-shadow: var(--gp-shadow-1);
+  transition: box-shadow .35s var(--gp-ease);
 }
+[dir="rtl"] .mc-story .ring { border-radius: var(--gp-r) 4px var(--gp-r) 4px; }
 .mc-story .ring .ph { border: 0; border-radius: 0; height: 100%; }
 .mc-story .ring .ph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,30,58,0) 45%, rgba(10,30,58,.45)); }
-/* Le coin replié, façon papier */
-.mc-story::before {
-  content: ""; position: absolute; z-index: 2; top: 0; right: 0; width: var(--gp-cut); height: var(--gp-cut);
-  background: linear-gradient(225deg, transparent 50%, #E7DCCB 50%); box-shadow: -2px 2px 4px rgba(16,43,80,.12);
-  transition: background .3s;
-}
-[dir="rtl"] .mc-story .ring { clip-path: polygon(var(--gp-cut) 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 var(--gp-cut)); }
-[dir="rtl"] .mc-story::before { right: auto; left: 0; background: linear-gradient(135deg, transparent 50%, #E7DCCB 50%); box-shadow: 2px 2px 4px rgba(16,43,80,.12); }
 .mc-story .lbl { display: block; font-size: 13px; font-weight: 700; line-height: 1.2; color: var(--gp-navy); padding-inline-start: 2px; }
 .mc-story .lbl::before { content: counter(gp, decimal-leading-zero); display: block; margin-bottom: 3px; font-family: var(--gp-serif); font-style: italic; font-weight: 600; font-size: 12px; color: var(--gp-red); }
-.mc-story:hover { transform: translateY(-5px) rotate(-1.2deg); filter: drop-shadow(0 16px 22px rgba(16,43,80,.2)); }
-.mc-story:hover::before { background: linear-gradient(225deg, transparent 50%, var(--gp-red) 50%); }
+.mc-story:hover { transform: translateY(-5px) rotate(-1.2deg); }
+.mc-story:hover .ring { transform: none; box-shadow: var(--gp-shadow-2); }
 [dir="rtl"] .mc-story:hover { transform: translateY(-5px) rotate(1.2deg); }
-[dir="rtl"] .mc-story:hover::before { background: linear-gradient(135deg, transparent 50%, var(--gp-red) 50%); }
 .mc-story:active { transform: scale(.96); }
-.mc-story:hover .ring { transform: none; }
+:root { --gp-r: 20px; }
 @media (min-width: 1000px) {
   .mc-stories { gap: 18px; justify-content: space-between; }
   .mc-story { width: calc((100% - 7 * 18px) / 8); font-size: 15px; }
   .mc-story .ring { width: 100%; height: 172px; padding: 0; }
   .mc-story .lbl { font-size: 15px; }
-  :root { --gp-cut: 30px; }
+  :root { --gp-r: 26px; }
 }
 
 /* ---------- Apparition au défilement ---------- */
