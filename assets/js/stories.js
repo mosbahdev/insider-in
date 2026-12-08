@@ -6,21 +6,31 @@
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
   const LANG = (document.documentElement.lang || "fr").slice(0, 2);
   const INDEX = window.INSIDER_INDEX || [];
+  // Dossier assets/ (pour charger la carte depuis la racine ou depuis en/ et ar/)
+  const ASSETS = ((document.currentScript && document.currentScript.src) || "").replace(/js\/stories\.js.*$/, "");
+  let mapHere = null; // place le repère « Vous êtes ici » une fois la carte chargée
+  let lastMe = null; // dernière position du visiteur, si la carte n'était pas encore chargée
   const BY_KEY = Object.fromEntries(INDEX.map((e) => [e.k, e]));
 
   const I = {
     fr: { locale: "fr-FR", fav: "Ajouter aux favoris", unfav: "Retirer des favoris", none: "Aucune adresse ne correspond. Essayez un quartier, « croissant » ou « musée ».",
       empty: "Aucun favori pour l'instant. Touchez le cœur d'une adresse pour la retrouver ici.", browse: "Découvrir les adresses",
       geoWait: "Recherche de votre position…", geoErr: "Position indisponible : voici les adresses autour du Marais.",
-      far: "Vous semblez loin de Paris : voici les adresses autour du Marais.", here: "Autour de vous" },
+      far: "Vous semblez loin de Paris : voici les adresses autour du Marais.", here: "Autour de vous",
+      see: "Voir la fiche", me: "Vous êtes ici",
+      groups: { restos: "Restos", croissants: "Croissants", brunch: "Brunch", culture: "Culture", balades: "Balades", nuit: "Nuit", cabarets: "Cabarets" } },
     en: { locale: "en-GB", fav: "Add to favourites", unfav: "Remove from favourites", none: "No place matches. Try a neighbourhood, “croissant” or “museum”.",
       empty: "No favourites yet. Tap the heart on a place to find it here.", browse: "Discover places",
       geoWait: "Finding your location…", geoErr: "Location unavailable: here are places around Le Marais.",
-      far: "You seem to be far from Paris: here are places around Le Marais.", here: "Around you" },
+      far: "You seem to be far from Paris: here are places around Le Marais.", here: "Around you",
+      see: "See details", me: "You are here",
+      groups: { restos: "Restaurants", croissants: "Croissants", brunch: "Brunch", culture: "Culture", balades: "Strolls", nuit: "Nightlife", cabarets: "Cabarets" } },
     ar: { locale: "ar-u-nu-latn", fav: "أضف إلى المفضلة", unfav: "احذف من المفضلة", none: "لا يوجد عنوان مطابق. جرّب اسم حيّ أو «كرواسون» أو «متحف».",
       empty: "لا توجد مفضلات بعد. اضغط على القلب في أي عنوان لتجده هنا.", browse: "اكتشف العناوين",
       geoWait: "جارٍ تحديد موقعك…", geoErr: "تعذّر تحديد الموقع: إليك العناوين حول لو ماريه.",
-      far: "يبدو أنك بعيد عن باريس: إليك العناوين حول لو ماريه.", here: "حولك" },
+      far: "يبدو أنك بعيد عن باريس: إليك العناوين حول لو ماريه.", here: "حولك",
+      see: "عرض البطاقة", me: "أنت هنا",
+      groups: { restos: "مطاعم", croissants: "كرواسون", brunch: "برانش", culture: "ثقافة", balades: "نزهات", nuit: "سهر", cabarets: "كاباريه" } },
   }[LANG] || {};
 
   const esc = (s) => String(s || "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -193,9 +203,93 @@
           if (dist(me, MARAIS) > 20000) { note(I.far); show(MARAIS); return; }
           note("");
           show(me);
+          lastMe = me;
+          if (mapHere) mapHere(me);
         }, () => { note(I.geoErr); show(MARAIS); }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
       });
     } else if (btn) btn.hidden = true;
+  }
+
+  /* ---------- Carte de toutes les adresses citées ---------- */
+  const mapBox = $("#mc-bigmap");
+  if (mapBox) {
+    // Une couleur par famille d'adresses, dans la palette rose et gris du site
+    const COLORS = { restos: "#e8457f", croissants: "#f49cbd", brunch: "#b8326a", culture: "#4a4a52",
+      balades: "#9c9ca5", nuit: "#2e2e34", cabarets: "#c2185b" };
+    const groupOf = (e) => {
+      if (e.t === "boulangerie") return "croissants";
+      if (e.t === "cafe") return "brunch";
+      if (e.u.startsWith("restaurants.html") || e.t === "gourmand") return "restos";
+      if (e.t === "balade" || e.t === "croisiere") return "balades";
+      if (e.t === "soiree") return "nuit";
+      if (e.t === "spectacle") return "cabarets";
+      return "culture";
+    };
+    const points = INDEX.filter((e) => e.g && !e.u.startsWith("hotels.html"));
+    const legend = $("#mc-legend");
+    const used = Object.keys(COLORS).filter((g) => points.some((e) => groupOf(e) === g));
+    if (legend) {
+      legend.innerHTML = used.map((g) =>
+        `<li><button type="button" data-group="${g}" aria-pressed="true"><span style="background:${COLORS[g]}"></span>${esc(I.groups[g])}</button></li>`).join("");
+    }
+
+    function build() {
+      const L = window.L;
+      if (!L || mapBox.dataset.ready) return;
+      mapBox.dataset.ready = "1";
+      const map = L.map(mapBox, { scrollWheelZoom: false, dragging: !L.Browser.mobile, tap: false });
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',
+      }).addTo(map);
+      const layers = {};
+      used.forEach((g) => { layers[g] = L.layerGroup().addTo(map); });
+      points.forEach((e) => {
+        const g = groupOf(e);
+        L.circleMarker(e.g, { radius: 8, weight: 2, color: "#fff", fillColor: COLORS[g], fillOpacity: 1 })
+          .bindPopup(`<div dir="auto" class="mc-pop"><strong>${esc(e.n)}</strong><span>${esc([e.c, e.m.split(" · ").pop()].filter(Boolean).join(" · "))}</span>` +
+            `<a href="${esc(e.u)}">${esc(I.see)} →</a></div>`)
+          .addTo(layers[g]);
+      });
+      // Cadre : Paris intra-muros (Versailles reste visible en dézoomant)
+      const center = [48.8576, 2.3522];
+      const inParis = points.filter((e) => Math.abs(e.g[0] - center[0]) < 0.06 && Math.abs(e.g[1] - center[1]) < 0.1);
+      map.fitBounds(L.latLngBounds(inParis.map((e) => e.g)), { padding: [24, 24] });
+
+      if (legend) {
+        legend.addEventListener("click", (ev) => {
+          const b = ev.target.closest("button[data-group]");
+          if (!b) return;
+          const on = b.getAttribute("aria-pressed") !== "true";
+          b.setAttribute("aria-pressed", String(on));
+          if (on) layers[b.dataset.group].addTo(map); else map.removeLayer(layers[b.dataset.group]);
+        });
+      }
+      let meMarker = null;
+      mapHere = (pos) => {
+        if (meMarker) meMarker.setLatLng(pos);
+        else meMarker = L.circleMarker(pos, { radius: 9, weight: 3, color: "#fff", fillColor: "#2b7cff", fillOpacity: 1 }).bindTooltip(I.me).addTo(map);
+        map.setView(pos, 15);
+      };
+      if (lastMe) mapHere(lastMe);
+    }
+
+    // Leaflet (bibliothèque libre, copiée dans assets/vendor) n'est chargé que lorsque la carte approche de l'écran
+    function load() {
+      if (window.L) return build();
+      const css = document.createElement("link");
+      css.rel = "stylesheet"; css.href = ASSETS + "vendor/leaflet/leaflet.css";
+      document.head.appendChild(css);
+      const js = document.createElement("script");
+      js.src = ASSETS + "vendor/leaflet/leaflet.js";
+      js.onload = build;
+      document.head.appendChild(js);
+    }
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((entries) => {
+        if (entries.some((x) => x.isIntersecting)) { io.disconnect(); load(); }
+      }, { rootMargin: "400px" });
+      io.observe(mapBox);
+    } else load();
   }
 
   renderFavs();
