@@ -13,7 +13,7 @@ require "json"
 DIRS = { "" => :fr, "en/" => :en, "ar/" => :ar }
 PAGES = %w[restaurants hotels activites a-visiter]
 OTHER_PAGES = %w[restaurants hotels activites a-visiter reserver salons]
-VERSION = "22"
+VERSION = "23"
 
 def strip(h) = h.to_s.gsub(/<[^>]+>/, "").gsub("&amp;", "&").gsub(/\s+/, " ").strip
 def esc(s) = s.to_s.gsub("&", "&amp;").gsub("<", "&lt;").gsub(">", "&gt;").gsub('"', "&quot;")
@@ -253,15 +253,15 @@ DIRS.each do |dir, lang|
             #{envies.join("\n        ")}
           </div>
 
-          <div class="mc-h"><h2>#{t[:near]} · <span id="mc-area">#{t[:near_default]}</span></h2><a href="https://www.openstreetmap.org/#map=15/48.8576/2.3622" id="mc-map" target="_blank" rel="noopener">#{t[:map]}</a></div>
-          <button type="button" class="mc-locate" id="mc-locate">#{PIN_SVG}#{t[:around]}</button>
-          <div class="mc-near" id="mc-near"></div>
-
           <section class="mc-stay" aria-labelledby="mc-stay-h">
             <div class="mc-h"><h2 id="mc-stay-h">#{t[:hotels_h]}</h2><a href="hotels.html">#{t[:hotels_all]}</a></div>
             <p class="mc-note">#{t[:hotels_lead]}</p>
             <div class="hscroll mc-snap mc-hotels" id="mc-hotels"></div>
           </section>
+
+          <div class="mc-h"><h2>#{t[:near]} · <span id="mc-area">#{t[:near_default]}</span></h2><a href="https://www.openstreetmap.org/#map=15/48.8576/2.3622" id="mc-map" target="_blank" rel="noopener">#{t[:map]}</a></div>
+          <button type="button" class="mc-locate" id="mc-locate">#{PIN_SVG}#{t[:around]}</button>
+          <div class="mc-near" id="mc-near"></div>
         </div>
       </div>
 
