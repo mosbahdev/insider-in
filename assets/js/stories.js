@@ -18,19 +18,19 @@
       geoWait: "Recherche de votre position…", geoErr: "Position indisponible : voici les adresses autour du Marais.",
       far: "Vous semblez loin de Paris : voici les adresses autour du Marais.", here: "Autour de vous",
       see: "Voir la fiche", me: "Vous êtes ici",
-      groups: { restos: "Restos", croissants: "Croissants", brunch: "Brunch", culture: "Culture", balades: "Balades", nuit: "Nuit", cabarets: "Cabarets" } },
+      groups: { restos: "Restos", croissants: "Croissants", brunch: "Brunch", culture: "Culture", balades: "Balades", nuit: "Nuit", cabarets: "Cabarets", hotels: "Hôtels" } },
     en: { locale: "en-GB", fav: "Add to favourites", unfav: "Remove from favourites", none: "No place matches. Try a neighbourhood, “croissant” or “museum”.",
       empty: "No favourites yet. Tap the heart on a place to find it here.", browse: "Discover places",
       geoWait: "Finding your location…", geoErr: "Location unavailable: here are places around Le Marais.",
       far: "You seem to be far from Paris: here are places around Le Marais.", here: "Around you",
       see: "See details", me: "You are here",
-      groups: { restos: "Restaurants", croissants: "Croissants", brunch: "Brunch", culture: "Culture", balades: "Strolls", nuit: "Nightlife", cabarets: "Cabarets" } },
+      groups: { restos: "Restaurants", croissants: "Croissants", brunch: "Brunch", culture: "Culture", balades: "Strolls", nuit: "Nightlife", cabarets: "Cabarets", hotels: "Hotels" } },
     ar: { locale: "ar-u-nu-latn", fav: "أضف إلى المفضلة", unfav: "احذف من المفضلة", none: "لا يوجد عنوان مطابق. جرّب اسم حيّ أو «كرواسون» أو «متحف».",
       empty: "لا توجد مفضلات بعد. اضغط على القلب في أي عنوان لتجده هنا.", browse: "اكتشف العناوين",
       geoWait: "جارٍ تحديد موقعك…", geoErr: "تعذّر تحديد الموقع: إليك العناوين حول لو ماريه.",
       far: "يبدو أنك بعيد عن باريس: إليك العناوين حول لو ماريه.", here: "حولك",
       see: "عرض البطاقة", me: "أنت هنا",
-      groups: { restos: "مطاعم", croissants: "كرواسون", brunch: "برانش", culture: "ثقافة", balades: "نزهات", nuit: "سهر", cabarets: "كاباريه" } },
+      groups: { restos: "مطاعم", croissants: "كرواسون", brunch: "برانش", culture: "ثقافة", balades: "نزهات", nuit: "سهر", cabarets: "كاباريه", hotels: "فنادق" } },
   }[LANG] || {};
 
   const esc = (s) => String(s || "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -215,8 +215,9 @@
   if (mapBox) {
     // Une couleur par famille d'adresses, dans la palette rose et gris du site
     const COLORS = { restos: "#e8457f", croissants: "#f49cbd", brunch: "#b8326a", culture: "#4a4a52",
-      balades: "#9c9ca5", nuit: "#2e2e34", cabarets: "#c2185b" };
+      balades: "#9c9ca5", nuit: "#2e2e34", cabarets: "#c2185b", hotels: "#8a1c4a" };
     const groupOf = (e) => {
+      if (e.u.startsWith("hotels.html")) return "hotels";
       if (e.t === "boulangerie") return "croissants";
       if (e.t === "cafe") return "brunch";
       if (e.u.startsWith("restaurants.html") || e.t === "gourmand") return "restos";
@@ -225,7 +226,7 @@
       if (e.t === "spectacle") return "cabarets";
       return "culture";
     };
-    const points = INDEX.filter((e) => e.g && !e.u.startsWith("hotels.html"));
+    const points = INDEX.filter((e) => e.g);
     const legend = $("#mc-legend");
     const used = Object.keys(COLORS).filter((g) => points.some((e) => groupOf(e) === g));
     if (legend) {
