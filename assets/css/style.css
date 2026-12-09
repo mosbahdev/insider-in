@@ -801,7 +801,7 @@ section[id] { scroll-margin-top: 24px; }
 }
 .booking-link:hover, .booking-link:focus-visible { background: var(--bk, #003b95); filter: brightness(.8); color: #fff; }
 [dir="rtl"] .booking-link svg { transform: scaleX(-1); }
-.tried__actions { margin-inline-start: auto; align-self: center; display: inline-flex; gap: 6px; flex: none; }
+.tried__actions { margin-inline-start: auto; align-self: center; display: inline-flex; flex-wrap: wrap; gap: 6px; flex: 0 1 auto; max-width: 100%; }
 .tried__actions .booking-link, .tried__actions .reviews-link { margin-inline-start: 0; }
 .classed__actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 .classed__actions .booking-link { margin-inline-start: 0; }

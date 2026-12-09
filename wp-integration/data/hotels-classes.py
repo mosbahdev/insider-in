@@ -1,6 +1,6 @@
 # Fusionne dans hotels.html (FR, EN, AR) la liste officielle de tous les hôtels classés de Paris
 # avec « Les hôtels testés » : chaque grand quartier (#q-…) garde ses hôtels testés en tête,
-# marqués « Testé · j'y ai séjourné », puis tous les autres hôtels classés de ses arrondissements.
+# marqués « Testé · recommandé », puis tous les autres hôtels classés de ses arrondissements.
 # Source : Atout France, « Hébergements touristiques classés en France », data.gouv.fr, Licence Ouverte (etalab).
 # Usage (depuis la racine du dépôt) :
 #   python3 wp-integration/data/hotels-classes.py            # télécharge le CSV du jour
@@ -48,7 +48,7 @@ T = {
          "search": "Nom, rue ou arrondissement…", "search_label": "Rechercher un hôtel", "count": "hôtels",
          "all": "Toutes", "stars_label": "Filtrer par étoiles", "arr": "arr.",
          "empty": "Aucun hôtel ne correspond à cette recherche.", "rooms": "ch.",
-         "badge": "Testé · j'y ai séjourné",
+         "badge": "Testé · recommandé",
          "more": lambda n, arrs: "Voir les %d autres hôtels classés <small>(%s)</small>" % (n, arrs) if n > 1 else "Voir l'autre hôtel classé <small>(%s)</small>" % arrs,
          "source": 'Hôtels classés : <a href="%s" target="_blank" rel="noopener">Atout France, hébergements touristiques classés (data.gouv.fr)</a>, Licence Ouverte. Données du %s.',
          "star": lambda n: "%d étoile%s" % (n, "s" if n > 1 else "")},
@@ -57,7 +57,7 @@ T = {
          "search": "Name, street or district…", "search_label": "Search a hotel", "count": "hotels",
          "all": "All", "stars_label": "Filter by stars", "arr": "arr.",
          "empty": "No hotel matches this search.", "rooms": "rooms",
-         "badge": "Tested · I stayed here",
+         "badge": "Tested · recommended",
          "more": lambda n, arrs: "See the %d other classified hotels <small>(%s)</small>" % (n, arrs) if n > 1 else "See the other classified hotel <small>(%s)</small>" % arrs,
          "source": 'Classified hotels: <a href="%s" target="_blank" rel="noopener">Atout France, classified tourist accommodation (data.gouv.fr)</a>, Open Licence. Data as of %s.',
          "star": lambda n: "%d star%s" % (n, "s" if n > 1 else "")},
@@ -66,7 +66,7 @@ T = {
          "search": "الاسم أو الشارع أو الدائرة…", "search_label": "ابحث عن فندق", "count": "فندقًا",
          "all": "الكل", "stars_label": "التصفية حسب النجوم", "arr": "",
          "empty": "لا يوجد فندق يطابق هذا البحث.", "rooms": "غرفة",
-         "badge": "مجرَّب · أقمتُ فيه",
+         "badge": "مجرَّب · ننصح به",
          "more": lambda n, arrs: "عرض الفنادق المصنّفة الأخرى (%d) <small>(%s)</small>" % (n, arrs),
          "source": 'الفنادق المصنّفة: <a href="%s" target="_blank" rel="noopener">Atout France، قائمة أماكن الإقامة السياحية المصنّفة (data.gouv.fr)</a>، الرخصة المفتوحة. بيانات <bdi dir="ltr">%s</bdi>.',
          "star": lambda n: "%d %s" % (n, "نجمة" if n == 1 else "نجوم")},

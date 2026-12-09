@@ -280,12 +280,12 @@
   const PLATFORMS = [
     { id: "booking", on: true, name: "Booking", color: "#003b95", aff: "",
       url: (q, lang, aff) => "https://www.booking.com/searchresults.html?" + new URLSearchParams(Object.assign({ ss: q, lang: { fr: "fr", en: "en-gb", ar: "ar" }[lang] || "fr" }, aff ? { aid: aff } : {})) },
-    { id: "expedia", on: false, name: "Expedia", color: "#1e243a", aff: "",
-      url: (q) => "https://www.expedia.fr/Hotel-Search?" + new URLSearchParams({ destination: q }) },
-    { id: "hotelscom", on: false, name: "Hotels.com", color: "#d32f2f", aff: "",
-      url: (q) => "https://fr.hotels.com/Hotel-Search?" + new URLSearchParams({ destination: q }) },
-    { id: "agoda", on: false, name: "Agoda", color: "#5c2d91", aff: "",
-      url: (q) => "https://www.agoda.com/search?" + new URLSearchParams({ textToSearch: q }) },
+    { id: "expedia", on: true, name: "Expedia", color: "#1e243a", aff: "",
+      url: (q, lang) => "https://www." + (lang === "fr" ? "expedia.fr" : "expedia.com") + "/Hotel-Search?" + new URLSearchParams({ destination: q }) },
+    { id: "hotelscom", on: true, name: "Hotels.com", color: "#d32f2f", aff: "",
+      url: (q, lang) => "https://" + (lang === "fr" ? "fr" : "www") + ".hotels.com/Hotel-Search?" + new URLSearchParams({ destination: q }) },
+    { id: "agoda", on: true, name: "Agoda", color: "#5c2d91", aff: "",
+      url: (q, lang) => "https://www.agoda.com/" + ({ fr: "fr-fr/", ar: "ar-ae/" }[lang] || "") + "search?" + new URLSearchParams({ textToSearch: q }) },
   ].filter((p) => p.on);
   const BTXT = {
     fr: { one: (p) => "Voir sur " + p, aria: (n, p) => "Voir " + n + " sur " + p },
