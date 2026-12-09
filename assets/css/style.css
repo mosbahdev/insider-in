@@ -1197,6 +1197,30 @@ section[id] { scroll-margin-top: 24px; }
   .tried-bar .btn { margin-inline-start: 0; }
 }
 
+/* Hôtels testés rangés par grand quartier */
+.tried-nav { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 0 18px; padding-bottom: 2px; }
+.tried-nav::-webkit-scrollbar { display: none; }
+.tried-nav a {
+  flex: none; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--white);
+  font-size: 13.5px; font-weight: 600; color: var(--ink); text-decoration: none; transition: background .2s, color .2s, border-color .2s;
+}
+.tried-nav a:hover, .tried-nav a:focus-visible { background: var(--ink); color: var(--white); border-color: var(--ink); }
+.tried:has(.tried__group--q) { grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); }
+.tried__group--q { scroll-margin-top: 90px; }
+.tried__group--q .tried-list { grid-template-columns: 1fr; }
+.tried__head { display: flex; gap: 14px; align-items: center; margin-bottom: 6px; }
+.tried__head h3 { margin: 0 0 2px; line-height: 1.2; }
+.tried__pic {
+  flex: none; width: 76px; height: 76px; border-radius: 16px; overflow: hidden; background: var(--white);
+  display: grid; place-items: center; color: var(--ink-soft); box-shadow: 0 4px 12px rgba(0,0,0,.08);
+}
+.tried__pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tried__arr { margin: 0; font-size: 12.5px; font-weight: 600; color: var(--ink-soft); }
+.tried__desc { margin: 3px 0 0; font-size: 13.5px; line-height: 1.4; color: var(--ink-soft); }
+@media (max-width: 600px) {
+  .tried__pic { width: 64px; height: 64px; border-radius: 14px; }
+}
+
 .routes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .route { background: var(--white); border-radius: var(--r-md); padding: 26px 24px 10px; }
 .route__head h3 { font-size: 24px; margin-top: 16px; }
