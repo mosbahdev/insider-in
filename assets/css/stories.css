@@ -197,7 +197,13 @@ a:focus-visible, button:focus-visible { outline-color: var(--mc-coral); }
   .mc-stay { margin-top: 56px; padding: 6px 28px 28px; }
   .mc-snap.hscroll.mc-hotels { grid-template-columns: repeat(4, 1fr); }
   .mc-hotels .big { width: auto; height: 340px; }
+  .mc-snap.hscroll.mc-areas { grid-template-columns: repeat(3, 1fr); }
+  .mc-areas .big { height: 300px; }
 }
+/* Cartes quartier : photo du quartier, nombre d'hôtels testés et premiers noms */
+.mc-areas .big { height: min(80vw, 330px); }
+.mc-area .txt p { font-size: 13.5px; line-height: 1.4; }
+.mc-area h3 { font-size: 24px; }
 
 /* Carte de toutes les adresses, sous « Près de vous » */
 .mc-mapwrap { margin-top: 16px; }
