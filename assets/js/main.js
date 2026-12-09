@@ -320,6 +320,7 @@
     });
     // Listes par quartier (hôtels classés + testés) : boutons créés à l'ouverture de la liste
     const fillList = (root) => {
+      if (root.closest("[data-no-book]")) return; // page Bars & nuit : pas de réservation d'hôtel
       $$(".classed-list li", root).forEach((li) => {
         const n = $(".classed__name", li);
         if (!n) return;

@@ -12,7 +12,7 @@ require "json"
 
 DIRS = { "" => :fr, "en/" => :en, "ar/" => :ar }
 PAGES = %w[restaurants hotels activites a-visiter]
-OTHER_PAGES = %w[restaurants hotels activites a-visiter reserver salons]
+OTHER_PAGES = %w[restaurants hotels bars activites a-visiter reserver salons]
 VERSION = "41"
 
 def strip(h) = h.to_s.gsub(/<[^>]+>/, "").gsub("&amp;", "&").gsub(/\s+/, " ").strip

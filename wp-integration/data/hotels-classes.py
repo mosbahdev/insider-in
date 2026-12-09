@@ -254,4 +254,5 @@ def main():
     open(path, "w", encoding="utf-8").write(page)
     print(path, total, "hôtels")
 
-main()
+if __name__ == "__main__":
+  main()
