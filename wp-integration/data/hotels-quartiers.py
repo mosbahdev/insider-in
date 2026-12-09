@@ -1,5 +1,6 @@
 # Regroupe les « hôtels testés » de hotels.html (FR, EN, AR) par grand quartier de Paris.
-# Le bloc des hôtels testés est ensuite enrichi par hotels-classes.py (tous les hôtels classés du quartier) : relancez-le après celui-ci.
+# ANCIEN : la page Hôtels est maintenant produite par hotels-classes.py, et les hôtels testés sont dans hotels-testes.json.
+# Ce fichier garde seulement l'historique des quartiers (images, textes) ; ne le relancez pas.
 # Chaque <li> existant est recopié tel quel (le nom garde le même identifiant d'avis),
 # on ajoute seulement l'adresse vérifiée quand elle manquait.
 # Idempotent : relancer le script depuis la racine du dépôt reconstruit le même bloc.

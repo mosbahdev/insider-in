@@ -1445,3 +1445,9 @@ section[id] { scroll-margin-top: 24px; }
 .tried__more > summary:hover { border-color: var(--ink); }
 .tried__more .classed-list { padding-top: 6px; }
 .tried__group--q:has(.tried__more[open]) { grid-column: 1 / -1; }
+.classed-list li.is-tested .tried__tags { grid-column: 1 / -1; margin: 2px 0 0; }
+.classed-list li.is-tested .classed__name { font-weight: 700; }
+.classed-list li.is-tested .reviews-link { margin-inline-start: 0; }
+.tried__group--q > .classed-list { padding-top: 8px; }
+.classed-list li.is-tested { border-inline-start: 3px solid #1f7a4d; padding-inline-start: 10px; background: linear-gradient(90deg, rgba(31,122,77,.07), transparent 70%); }
+[dir="rtl"] .classed-list li.is-tested { background: linear-gradient(270deg, rgba(31,122,77,.07), transparent 70%); }

@@ -307,7 +307,7 @@
     return a;
   });
   if (BTXT && PLATFORMS.length) {
-    // Hôtels testés
+    // Hôtels testés (ancienne liste séparée)
     $$(".tried-list li").forEach((li) => {
       const n = $(".tried__name", li);
       if (!n) return;
@@ -318,28 +318,45 @@
       bookLinks(name, where ? name + ", " + where : name).forEach((a) => box.appendChild(a));
       li.appendChild(box);
     });
-    // Hôtels classés (liste Atout France) : boutons créés à l'ouverture de la liste du quartier
+    // Listes par quartier (hôtels classés + testés) : boutons créés à l'ouverture de la liste
+    const fillList = (root) => {
+      $$(".classed-list li", root).forEach((li) => {
+        const n = $(".classed__name", li);
+        if (!n) return;
+        const name = n.textContent.trim();
+        const where = BK_CITY[name] || (li.closest("#q-autour") ? "" : "Paris");
+        let box = $(".classed__actions", li);
+        if (!box) {
+          box = document.createElement("span");
+          box.className = "classed__actions";
+          li.appendChild(box);
+        }
+        box.prepend(...bookLinks(name, where ? name + ", " + where : name));
+      });
+    };
     $$(".classed__group, .tried__more").forEach((g) => {
       const fill = () => {
         if (g.dataset.bk) return;
         g.dataset.bk = "1";
-        $$(".classed-list li", g).forEach((li) => {
-          const n = $(".classed__name", li);
-          if (!n) return;
-          const name = n.textContent.trim();
-          const box = document.createElement("span");
-          box.className = "classed__actions";
-          bookLinks(name, name + ", Paris").forEach((a) => box.appendChild(a));
-          li.appendChild(box);
-        });
+        fillList(g);
       };
       if (g.open) fill();
       g.addEventListener("toggle", () => { if (g.open) fill(); });
     });
+    $$(".tried__group--q > .classed-list").forEach(fillList);
   }
 
+  // Un lien vers un quartier (#q-…) ouvre sa liste d'hôtels
+  const openArea = () => {
+    const g = /^#q-[\w-]+$/.test(location.hash) && $(location.hash);
+    const d = g && $(".tried__more", g);
+    if (d) d.open = true;
+  };
+  openArea();
+  window.addEventListener("hashchange", openArea);
+
   // Les hôtels testés reçoivent un identifiant tiré de leur nom (identique dans les 3 langues).
-  $$(".tried-list li").forEach((li) => {
+  $$(".tried-list li, .classed-list li.is-tested").forEach((li) => {
     const n = $(".tried__name", li);
     if (n) li.dataset.place = "teste-" + slug(n.textContent);
   });
@@ -357,6 +374,15 @@
       if (el.matches(".tried-list li")) {
         btn.className = "reviews-link";
         ($(".tried__actions", el) || el).appendChild(btn);
+      } else if (el.matches(".classed-list li")) {
+        btn.className = "reviews-link";
+        let box = $(".classed__actions", el);
+        if (!box) {
+          box = document.createElement("span");
+          box.className = "classed__actions";
+          el.appendChild(box);
+        }
+        box.appendChild(btn);
       } else {
         btn.className = "reviews-btn";
         $(".place__body", el).appendChild(btn);
@@ -534,7 +560,7 @@
             io.unobserve(en.target);
           }
         }),
-      { threshold: 0.1 }
+      { threshold: 0, rootMargin: "0px 0px -8% 0px" } // seuil 0 : les très longs blocs (listes d'hôtels) apparaissent aussi
     );
     items.forEach((el) => io.observe(el));
   } else {

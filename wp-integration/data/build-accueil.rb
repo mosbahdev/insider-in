@@ -13,7 +13,7 @@ require "json"
 DIRS = { "" => :fr, "en/" => :en, "ar/" => :ar }
 PAGES = %w[restaurants hotels activites a-visiter]
 OTHER_PAGES = %w[restaurants hotels activites a-visiter reserver salons]
-VERSION = "40"
+VERSION = "41"
 
 def strip(h) = h.to_s.gsub(/<[^>]+>/, "").gsub("&amp;", "&").gsub(/\s+/, " ").strip
 def esc(s) = s.to_s.gsub("&", "&amp;").gsub("<", "&lt;").gsub(">", "&gt;").gsub('"', "&quot;")
@@ -222,10 +222,10 @@ DIRS.each do |dir, lang|
   stories = t[:stories].map do |label, href, cat|
     %(<a class="mc-story" href="#{href}"><span class="ring"><span class="ph"><img src="#{theme_img(lang, cat, href)}" alt="" loading="lazy"></span></span>#{label}</a>)
   end
-  # Où dormir : un bloc par grand quartier, lu dans la page Hôtels (voir hotels-quartiers.py)
+  # Où dormir : un bloc par grand quartier, lu dans la page Hôtels (voir hotels-classes.py)
   hp = File.read("#{dir}hotels.html", encoding: "utf-8")
-  areas = hp.scan(%r{<div class="tried__group tried__group--q[^"]*" id="q-([\w-]+)">\s*<div class="tried__head"><span class="tried__pic"><img src="([^"]+)"[^>]*></span><div><h3>(.*?) <span>(\d+)</span></h3>.*?<ul class="tried-list">(.*?)</ul>}m).map do |qid, img, h, n, ul|
-    names = ul.scan(%r{tried__name">([^<]*)<}).flatten
+  areas = hp.scan(%r{<div class="tried__group tried__group--q[^"]*" id="q-([\w-]+)">\s*<div class="tried__head"><span class="tried__pic"><img src="([^"]+)"[^>]*></span><div><h3>(.*?) <span>(\d+)</span></h3>.*?<ul class="classed-list">(.*?)</ul>}m).map do |qid, img, h, n, ul|
+    names = ul.scan(%r{tried__name"><bdi>([^<]*)<}).flatten
     count = names.size == 1 ? t[:hotels_one] : t[:hotels_n].sub("%d", names.size.to_s)
     if n.to_i > names.size # quartier avec la liste des hôtels classés : « 274 hôtels · 4 testés »
       count = t[:hotels_tot].sub("%d", n) + " · " + (names.size == 1 ? t[:hotels_t1] : t[:hotels_t].sub("%d", names.size.to_s))

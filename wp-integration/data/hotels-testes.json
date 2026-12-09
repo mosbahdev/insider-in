@@ -1,0 +1,626 @@
+{
+ "fr": {
+  "champs": [
+   {
+    "name": "Hôtel Champs-Élysées Friedland",
+    "meta": "Champs-Élysées"
+   },
+   {
+    "name": "Hôtel Colisée",
+    "meta": "6 rue du Colisée · 8<sup>e</sup>"
+   },
+   {
+    "name": "Hôtel Saint-Ferdinand",
+    "meta": "Étoile · 17<sup>e</sup>"
+   },
+   {
+    "name": "Hôtel Splendor",
+    "meta": "38 rue Cardinet, près du parc Monceau · 17<sup>e</sup>"
+   }
+  ],
+  "montmartre": [
+   {
+    "name": "Hôtel Basss",
+    "meta": "Rue des Abbesses · Montmartre"
+   },
+   {
+    "name": "Hôtel Frochot",
+    "meta": "Pigalle"
+   },
+   {
+    "name": "Kipling Hôtel by Happyculture",
+    "meta": "Blanche · Collection Happyculture"
+   },
+   {
+    "name": "Hôtel Joséphine",
+    "meta": "67 rue Blanche · 9<sup>e</sup>"
+   }
+  ],
+  "marais": [
+   {
+    "name": "Hôtel Charles V",
+    "meta": "20 rue Saint-Paul · 4<sup>e</sup>"
+   },
+   {
+    "name": "Hôtel Jacques de Molay",
+    "meta": "94 rue des Archives · 3<sup>e</sup>"
+   },
+   {
+    "name": "Hôtel Neuve",
+    "meta": "Rue Neuve-Saint-Pierre · 4<sup>e</sup>"
+   }
+  ],
+  "louvre": [
+   {
+    "name": "Hôtel Crayon Rouge",
+    "meta": "Rue Croix-des-Petits-Champs"
+   },
+   {
+    "name": "Hôtel Handsome",
+    "meta": "83 rue Rambuteau · 1<sup>er</sup>"
+   },
+   {
+    "name": "Hôtel Odyssée",
+    "meta": "19 rue Hérold · 1<sup>er</sup>"
+   },
+   {
+    "name": "Hôtel Louvre Opéra",
+    "meta": "Rue des Moulins · 1<sup>er</sup>"
+   }
+  ],
+  "opera": [
+   {
+    "name": "10 Opéra",
+    "meta": "10 rue du Helder · 9<sup>e</sup>"
+   },
+   {
+    "name": "Hôtel Aston",
+    "meta": "Cité Bergère, Grands Boulevards · 9<sup>e</sup>"
+   },
+   {
+    "name": "Hôtel Cardinal",
+    "meta": "Rue du Cardinal-Mercier · 9<sup>e</sup>"
+   },
+   {
+    "name": "Hôtel Cervantes by Happyculture",
+    "meta": "Rue de Berne, près de Saint-Lazare · 8<sup>e</sup> · Collection Happyculture"
+   },
+   {
+    "name": "Maison Nabi by Happyculture",
+    "meta": "Rue de Parme · 9<sup>e</sup> · Collection Happyculture"
+   },
+   {
+    "name": "Hôtel Monsieur",
+    "meta": "Rue des Mathurins · 8<sup>e</sup>"
+   }
+  ],
+  "germain": [
+   {
+    "name": "Hôtel de Seine",
+    "meta": "Rue de Seine · 6<sup>e</sup>"
+   },
+   {
+    "name": "Hôtel Légende",
+    "meta": "Rue de Rennes · 6<sup>e</sup>"
+   },
+   {
+    "name": "Hôtel Trianon Rive Gauche",
+    "meta": "Rive gauche"
+   }
+  ],
+  "montparnasse": [
+   {
+    "name": "La Parisienne Hôtel",
+    "meta": "Boulevard du Montparnasse · 6<sup>e</sup>"
+   },
+   {
+    "name": "Victoria Palace Hôtel",
+    "meta": "Rue Blaise-Desgoffe · 6<sup>e</sup>"
+   },
+   {
+    "name": "Hôtel Bob",
+    "meta": "Rue Pernety · 14<sup>e</sup>"
+   },
+   {
+    "name": "Hôtel Abaca",
+    "meta": "Rue de Vaugirard, près de Paris Expo · 15<sup>e</sup>"
+   }
+  ],
+  "eiffel": [
+   {
+    "name": "Eiffel Terrasse",
+    "meta": ""
+   },
+   {
+    "name": "Hôtel Grenelle",
+    "meta": ""
+   },
+   {
+    "name": "Résidence Foch",
+    "meta": ""
+   },
+   {
+    "name": "Hôtel Ohm by Happyculture",
+    "meta": "Rue Claude-Terrasse, Auteuil · 16<sup>e</sup> · Collection Happyculture"
+   }
+  ],
+  "bastille": [
+   {
+    "name": "Hôtel Exquis",
+    "meta": "Rue de Charonne · 11<sup>e</sup>"
+   }
+  ],
+  "autres": [
+   {
+    "name": "Grand Hôtel",
+    "meta": ""
+   },
+   {
+    "name": "Flanelle Hôtel",
+    "meta": ""
+   },
+   {
+    "name": "Hôtel Easy by Happyculture",
+    "meta": "Collection Happyculture"
+   },
+   {
+    "name": "Hôtel Paris Seine",
+    "meta": ""
+   },
+   {
+    "name": "Hôtel Stella",
+    "meta": ""
+   },
+   {
+    "name": "Hôtel Voltaire",
+    "meta": ""
+   },
+   {
+    "name": "The Place Hôtel",
+    "meta": ""
+   }
+  ],
+  "autour": [
+   {
+    "name": "Village Nature Paris",
+    "meta": "Villeneuve-le-Comte · Seine-et-Marne"
+   },
+   {
+    "name": "Campanile Villeneuve-Saint-Georges",
+    "meta": "Hôtel-restaurant · Villeneuve-Saint-Georges"
+   },
+   {
+    "name": "Campanile Melun",
+    "meta": "Près de la collégiale Notre-Dame · Melun"
+   },
+   {
+    "name": "Campanile Créteil",
+    "meta": "Créteil · Val-de-Marne"
+   },
+   {
+    "name": "Hôtel Atrium",
+    "meta": "Suresnes · Hauts-de-Seine"
+   },
+   {
+    "name": "Hôtel Bootcamp by Happyculture",
+    "meta": "Issy-les-Moulineaux · Collection Happyculture"
+   }
+  ]
+ },
+ "en": {
+  "champs": [
+   {
+    "name": "Hôtel Champs-Élysées Friedland",
+    "meta": "Champs-Élysées"
+   },
+   {
+    "name": "Hôtel Colisée",
+    "meta": "6 rue du Colisée · 8th"
+   },
+   {
+    "name": "Hôtel Saint-Ferdinand",
+    "meta": "Étoile · 17th"
+   },
+   {
+    "name": "Hôtel Splendor",
+    "meta": "38 rue Cardinet, near Parc Monceau · 17th"
+   }
+  ],
+  "montmartre": [
+   {
+    "name": "Hôtel Basss",
+    "meta": "Rue des Abbesses · Montmartre"
+   },
+   {
+    "name": "Hôtel Frochot",
+    "meta": "Pigalle"
+   },
+   {
+    "name": "Kipling Hôtel by Happyculture",
+    "meta": "Blanche · Happyculture collection"
+   },
+   {
+    "name": "Hôtel Joséphine",
+    "meta": "67 rue Blanche · 9th"
+   }
+  ],
+  "marais": [
+   {
+    "name": "Hôtel Charles V",
+    "meta": "20 rue Saint-Paul · 4th"
+   },
+   {
+    "name": "Hôtel Jacques de Molay",
+    "meta": "94 rue des Archives · 3rd"
+   },
+   {
+    "name": "Hôtel Neuve",
+    "meta": "Rue Neuve-Saint-Pierre · 4th"
+   }
+  ],
+  "louvre": [
+   {
+    "name": "Hôtel Crayon Rouge",
+    "meta": "Rue Croix-des-Petits-Champs"
+   },
+   {
+    "name": "Hôtel Handsome",
+    "meta": "83 rue Rambuteau · 1st"
+   },
+   {
+    "name": "Hôtel Odyssée",
+    "meta": "19 rue Hérold · 1st"
+   },
+   {
+    "name": "Hôtel Louvre Opéra",
+    "meta": "Rue des Moulins · 1st"
+   }
+  ],
+  "opera": [
+   {
+    "name": "10 Opéra",
+    "meta": "10 rue du Helder · 9th"
+   },
+   {
+    "name": "Hôtel Aston",
+    "meta": "Cité Bergère, Grands Boulevards · 9th"
+   },
+   {
+    "name": "Hôtel Cardinal",
+    "meta": "Rue du Cardinal-Mercier · 9th"
+   },
+   {
+    "name": "Hôtel Cervantes by Happyculture",
+    "meta": "Rue de Berne, near Saint-Lazare · 8th · Happyculture collection"
+   },
+   {
+    "name": "Maison Nabi by Happyculture",
+    "meta": "Rue de Parme · 9th · Happyculture collection"
+   },
+   {
+    "name": "Hôtel Monsieur",
+    "meta": "Rue des Mathurins · 8th"
+   }
+  ],
+  "germain": [
+   {
+    "name": "Hôtel de Seine",
+    "meta": "Rue de Seine · 6th"
+   },
+   {
+    "name": "Hôtel Légende",
+    "meta": "Rue de Rennes · 6th"
+   },
+   {
+    "name": "Hôtel Trianon Rive Gauche",
+    "meta": "Left Bank"
+   }
+  ],
+  "montparnasse": [
+   {
+    "name": "La Parisienne Hôtel",
+    "meta": "Boulevard du Montparnasse · 6th"
+   },
+   {
+    "name": "Victoria Palace Hôtel",
+    "meta": "Rue Blaise-Desgoffe · 6th"
+   },
+   {
+    "name": "Hôtel Bob",
+    "meta": "Rue Pernety · 14th"
+   },
+   {
+    "name": "Hôtel Abaca",
+    "meta": "Rue de Vaugirard, near Paris Expo · 15th"
+   }
+  ],
+  "eiffel": [
+   {
+    "name": "Eiffel Terrasse",
+    "meta": ""
+   },
+   {
+    "name": "Hôtel Grenelle",
+    "meta": ""
+   },
+   {
+    "name": "Résidence Foch",
+    "meta": ""
+   },
+   {
+    "name": "Hôtel Ohm by Happyculture",
+    "meta": "Rue Claude-Terrasse, Auteuil · 16th · Happyculture collection"
+   }
+  ],
+  "bastille": [
+   {
+    "name": "Hôtel Exquis",
+    "meta": "Rue de Charonne · 11th"
+   }
+  ],
+  "autres": [
+   {
+    "name": "Grand Hôtel",
+    "meta": ""
+   },
+   {
+    "name": "Flanelle Hôtel",
+    "meta": ""
+   },
+   {
+    "name": "Hôtel Easy by Happyculture",
+    "meta": "Happyculture collection"
+   },
+   {
+    "name": "Hôtel Paris Seine",
+    "meta": ""
+   },
+   {
+    "name": "Hôtel Stella",
+    "meta": ""
+   },
+   {
+    "name": "Hôtel Voltaire",
+    "meta": ""
+   },
+   {
+    "name": "The Place Hôtel",
+    "meta": ""
+   }
+  ],
+  "autour": [
+   {
+    "name": "Village Nature Paris",
+    "meta": "Villeneuve-le-Comte · Seine-et-Marne"
+   },
+   {
+    "name": "Campanile Villeneuve-Saint-Georges",
+    "meta": "Hotel & restaurant · Villeneuve-Saint-Georges"
+   },
+   {
+    "name": "Campanile Melun",
+    "meta": "Near the Collégiale Notre-Dame · Melun"
+   },
+   {
+    "name": "Campanile Créteil",
+    "meta": "Créteil · Val-de-Marne"
+   },
+   {
+    "name": "Hôtel Atrium",
+    "meta": "Suresnes · Hauts-de-Seine"
+   },
+   {
+    "name": "Hôtel Bootcamp by Happyculture",
+    "meta": "Issy-les-Moulineaux · Happyculture collection"
+   }
+  ]
+ },
+ "ar": {
+  "champs": [
+   {
+    "name": "Hôtel Champs-Élysées Friedland",
+    "meta": "الشانزليزيه"
+   },
+   {
+    "name": "Hôtel Colisée",
+    "meta": "6 rue du Colisée · الدائرة 8"
+   },
+   {
+    "name": "Hôtel Saint-Ferdinand",
+    "meta": "الإتوال · الدائرة 17"
+   },
+   {
+    "name": "Hôtel Splendor",
+    "meta": "38 rue Cardinet قرب حديقة مونسو · الدائرة 17"
+   }
+  ],
+  "montmartre": [
+   {
+    "name": "Hôtel Basss",
+    "meta": "شارع ديز آبيس · مونمارتر"
+   },
+   {
+    "name": "Hôtel Frochot",
+    "meta": "بيغال"
+   },
+   {
+    "name": "Kipling Hôtel by Happyculture",
+    "meta": "بلانش · مجموعة Happyculture"
+   },
+   {
+    "name": "Hôtel Joséphine",
+    "meta": "67 rue Blanche · الدائرة 9"
+   }
+  ],
+  "marais": [
+   {
+    "name": "Hôtel Charles V",
+    "meta": "20 rue Saint-Paul · الدائرة 4"
+   },
+   {
+    "name": "Hôtel Jacques de Molay",
+    "meta": "94 rue des Archives · الدائرة 3"
+   },
+   {
+    "name": "Hôtel Neuve",
+    "meta": "rue Neuve-Saint-Pierre · الدائرة 4"
+   }
+  ],
+  "louvre": [
+   {
+    "name": "Hôtel Crayon Rouge",
+    "meta": "شارع كروا دي بوتي شان"
+   },
+   {
+    "name": "Hôtel Handsome",
+    "meta": "83 rue Rambuteau · الدائرة 1"
+   },
+   {
+    "name": "Hôtel Odyssée",
+    "meta": "19 rue Hérold · الدائرة 1"
+   },
+   {
+    "name": "Hôtel Louvre Opéra",
+    "meta": "rue des Moulins · الدائرة 1"
+   }
+  ],
+  "opera": [
+   {
+    "name": "10 Opéra",
+    "meta": "10 rue du Helder · الدائرة 9"
+   },
+   {
+    "name": "Hôtel Aston",
+    "meta": "Cité Bergère، الغران بولفار · الدائرة 9"
+   },
+   {
+    "name": "Hôtel Cardinal",
+    "meta": "rue du Cardinal-Mercier · الدائرة 9"
+   },
+   {
+    "name": "Hôtel Cervantes by Happyculture",
+    "meta": "rue de Berne قرب سان لازار · الدائرة 8 · مجموعة Happyculture"
+   },
+   {
+    "name": "Maison Nabi by Happyculture",
+    "meta": "rue de Parme · الدائرة 9 · مجموعة Happyculture"
+   },
+   {
+    "name": "Hôtel Monsieur",
+    "meta": "rue des Mathurins · الدائرة 8"
+   }
+  ],
+  "germain": [
+   {
+    "name": "Hôtel de Seine",
+    "meta": "rue de Seine · الدائرة 6"
+   },
+   {
+    "name": "Hôtel Légende",
+    "meta": "rue de Rennes · الدائرة 6"
+   },
+   {
+    "name": "Hôtel Trianon Rive Gauche",
+    "meta": "الضفة اليسرى"
+   }
+  ],
+  "montparnasse": [
+   {
+    "name": "La Parisienne Hôtel",
+    "meta": "boulevard du Montparnasse · الدائرة 6"
+   },
+   {
+    "name": "Victoria Palace Hôtel",
+    "meta": "rue Blaise-Desgoffe · الدائرة 6"
+   },
+   {
+    "name": "Hôtel Bob",
+    "meta": "rue Pernety · الدائرة 14"
+   },
+   {
+    "name": "Hôtel Abaca",
+    "meta": "rue de Vaugirard قرب معرض باريس · الدائرة 15"
+   }
+  ],
+  "eiffel": [
+   {
+    "name": "Eiffel Terrasse",
+    "meta": ""
+   },
+   {
+    "name": "Hôtel Grenelle",
+    "meta": ""
+   },
+   {
+    "name": "Résidence Foch",
+    "meta": ""
+   },
+   {
+    "name": "Hôtel Ohm by Happyculture",
+    "meta": "rue Claude-Terrasse، أوتوي · الدائرة 16 · مجموعة Happyculture"
+   }
+  ],
+  "bastille": [
+   {
+    "name": "Hôtel Exquis",
+    "meta": "rue de Charonne · الدائرة 11"
+   }
+  ],
+  "autres": [
+   {
+    "name": "Grand Hôtel",
+    "meta": ""
+   },
+   {
+    "name": "Flanelle Hôtel",
+    "meta": ""
+   },
+   {
+    "name": "Hôtel Easy by Happyculture",
+    "meta": "مجموعة Happyculture"
+   },
+   {
+    "name": "Hôtel Paris Seine",
+    "meta": ""
+   },
+   {
+    "name": "Hôtel Stella",
+    "meta": ""
+   },
+   {
+    "name": "Hôtel Voltaire",
+    "meta": ""
+   },
+   {
+    "name": "The Place Hôtel",
+    "meta": ""
+   }
+  ],
+  "autour": [
+   {
+    "name": "Village Nature Paris",
+    "meta": "فيلنوف لو كونت · سين إي مارن"
+   },
+   {
+    "name": "Campanile Villeneuve-Saint-Georges",
+    "meta": "فندق ومطعم · فيلنوف سان جورج"
+   },
+   {
+    "name": "Campanile Melun",
+    "meta": "قرب كنيسة نوتردام الجماعية · مولان"
+   },
+   {
+    "name": "Campanile Créteil",
+    "meta": "كريتاي · فال دو مارن"
+   },
+   {
+    "name": "Hôtel Atrium",
+    "meta": "سورين · أو دو سين"
+   },
+   {
+    "name": "Hôtel Bootcamp by Happyculture",
+    "meta": "إيسي ليه مولينو · مجموعة Happyculture"
+   }
+  ]
+ }
+}
