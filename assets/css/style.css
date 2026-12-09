@@ -792,6 +792,20 @@ section[id] { scroll-margin-top: 24px; }
 .reviews-link svg { color: #e0a526; }
 .reviews-link:hover { border-color: var(--ink); }
 
+/* Lien « Voir sur Booking » des hôtels testés */
+.booking-link {
+  margin-inline-start: auto; flex-shrink: 0; align-self: center;
+  display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px;
+  border-radius: 999px; background: #003b95; color: #fff;
+  font-size: 12px; font-weight: 600; text-decoration: none; white-space: nowrap; transition: background .2s;
+}
+.booking-link:hover, .booking-link:focus-visible { background: #00224f; color: #fff; }
+[dir="rtl"] .booking-link svg { transform: scaleX(-1); }
+.tried__actions { margin-inline-start: auto; align-self: center; display: inline-flex; gap: 6px; flex: none; }
+.tried__actions .booking-link, .tried__actions .reviews-link { margin-inline-start: 0; }
+.tried-list li { flex-wrap: wrap; row-gap: 8px; }
+.tried-list li > span:not(.tried__check):not(.tried__actions) { flex: 1 1 150px; min-width: 0; }
+
 .rv {
   width: min(560px, calc(100% - 24px));
   max-height: calc(100vh - 48px);

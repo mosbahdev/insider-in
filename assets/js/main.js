@@ -300,6 +300,39 @@
   const slug = (s) =>
     s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 70);
 
+  /* ---------- « Voir sur Booking » à côté de chaque hôtel testé ---------- */
+  // Identifiant d'affilié Booking.com (programme partenaires) : à renseigner une fois l'inscription acceptée.
+  const BOOKING_AID = "";
+  const BK = {
+    fr: { label: "Voir sur Booking", aria: (n) => "Voir " + n + " sur Booking.com", lang: "fr" },
+    en: { label: "View on Booking", aria: (n) => "View " + n + " on Booking.com", lang: "en-gb" },
+    ar: { label: "عرض على Booking", aria: (n) => "عرض " + n + " على Booking.com", lang: "ar" },
+  }[LANG] || null;
+  // Hôtels hors de Paris : on précise la ville pour que la recherche tombe juste.
+  const BK_CITY = { "Hôtel Atrium": "Suresnes", "Hôtel Bootcamp by Happyculture": "Issy-les-Moulineaux" };
+  if (BK) {
+    $$(".tried-list li").forEach((li) => {
+      const n = $(".tried__name", li);
+      if (!n) return;
+      const name = n.textContent.trim();
+      const outside = li.closest("#q-autour");
+      const where = BK_CITY[name] || (outside ? "" : "Paris");
+      const params = new URLSearchParams({ ss: where ? name + ", " + where : name, lang: BK.lang });
+      if (BOOKING_AID) params.set("aid", BOOKING_AID);
+      const a = document.createElement("a");
+      a.className = "booking-link";
+      a.href = "https://www.booking.com/searchresults.html?" + params.toString();
+      a.target = "_blank";
+      a.rel = "nofollow sponsored noopener";
+      a.setAttribute("aria-label", BK.aria(name));
+      a.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>' + BK.label;
+      const box = document.createElement("span");
+      box.className = "tried__actions";
+      box.appendChild(a);
+      li.appendChild(box);
+    });
+  }
+
   // Les hôtels testés reçoivent un identifiant tiré de leur nom (identique dans les 3 langues).
   $$(".tried-list li").forEach((li) => {
     const n = $(".tried__name", li);
@@ -318,7 +351,7 @@
       btn.type = "button";
       if (el.matches(".tried-list li")) {
         btn.className = "reviews-link";
-        el.appendChild(btn);
+        ($(".tried__actions", el) || el).appendChild(btn);
       } else {
         btn.className = "reviews-btn";
         $(".place__body", el).appendChild(btn);
