@@ -1,10 +1,12 @@
-# Ajoute à hotels.html (FR, EN, AR) la liste officielle de tous les hôtels classés de Paris,
-# rangés dans les mêmes grands quartiers que « Les hôtels testés ».
+# Fusionne dans hotels.html (FR, EN, AR) la liste officielle de tous les hôtels classés de Paris
+# avec « Les hôtels testés » : chaque grand quartier (#q-…) garde ses hôtels testés en tête,
+# marqués « Testé · j'y ai séjourné », puis tous les autres hôtels classés de ses arrondissements.
 # Source : Atout France, « Hébergements touristiques classés en France », data.gouv.fr, Licence Ouverte (etalab).
 # Usage (depuis la racine du dépôt) :
 #   python3 wp-integration/data/hotels-classes.py            # télécharge le CSV du jour
 #   python3 wp-integration/data/hotels-classes.py fichier.csv
-# Idempotent : relancer le script remplace le bloc entre les marqueurs.
+# Idempotent : relancer le script remplace ce qu'il avait ajouté.
+# Si vous relancez hotels-quartiers.py (hôtels testés), relancez ce script ensuite.
 import csv, html, io, re, sys, urllib.request
 from datetime import date
 
@@ -41,27 +43,64 @@ ARRS = {
   "montparnasse": "14, 15", "eiffel": "7, 16", "bastille": "11", "autres": "5, 10, 12, 13, 19, 20",
 }
 T = {
-  "fr": {"col": 0, "title": "Tous les hôtels classés de Paris.",
-         "note": "La liste officielle des hôtels classés de 1 à 5 étoiles, rangée par grand quartier. Ce ne sont pas des hôtels testés par nous : pour un avis, demandez-nous.",
-         "search": "Nom, rue ou arrondissement…", "search_label": "Rechercher un hôtel classé", "count": "hôtels",
-         "all": "Toutes", "stars_label": "Filtrer par étoiles", "nav": "Aller au quartier", "arr": "arr.",
-         "empty": "Aucun hôtel classé ne correspond à cette recherche.", "rooms": "ch.",
-         "source": 'Source : <a href="%s" target="_blank" rel="noopener">Atout France, hébergements touristiques classés (data.gouv.fr)</a>, Licence Ouverte. Données du %s.',
+  "fr": {"col": 0, "title": "Les hôtels de Paris, quartier par quartier.",
+         "note": "Dans chaque quartier : tous les hôtels classés de 1 à 5 étoiles (liste officielle), et en tête ceux où nous avons séjourné nous-mêmes, marqués <b>Testé</b>. Demandez-nous notre avis avant de réserver.",
+         "search": "Nom, rue ou arrondissement…", "search_label": "Rechercher un hôtel", "count": "hôtels",
+         "all": "Toutes", "stars_label": "Filtrer par étoiles", "arr": "arr.",
+         "empty": "Aucun hôtel ne correspond à cette recherche.", "rooms": "ch.",
+         "badge": "Testé · j'y ai séjourné",
+         "more": lambda n, arrs: "Voir les %d autres hôtels classés <small>(%s)</small>" % (n, arrs) if n > 1 else "Voir l'autre hôtel classé <small>(%s)</small>" % arrs,
+         "source": 'Hôtels classés : <a href="%s" target="_blank" rel="noopener">Atout France, hébergements touristiques classés (data.gouv.fr)</a>, Licence Ouverte. Données du %s.',
          "star": lambda n: "%d étoile%s" % (n, "s" if n > 1 else "")},
-  "en": {"col": 1, "title": "Every classified hotel in Paris.",
-         "note": "The official list of 1 to 5-star classified hotels, sorted by area. These are not hotels we have tested: ask us for an opinion.",
-         "search": "Name, street or district…", "search_label": "Search a classified hotel", "count": "hotels",
-         "all": "All", "stars_label": "Filter by stars", "nav": "Jump to an area", "arr": "arr.",
-         "empty": "No classified hotel matches this search.", "rooms": "rooms",
-         "source": 'Source: <a href="%s" target="_blank" rel="noopener">Atout France, classified tourist accommodation (data.gouv.fr)</a>, Open Licence. Data as of %s.',
+  "en": {"col": 1, "title": "Paris hotels, area by area.",
+         "note": "In each area: every 1 to 5-star classified hotel (official list), with the ones we have stayed in ourselves at the top, marked <b>Tested</b>. Ask us for our opinion before you book.",
+         "search": "Name, street or district…", "search_label": "Search a hotel", "count": "hotels",
+         "all": "All", "stars_label": "Filter by stars", "arr": "arr.",
+         "empty": "No hotel matches this search.", "rooms": "rooms",
+         "badge": "Tested · I stayed here",
+         "more": lambda n, arrs: "See the %d other classified hotels <small>(%s)</small>" % (n, arrs) if n > 1 else "See the other classified hotel <small>(%s)</small>" % arrs,
+         "source": 'Classified hotels: <a href="%s" target="_blank" rel="noopener">Atout France, classified tourist accommodation (data.gouv.fr)</a>, Open Licence. Data as of %s.',
          "star": lambda n: "%d star%s" % (n, "s" if n > 1 else "")},
-  "ar": {"col": 2, "title": "كل الفنادق المصنّفة في باريس.",
-         "note": "القائمة الرسمية للفنادق المصنّفة من نجمة إلى 5 نجوم، مرتّبة حسب الحيّ. هذه ليست فنادق جرّبناها بأنفسنا: اسألونا عن رأينا.",
-         "search": "الاسم أو الشارع أو الدائرة…", "search_label": "ابحث عن فندق مصنّف", "count": "فندقًا",
-         "all": "الكل", "stars_label": "التصفية حسب النجوم", "nav": "انتقل إلى الحيّ", "arr": "",
-         "empty": "لا يوجد فندق مصنّف يطابق هذا البحث.", "rooms": "غرفة",
-         "source": 'المصدر: <a href="%s" target="_blank" rel="noopener">Atout France، قائمة أماكن الإقامة السياحية المصنّفة (data.gouv.fr)</a>، الرخصة المفتوحة. بيانات <bdi dir="ltr">%s</bdi>.',
+  "ar": {"col": 2, "title": "فنادق باريس، حيًّا بحيّ.",
+         "note": "في كل حيّ: كل الفنادق المصنّفة من نجمة إلى 5 نجوم (القائمة الرسمية)، وفي أعلاها الفنادق التي أقمنا فيها بأنفسنا، مع علامة <b>مجرَّب</b>. اسألونا عن رأينا قبل الحجز.",
+         "search": "الاسم أو الشارع أو الدائرة…", "search_label": "ابحث عن فندق", "count": "فندقًا",
+         "all": "الكل", "stars_label": "التصفية حسب النجوم", "arr": "",
+         "empty": "لا يوجد فندق يطابق هذا البحث.", "rooms": "غرفة",
+         "badge": "مجرَّب · أقمتُ فيه",
+         "more": lambda n, arrs: "عرض الفنادق المصنّفة الأخرى (%d) <small>(%s)</small>" % (n, arrs),
+         "source": 'الفنادق المصنّفة: <a href="%s" target="_blank" rel="noopener">Atout France، قائمة أماكن الإقامة السياحية المصنّفة (data.gouv.fr)</a>، الرخصة المفتوحة. بيانات <bdi dir="ltr">%s</bdi>.',
          "star": lambda n: "%d %s" % (n, "نجمة" if n == 1 else "نجوم")},
+}
+# Hôtel testé (nom affiché dans hotels.html) -> nom dans la liste Atout France (après nice()).
+# Seulement les correspondances sûres ; un hôtel testé absent d'ici reste affiché sans étoiles.
+TESTED = {
+  "Hôtel Champs-Élysées Friedland": "Hotel Le Friedland",
+  "Hôtel Colisée": "Hôtel le Colisée",
+  "Hôtel Saint-Ferdinand": "Hôtel Étoile Saint Ferdinand",
+  "Hôtel Splendor": "Hôtel Splendor",
+  "Hôtel Basss": "Hôtel Basss",
+  "Kipling Hôtel by Happyculture": "R.kipling Hôtel",
+  "Hôtel Joséphine": "Hôtel Joséphine",
+  "Hôtel Charles V": "Hôtel Charles V",
+  "Hôtel Jacques de Molay": "Hôtel Jacques de Molay",
+  "Hôtel Neuve": "Hôtel de Neuve by Happyculture",
+  "Hôtel Crayon Rouge": "Hôtel Crayon Rouge",
+  "Hôtel Handsome": "Hôtel Handsome",
+  "Hôtel Odyssée": "Hôtel Odyssey",
+  "Hôtel Louvre Opéra": "Hôtel Paris Louvre Opéra",
+  "Hôtel Aston": "Hôtel Aston",
+  "Hôtel Cardinal": "Hôtel le Cardinal",
+  "Hôtel Cervantes by Happyculture": "Hôtel Cervantes",
+  "Maison Nabi by Happyculture": "Hôtel la Maison Nabis",
+  "Hôtel de Seine": "Hôtel de Seine",
+  "Hôtel Trianon Rive Gauche": "Hôtel Trianon Rive Gauche",
+  "Victoria Palace Hôtel": "Victoria Palace Hôtel",
+  "Hôtel Bob": "Bob Hôtel & Coworking",
+  "Hôtel Abaca": "Hôtel Abaca Messidor",
+  "Résidence Foch": "Hôtel Résidence Foch",
+  "Hôtel Ohm by Happyculture": "Hôtel Ohm by Happyculture",
+  "Hôtel Exquis": "Hôtel Exquis",
+  "Flanelle Hôtel": "Hôtel Flanelles",
 }
 PREP = {"de", "du", "des", "et", "à", "au", "aux", "sur", "en", "by", "the", "of", "and", "d"}
 ART = {"la", "le", "les", "l"}
@@ -125,74 +164,85 @@ def load(path):
   return hotels
 
 STAR = '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8Z"/></svg>'
+I = "            "
 
-def section(hotels, lang, day):
-  t = T[lang]
+def classed_li(h, t, lang):
   e = html.escape
-  out = ["    <!-- ============ HÔTELS CLASSÉS (début) ============ -->",
-         '    <section class="section" id="classes" style="padding-top: 0;">',
-         '      <div class="wrap">',
-         '        <div class="head reveal">',
-         '          <h2 class="h2">%s</h2>' % t["title"],
-         '          <p class="muted head__note">%s</p>' % t["note"],
-         "        </div>",
-         '        <div class="tried-bar reveal">',
-         '          <label class="tried-search">',
-         '            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
-         '            <input type="search" id="classed-search" placeholder="%s" aria-label="%s" autocomplete="off">' % (t["search"], t["search_label"]),
-         "          </label>",
-         '          <p class="tried-count"><strong id="classed-count">%d</strong> %s</p>' % (len(hotels), t["count"]),
-         "        </div>",
-         '        <div class="classed-stars" role="group" aria-label="%s">' % t["stars_label"],
-         '          <button type="button" data-stars="all" aria-pressed="true">%s</button>' % t["all"]]
-  for n in range(5, 0, -1):
-    out.append('          <button type="button" data-stars="%d" aria-pressed="false" aria-label="%s">%d %s</button>' % (n, t["star"](n), n, STAR))
-  out.append("        </div>")
-  out.append('        <nav class="tried-nav" aria-label="%s">' % t["nav"])
-  for qid in ORDER:
-    out.append('          <a href="#c-%s">%s</a>' % (qid, NAMES[qid][t["col"]]))
-  out.append("        </nav>")
-  out.append('        <div class="classed">')
-  for qid in ORDER:
-    group = sorted((h for h in hotels if h["q"] == qid), key=lambda h: (-h["stars"], h["name"].lower()))
-    if not group:
-      continue
-    out.append('          <details class="classed__group" id="c-%s">' % qid)
-    out.append('            <summary><span class="classed__title">%s</span><span class="classed__arr">%s</span><span class="classed__n">%d</span></summary>' % (
-      NAMES[qid][t["col"]], arr_list(qid, lang), len(group)))
-    out.append('            <ul class="classed-list">')
-    for h in group:
-      name = "<bdi>%s</bdi>" % e(h["name"])
-      if h["site"]:
-        name = '<a href="%s" target="_blank" rel="noopener nofollow">%s</a>' % (e(h["site"], quote=True), name)
-      rooms = (" · %s %s" % (h["rooms"], t["rooms"])) if h["rooms"].isdigit() else ""
-      out.append('              <li data-stars="%d"><span class="classed__name">%s</span><span class="classed__stars" role="img" aria-label="%s">%s</span><span class="classed__addr"><bdi>%s</bdi> · %s%s</span></li>' % (
-        h["stars"], name, t["star"](h["stars"]), "★" * h["stars"], e(h["addr"]), arr_label(h["cp"], lang), rooms))
-    out.append("            </ul>")
-    out.append("          </details>")
-  out.append("        </div>")
-  out.append('        <p class="empty" id="classed-empty" hidden>%s</p>' % t["empty"])
-  out.append('        <p class="classed-source">%s</p>' % (t["source"] % (DATASET, day)))
-  out.append("      </div>")
-  out.append("    </section>")
-  out.append("    <!-- ============ HÔTELS CLASSÉS (fin) ============ -->")
-  return "\n".join(out)
+  name = "<bdi>%s</bdi>" % e(h["name"])
+  if h["site"]:
+    name = '<a href="%s" target="_blank" rel="noopener nofollow">%s</a>' % (e(h["site"], quote=True), name)
+  rooms = (" · %s %s" % (h["rooms"], t["rooms"])) if h["rooms"].isdigit() else ""
+  return '<li data-stars="%d"><span class="classed__name">%s</span><span class="classed__stars" role="img" aria-label="%s">%s</span><span class="classed__addr"><bdi>%s</bdi> · %s%s</span></li>' % (
+    h["stars"], name, t["star"](h["stars"]), "★" * h["stars"], e(h["addr"]), arr_label(h["cp"], lang), rooms)
+
+def clean(page):
+  """Retire tout ce que ce script avait ajouté (pour pouvoir le relancer)."""
+  page = re.sub(r"\n?[ ]*<!-- classés:début -->.*?<!-- classés:fin -->", "", page, flags=re.S)
+  page = re.sub(r'<span class="tried__tags">.*?</span></span>', "", page)
+  page = re.sub(r'<li data-stars="\d">(<span class="tried__check")', r"<li>\1", page)
+  # Ancienne section séparée « Tous les hôtels classés »
+  page = re.sub(r"\n*    <!-- =+ HÔTELS CLASSÉS \(début\) =+ -->.*?<!-- =+ HÔTELS CLASSÉS \(fin\) =+ -->", "", page, flags=re.S)
+  return page
+
+def merge(page, hotels, lang, day):
+  t = T[lang]
+  page = clean(page)
+  by_name = {h["name"].lower(): h for h in hotels}
+  used, total = set(), 0
+  # 1. Hôtels testés : étoiles et mention « Testé »
+  def tested(m):
+    li, name = m.group(0), m.group(1)
+    h = by_name.get(TESTED.get(html.unescape(name), "").lower())
+    tags = '<span class="tried__tags"><span class="tried__badge">%s</span>' % t["badge"]
+    if h:
+      used.add(id(h))
+      tags += '<span class="classed__stars" role="img" aria-label="%s">%s</span>' % (t["star"](h["stars"]), "★" * h["stars"])
+      li = li.replace("<li>", '<li data-stars="%d">' % h["stars"], 1)
+    return li.replace('</span><span class="tried__meta">', '</span>%s</span><span class="tried__meta">' % tags, 1) if 'tried__meta' in li \
+      else li.replace('</span></span></li>', '</span>%s</span></span></li>' % tags, 1)
+  page = re.sub(r'<li><span class="tried__check".*?<span class="tried__name">([^<]*)</span>.*?</li>', tested, page)
+  # 2. Les autres hôtels classés de chaque quartier, sous ses hôtels testés
+  def group(m):
+    nonlocal total
+    qid, body = m.group(1), m.group(2)
+    tested_n = body.count('class="tried__name"')
+    rest = sorted((h for h in hotels if h["q"] == qid and id(h) not in used), key=lambda h: (-h["stars"], h["name"].lower()))
+    n = tested_n + len(rest)
+    total += n
+    body = re.sub(r"(<h3>.*?) <span>\d+</span></h3>", lambda x: "%s <span>%d</span></h3>" % (x.group(1), n), body, count=1)
+    if rest:
+      more = ["<!-- classés:début -->", '<details class="tried__more">',
+              '  <summary>%s</summary>' % t["more"](len(rest), arr_list(qid, lang)),
+              '  <ul class="classed-list">'] + ["    " + classed_li(h, t, lang) for h in rest] + ["  </ul>", "</details>", "<!-- classés:fin -->"]
+      body = body.replace("</ul>", "</ul>\n" + "\n".join(I + x for x in more), 1)
+    return m.group(0)[:m.start(2) - m.start(0)] + body + "\n          </div>"
+  page = re.sub(r'(?s)<div class="tried__group tried__group--q[^"]*" id="q-([\w-]+)">(.*?</ul>)\n          </div>', group, page)
+  # 3. En-tête, compteur, étoiles et source
+  sec = page.index('id="testes"')
+  end = page.index("</section>", sec)
+  part = page[sec:end]
+  part = re.sub(r'<h2 class="h2">.*?</h2>', '<h2 class="h2">%s</h2>' % t["title"], part, count=1)
+  part = re.sub(r'<p class="muted head__note">.*?</p>', '<p class="muted head__note">%s</p>' % t["note"], part, count=1)
+  part = re.sub(r'(<input type="search" id="tried-search") placeholder="[^"]*" aria-label="[^"]*"', r'\1 placeholder="%s" aria-label="%s"' % (t["search"], t["search_label"]), part, count=1)
+  part = re.sub(r'<strong id="tried-count">\d+</strong> [^<]*</p>', '<strong id="tried-count">%d</strong> %s</p>' % (total, t["count"]), part, count=1)
+  part = re.sub(r'<p class="empty" id="tried-empty" hidden>.*?</p>', '<p class="empty" id="tried-empty" hidden>%s</p>' % t["empty"], part, count=1)
+  stars = ['<!-- classés:début -->', '<div class="classed-stars" role="group" aria-label="%s">' % t["stars_label"],
+           '  <button type="button" data-stars="all" aria-pressed="true">%s</button>' % t["all"]]
+  for k in range(5, 0, -1):
+    stars.append('  <button type="button" data-stars="%d" aria-pressed="false" aria-label="%s">%d %s</button>' % (k, t["star"](k), k, STAR))
+  stars += ["</div>", "<!-- classés:fin -->"]
+  part = part.replace('        <nav class="tried-nav"', "\n".join("        " + x for x in stars) + '\n        <nav class="tried-nav"', 1)
+  src = ["<!-- classés:début -->", '<p class="classed-source">%s</p>' % (t["source"] % (DATASET, day)), "<!-- classés:fin -->"]
+  part = re.sub(r'(<p class="empty" id="tried-empty" hidden>.*?</p>)', lambda x: x.group(1) + "\n" + "\n".join("        " + y for y in src), part, count=1)
+  return page[:sec] + part + page[end:], total
 
 def main():
   hotels = load(sys.argv[1] if len(sys.argv) > 1 else None)
-  d = date.today()
-  days = {"fr": d.strftime("%d/%m/%Y"), "en": d.strftime("%d/%m/%Y"), "ar": d.strftime("%d/%m/%Y")}
+  day = date.today().strftime("%d/%m/%Y")
   for path, lang in [("hotels.html", "fr"), ("en/hotels.html", "en"), ("ar/hotels.html", "ar")]:
     page = open(path, encoding="utf-8").read()
-    block = section(hotels, lang, days[lang])
-    m = re.search(r"    <!-- =+ HÔTELS CLASSÉS \(début\) =+ -->.*?<!-- =+ HÔTELS CLASSÉS \(fin\) =+ -->", page, flags=re.S)
-    if m:
-      page = page[:m.start()] + block + page[m.end():]
-    else:
-      start = page.index('<section class="section" id="testes"')
-      end = page.index("</section>", start) + len("</section>")
-      page = page[:end] + "\n\n" + block + page[end:]
+    page, total = merge(page, hotels, lang, day)
     open(path, "w", encoding="utf-8").write(page)
-    print(path, len(hotels), "hôtels classés")
+    print(path, total, "hôtels")
 
 main()

@@ -13,7 +13,7 @@ require "json"
 DIRS = { "" => :fr, "en/" => :en, "ar/" => :ar }
 PAGES = %w[restaurants hotels activites a-visiter]
 OTHER_PAGES = %w[restaurants hotels activites a-visiter reserver salons]
-VERSION = "38"
+VERSION = "39"
 
 def strip(h) = h.to_s.gsub(/<[^>]+>/, "").gsub("&amp;", "&").gsub(/\s+/, " ").strip
 def esc(s) = s.to_s.gsub("&", "&amp;").gsub("<", "&lt;").gsub(">", "&gt;").gsub('"', "&quot;")
@@ -109,7 +109,7 @@ T = {
     desc: "Le guide de Paris par ceux qui y vivent : restaurants, boulangeries, hôtels, sorties et adresses près de vous.",
     day: "Bonjour, on fait <em>quoi aujourd'hui ?</em>", night: "Bonsoir, on sort <em>où ce soir ?</em>",
     themes: "Thèmes", search: "Un resto, un quartier, une envie…", search_label: "Rechercher dans le guide",
-    picks: "En ce moment à Paris", all: "Tout voir", agenda_all: "Tout l'agenda", hotels_h: "Où dormir à Paris ?", hotels_lead: "Nos hôtels testés, quartier par quartier.", hotels_all: "Tous les hôtels", hotels_n: "%d hôtels testés", hotels_one: "1 hôtel testé", hotels_more: "et %d autres", hotels_more1: "et 1 autre", map_label: "Carte de toutes nos adresses", envies_h: "Envie de…",
+    picks: "En ce moment à Paris", all: "Tout voir", agenda_all: "Tout l'agenda", hotels_h: "Où dormir à Paris ?", hotels_lead: "Tous les hôtels classés, quartier par quartier, et ceux où nous avons séjourné.", hotels_tot: "%d hôtels", hotels_t: "%d testés", hotels_t1: "1 testé", hotels_all: "Tous les hôtels", hotels_n: "%d hôtels testés", hotels_one: "1 hôtel testé", hotels_more: "et %d autres", hotels_more1: "et 1 autre", map_label: "Carte de toutes nos adresses", envies_h: "Envie de…",
     near: "Près de vous", near_default: "Le Marais", around: "Autour de moi", map: "Carte",
     tab_home: "Accueil", tab_explore: "Explorer", tab_agenda: "Agenda", tab_fav: "Favoris",
     fav_h1: "Mes <em>favoris</em>", fav_lead: "Les adresses que vous avez aimées, gardées sur cet appareil.",
@@ -126,7 +126,7 @@ T = {
     desc: "The Paris guide by people who live there: restaurants, bakeries, hotels, outings and places near you.",
     day: "Good morning, what shall we <em>do today?</em>", night: "Good evening, where shall we <em>go tonight?</em>",
     themes: "Themes", search: "A restaurant, a neighbourhood, a craving…", search_label: "Search the guide",
-    picks: "Happening in Paris", all: "See all", agenda_all: "Full agenda", hotels_h: "Where to stay in Paris?", hotels_lead: "Our tried-and-tested hotels, area by area.", hotels_all: "All hotels", hotels_n: "%d tested hotels", hotels_one: "1 tested hotel", hotels_more: "and %d more", hotels_more1: "and 1 more", map_label: "Map of all our places", envies_h: "In the mood for…",
+    picks: "Happening in Paris", all: "See all", agenda_all: "Full agenda", hotels_h: "Where to stay in Paris?", hotels_lead: "Every classified hotel, area by area, and the ones we have stayed in.", hotels_tot: "%d hotels", hotels_t: "%d tested", hotels_t1: "1 tested", hotels_all: "All hotels", hotels_n: "%d tested hotels", hotels_one: "1 tested hotel", hotels_more: "and %d more", hotels_more1: "and 1 more", map_label: "Map of all our places", envies_h: "In the mood for…",
     near: "Near you", near_default: "Le Marais", around: "Around me", map: "Map",
     tab_home: "Home", tab_explore: "Explore", tab_agenda: "Agenda", tab_fav: "Favourites",
     fav_h1: "My <em>favourites</em>", fav_lead: "The places you liked, saved on this device.",
@@ -143,7 +143,7 @@ T = {
     desc: "دليل باريس من سكانها: مطاعم ومخابز وفنادق ونزهات وعناوين بالقرب منك.",
     day: "صباح الخير، <em>ماذا نفعل اليوم؟</em>", night: "مساء الخير، <em>أين نخرج الليلة؟</em>",
     themes: "مواضيع", search: "مطعم، حيّ، رغبة…", search_label: "ابحث في الدليل",
-    picks: "يحدث الآن في باريس", all: "عرض الكل", agenda_all: "كل المواعيد", hotels_h: "أين تقيم في باريس؟", hotels_lead: "فنادق جرّبناها، حيّاً بحيّ.", hotels_all: "كل الفنادق", hotels_n: "%d فنادق مجرَّبة", hotels_one: "فندق واحد مجرَّب", hotels_more: "و%d فنادق أخرى", hotels_more1: "وفندق آخر", map_label: "خريطة كل عناويننا", envies_h: "رغبة في…",
+    picks: "يحدث الآن في باريس", all: "عرض الكل", agenda_all: "كل المواعيد", hotels_h: "أين تقيم في باريس؟", hotels_lead: "كل الفنادق المصنّفة حيًّا بحيّ، والفنادق التي أقمنا فيها.", hotels_tot: "%d فندقًا", hotels_t: "%d مجرَّبة", hotels_t1: "1 مجرَّب", hotels_all: "كل الفنادق", hotels_n: "%d فنادق مجرَّبة", hotels_one: "فندق واحد مجرَّب", hotels_more: "و%d فنادق أخرى", hotels_more1: "وفندق آخر", map_label: "خريطة كل عناويننا", envies_h: "رغبة في…",
     near: "بالقرب منك", near_default: "لو ماريه", around: "حولي", map: "الخريطة",
     tab_home: "الرئيسية", tab_explore: "استكشف", tab_agenda: "المواعيد", tab_fav: "المفضلة",
     fav_h1: "<em>مفضلاتي</em>", fav_lead: "العناوين التي أعجبتك، محفوظة على هذا الجهاز.",
@@ -226,7 +226,10 @@ DIRS.each do |dir, lang|
   hp = File.read("#{dir}hotels.html", encoding: "utf-8")
   areas = hp.scan(%r{<div class="tried__group tried__group--q[^"]*" id="q-([\w-]+)">\s*<div class="tried__head"><span class="tried__pic"><img src="([^"]+)"[^>]*></span><div><h3>(.*?) <span>(\d+)</span></h3>.*?<ul class="tried-list">(.*?)</ul>}m).map do |qid, img, h, n, ul|
     names = ul.scan(%r{tried__name">([^<]*)<}).flatten
-    count = n.to_i == 1 ? t[:hotels_one] : t[:hotels_n].sub("%d", n)
+    count = names.size == 1 ? t[:hotels_one] : t[:hotels_n].sub("%d", names.size.to_s)
+    if n.to_i > names.size # quartier avec la liste des hôtels classés : « 274 hôtels · 4 testés »
+      count = t[:hotels_tot].sub("%d", n) + " · " + (names.size == 1 ? t[:hotels_t1] : t[:hotels_t].sub("%d", names.size.to_s))
+    end
     rest = names.size - 3
     more = rest == 1 ? " " + t[:hotels_more1] : rest > 1 ? " " + t[:hotels_more].sub("%d", rest.to_s) : ""
     %(<article class="big mc-area"><span class="ph"><img src="#{img}" alt="" loading="lazy"></span>) +
