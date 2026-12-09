@@ -801,7 +801,7 @@ section[id] { scroll-margin-top: 24px; }
 }
 .booking-link:hover, .booking-link:focus-visible { background: var(--bk, #003b95); filter: brightness(.8); color: #fff; }
 [dir="rtl"] .booking-link svg { transform: scaleX(-1); }
-.tried__actions { margin-inline-start: auto; align-self: center; display: inline-flex; gap: 6px; flex: none; }
+.tried__actions { margin-inline-start: auto; align-self: center; display: inline-flex; flex-wrap: wrap; gap: 6px; flex: 0 1 auto; max-width: 100%; }
 .tried__actions .booking-link, .tried__actions .reviews-link { margin-inline-start: 0; }
 .classed__actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 .classed__actions .booking-link { margin-inline-start: 0; }
@@ -1423,3 +1423,31 @@ section[id] { scroll-margin-top: 24px; }
 .classed__addr { grid-column: 1 / -1; font-size: 13px; color: var(--ink-soft); }
 .classed-source { margin-top: 18px; font-size: 12px; color: var(--ink-soft); }
 .classed-source a { color: inherit; text-decoration: underline; }
+
+/* ---------- Quartiers : hôtels testés + tous les hôtels classés ---------- */
+.tried__tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 4px 0 2px; }
+.tried__badge {
+  display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px;
+  background: #1f7a4d; color: #fff; font-size: 11.5px; font-weight: 600; letter-spacing: .01em;
+}
+.tried__badge::before { content: "✓"; margin-inline-end: 5px; }
+.tried__more { margin-top: 14px; }
+.tried__more[hidden] { display: none; }
+.tried__more > summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px; flex-wrap: nowrap;
+  padding: 11px 16px; border-radius: 999px; background: var(--white); border: 1px solid var(--line);
+  font-size: 14px; font-weight: 600; color: var(--ink); transition: background .2s, color .2s, border-color .2s;
+}
+.tried__more > summary::-webkit-details-marker { display: none; }
+.tried__more > summary small { font-weight: 500; color: var(--ink-soft); white-space: nowrap; }
+.tried__more > summary::after { content: "+"; margin-inline-start: auto; font-size: 20px; line-height: 1; }
+.tried__more[open] > summary::after { content: "–"; }
+.tried__more > summary:hover { border-color: var(--ink); }
+.tried__more .classed-list { padding-top: 6px; }
+.tried__group--q:has(.tried__more[open]) { grid-column: 1 / -1; }
+.classed-list li.is-tested .tried__tags { grid-column: 1 / -1; margin: 2px 0 0; }
+.classed-list li.is-tested .classed__name { font-weight: 700; }
+.classed-list li.is-tested .reviews-link { margin-inline-start: 0; }
+.tried__group--q > .classed-list { padding-top: 8px; }
+.classed-list li.is-tested { border-inline-start: 3px solid #1f7a4d; padding-inline-start: 10px; background: linear-gradient(90deg, rgba(31,122,77,.07), transparent 70%); }
+[dir="rtl"] .classed-list li.is-tested { background: linear-gradient(270deg, rgba(31,122,77,.07), transparent 70%); }

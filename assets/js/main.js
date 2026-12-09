@@ -131,69 +131,42 @@
     });
   }
 
-  /* ---------- Recherche dans les hôtels testés ---------- */
+  /* ---------- Hôtels par quartier : recherche + étoiles (testés et classés) ---------- */
   const triedSearch = $("#tried-search");
   if (triedSearch) {
-    const norm = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+    const norm = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
     const groups = $$(".tried__group");
     const count = $("#tried-count");
     const none = $("#tried-empty");
-    triedSearch.addEventListener("input", () => {
-      const q = norm(triedSearch.value.trim());
-      let total = 0;
-      groups.forEach((g) => {
-        let n = 0;
-        $$(".tried-list li", g).forEach((li) => {
-          const ok = !q || norm(li.textContent).includes(q);
-          li.hidden = !ok;
-          if (ok) n++;
-        });
-        g.hidden = n === 0;
-        total += n;
-      });
-      count.textContent = total;
-      none.hidden = total > 0;
-    });
-  }
-
-  /* ---------- Tous les hôtels classés : recherche + étoiles ---------- */
-  const classedSearch = $("#classed-search");
-  if (classedSearch) {
-    const norm = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
-    const groups = $$(".classed__group");
-    const count = $("#classed-count");
-    const none = $("#classed-empty");
     const starBtns = $$(".classed-stars button");
     let stars = "all";
-    const items = groups.map((g) => $$("li", g).map((li) => [li, norm(li.textContent)]));
+    const items = groups.map((g) => $$(".tried-list li, .classed-list li", g).map((li) => [li, norm(li.textContent)]));
     const run = () => {
-      const q = norm(classedSearch.value.trim());
+      const q = norm(triedSearch.value.trim());
       let total = 0;
       groups.forEach((g, i) => {
-        let n = 0;
+        let n = 0, more = 0;
         items[i].forEach(([li, text]) => {
           const ok = (stars === "all" || li.dataset.stars === stars) && (!q || text.includes(q));
           li.hidden = !ok;
-          if (ok) n++;
+          if (ok) { n++; if (li.closest(".tried__more")) more++; }
         });
         g.hidden = n === 0;
-        $(".classed__n", g).textContent = n;
-        if (q) g.open = n > 0;
+        const d = $(".tried__more", g);
+        if (d) {
+          d.hidden = more === 0;
+          if (q) d.open = more > 0;
+        }
         total += n;
       });
       count.textContent = total;
       none.hidden = total > 0;
     };
-    classedSearch.addEventListener("input", run);
+    triedSearch.addEventListener("input", run);
     starBtns.forEach((b) => b.addEventListener("click", () => {
       stars = b.dataset.stars;
       starBtns.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
       run();
-    }));
-    // Les pastilles de quartier ouvrent le groupe visé
-    $$('.tried-nav a[href^="#c-"]').forEach((a) => a.addEventListener("click", () => {
-      const g = $(a.getAttribute("href"));
-      if (g) g.open = true;
     }));
   }
 
@@ -307,12 +280,12 @@
   const PLATFORMS = [
     { id: "booking", on: true, name: "Booking", color: "#003b95", aff: "",
       url: (q, lang, aff) => "https://www.booking.com/searchresults.html?" + new URLSearchParams(Object.assign({ ss: q, lang: { fr: "fr", en: "en-gb", ar: "ar" }[lang] || "fr" }, aff ? { aid: aff } : {})) },
-    { id: "expedia", on: false, name: "Expedia", color: "#1e243a", aff: "",
-      url: (q) => "https://www.expedia.fr/Hotel-Search?" + new URLSearchParams({ destination: q }) },
-    { id: "hotelscom", on: false, name: "Hotels.com", color: "#d32f2f", aff: "",
-      url: (q) => "https://fr.hotels.com/Hotel-Search?" + new URLSearchParams({ destination: q }) },
-    { id: "agoda", on: false, name: "Agoda", color: "#5c2d91", aff: "",
-      url: (q) => "https://www.agoda.com/search?" + new URLSearchParams({ textToSearch: q }) },
+    { id: "expedia", on: true, name: "Expedia", color: "#1e243a", aff: "",
+      url: (q, lang) => "https://www." + (lang === "fr" ? "expedia.fr" : "expedia.com") + "/Hotel-Search?" + new URLSearchParams({ destination: q }) },
+    { id: "hotelscom", on: true, name: "Hotels.com", color: "#d32f2f", aff: "",
+      url: (q, lang) => "https://" + (lang === "fr" ? "fr" : "www") + ".hotels.com/Hotel-Search?" + new URLSearchParams({ destination: q }) },
+    { id: "agoda", on: true, name: "Agoda", color: "#5c2d91", aff: "",
+      url: (q, lang) => "https://www.agoda.com/" + ({ fr: "fr-fr/", ar: "ar-ae/" }[lang] || "") + "search?" + new URLSearchParams({ textToSearch: q }) },
   ].filter((p) => p.on);
   const BTXT = {
     fr: { one: (p) => "Voir sur " + p, aria: (n, p) => "Voir " + n + " sur " + p },
@@ -334,7 +307,7 @@
     return a;
   });
   if (BTXT && PLATFORMS.length) {
-    // Hôtels testés
+    // Hôtels testés (ancienne liste séparée)
     $$(".tried-list li").forEach((li) => {
       const n = $(".tried__name", li);
       if (!n) return;
@@ -345,28 +318,45 @@
       bookLinks(name, where ? name + ", " + where : name).forEach((a) => box.appendChild(a));
       li.appendChild(box);
     });
-    // Hôtels classés (liste Atout France) : boutons créés à l'ouverture du quartier
-    $$(".classed__group").forEach((g) => {
+    // Listes par quartier (hôtels classés + testés) : boutons créés à l'ouverture de la liste
+    const fillList = (root) => {
+      $$(".classed-list li", root).forEach((li) => {
+        const n = $(".classed__name", li);
+        if (!n) return;
+        const name = n.textContent.trim();
+        const where = BK_CITY[name] || (li.closest("#q-autour") ? "" : "Paris");
+        let box = $(".classed__actions", li);
+        if (!box) {
+          box = document.createElement("span");
+          box.className = "classed__actions";
+          li.appendChild(box);
+        }
+        box.prepend(...bookLinks(name, where ? name + ", " + where : name));
+      });
+    };
+    $$(".classed__group, .tried__more").forEach((g) => {
       const fill = () => {
         if (g.dataset.bk) return;
         g.dataset.bk = "1";
-        $$(".classed-list li", g).forEach((li) => {
-          const n = $(".classed__name", li);
-          if (!n) return;
-          const name = n.textContent.trim();
-          const box = document.createElement("span");
-          box.className = "classed__actions";
-          bookLinks(name, name + ", Paris").forEach((a) => box.appendChild(a));
-          li.appendChild(box);
-        });
+        fillList(g);
       };
       if (g.open) fill();
       g.addEventListener("toggle", () => { if (g.open) fill(); });
     });
+    $$(".tried__group--q > .classed-list").forEach(fillList);
   }
 
+  // Un lien vers un quartier (#q-…) ouvre sa liste d'hôtels
+  const openArea = () => {
+    const g = /^#q-[\w-]+$/.test(location.hash) && $(location.hash);
+    const d = g && $(".tried__more", g);
+    if (d) d.open = true;
+  };
+  openArea();
+  window.addEventListener("hashchange", openArea);
+
   // Les hôtels testés reçoivent un identifiant tiré de leur nom (identique dans les 3 langues).
-  $$(".tried-list li").forEach((li) => {
+  $$(".tried-list li, .classed-list li.is-tested").forEach((li) => {
     const n = $(".tried__name", li);
     if (n) li.dataset.place = "teste-" + slug(n.textContent);
   });
@@ -384,6 +374,15 @@
       if (el.matches(".tried-list li")) {
         btn.className = "reviews-link";
         ($(".tried__actions", el) || el).appendChild(btn);
+      } else if (el.matches(".classed-list li")) {
+        btn.className = "reviews-link";
+        let box = $(".classed__actions", el);
+        if (!box) {
+          box = document.createElement("span");
+          box.className = "classed__actions";
+          el.appendChild(box);
+        }
+        box.appendChild(btn);
       } else {
         btn.className = "reviews-btn";
         $(".place__body", el).appendChild(btn);
@@ -561,7 +560,7 @@
             io.unobserve(en.target);
           }
         }),
-      { threshold: 0.1 }
+      { threshold: 0, rootMargin: "0px 0px -8% 0px" } // seuil 0 : les très longs blocs (listes d'hôtels) apparaissent aussi
     );
     items.forEach((el) => io.observe(el));
   } else {
