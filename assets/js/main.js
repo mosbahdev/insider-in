@@ -300,6 +300,71 @@
   const slug = (s) =>
     s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 70);
 
+  /* ---------- Boutons de réservation (Booking, puis d'autres plateformes) ---------- */
+  // Une ligne par plateforme. « on: true » l'affiche à côté de chaque hôtel testé et de chaque hôtel classé.
+  // « aff » : identifiant d'affilié, à renseigner quand la plateforme a accepté l'inscription.
+  // Les plateformes encore désactivées : vérifier l'adresse de recherche et le paramètre d'affilié avant de les activer.
+  const PLATFORMS = [
+    { id: "booking", on: true, name: "Booking", color: "#003b95", aff: "",
+      url: (q, lang, aff) => "https://www.booking.com/searchresults.html?" + new URLSearchParams(Object.assign({ ss: q, lang: { fr: "fr", en: "en-gb", ar: "ar" }[lang] || "fr" }, aff ? { aid: aff } : {})) },
+    { id: "expedia", on: false, name: "Expedia", color: "#1e243a", aff: "",
+      url: (q) => "https://www.expedia.fr/Hotel-Search?" + new URLSearchParams({ destination: q }) },
+    { id: "hotelscom", on: false, name: "Hotels.com", color: "#d32f2f", aff: "",
+      url: (q) => "https://fr.hotels.com/Hotel-Search?" + new URLSearchParams({ destination: q }) },
+    { id: "agoda", on: false, name: "Agoda", color: "#5c2d91", aff: "",
+      url: (q) => "https://www.agoda.com/search?" + new URLSearchParams({ textToSearch: q }) },
+  ].filter((p) => p.on);
+  const BTXT = {
+    fr: { one: (p) => "Voir sur " + p, aria: (n, p) => "Voir " + n + " sur " + p },
+    en: { one: (p) => "View on " + p, aria: (n, p) => "View " + n + " on " + p },
+    ar: { one: (p) => "عرض على " + p, aria: (n, p) => "عرض " + n + " على " + p },
+  }[LANG] || null;
+  const ARROW = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+  // Hôtels testés hors de Paris : on précise la ville pour que la recherche tombe juste.
+  const BK_CITY = { "Hôtel Atrium": "Suresnes", "Hôtel Bootcamp by Happyculture": "Issy-les-Moulineaux" };
+  const bookLinks = (name, query) => PLATFORMS.map((p) => {
+    const a = document.createElement("a");
+    a.className = "booking-link booking-link--" + p.id;
+    a.style.setProperty("--bk", p.color);
+    a.href = p.url(query, LANG, p.aff);
+    a.target = "_blank";
+    a.rel = "nofollow sponsored noopener";
+    a.setAttribute("aria-label", BTXT.aria(name, p.name));
+    a.innerHTML = ARROW + (PLATFORMS.length === 1 ? BTXT.one(p.name) : p.name);
+    return a;
+  });
+  if (BTXT && PLATFORMS.length) {
+    // Hôtels testés
+    $$(".tried-list li").forEach((li) => {
+      const n = $(".tried__name", li);
+      if (!n) return;
+      const name = n.textContent.trim();
+      const where = BK_CITY[name] || (li.closest("#q-autour") ? "" : "Paris");
+      const box = document.createElement("span");
+      box.className = "tried__actions";
+      bookLinks(name, where ? name + ", " + where : name).forEach((a) => box.appendChild(a));
+      li.appendChild(box);
+    });
+    // Hôtels classés (liste Atout France) : boutons créés à l'ouverture du quartier
+    $$(".classed__group").forEach((g) => {
+      const fill = () => {
+        if (g.dataset.bk) return;
+        g.dataset.bk = "1";
+        $$(".classed-list li", g).forEach((li) => {
+          const n = $(".classed__name", li);
+          if (!n) return;
+          const name = n.textContent.trim();
+          const box = document.createElement("span");
+          box.className = "classed__actions";
+          bookLinks(name, name + ", Paris").forEach((a) => box.appendChild(a));
+          li.appendChild(box);
+        });
+      };
+      if (g.open) fill();
+      g.addEventListener("toggle", () => { if (g.open) fill(); });
+    });
+  }
+
   // Les hôtels testés reçoivent un identifiant tiré de leur nom (identique dans les 3 langues).
   $$(".tried-list li").forEach((li) => {
     const n = $(".tried__name", li);
@@ -318,7 +383,7 @@
       btn.type = "button";
       if (el.matches(".tried-list li")) {
         btn.className = "reviews-link";
-        el.appendChild(btn);
+        ($(".tried__actions", el) || el).appendChild(btn);
       } else {
         btn.className = "reviews-btn";
         $(".place__body", el).appendChild(btn);
