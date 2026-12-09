@@ -156,6 +156,47 @@
     });
   }
 
+  /* ---------- Tous les hôtels classés : recherche + étoiles ---------- */
+  const classedSearch = $("#classed-search");
+  if (classedSearch) {
+    const norm = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+    const groups = $$(".classed__group");
+    const count = $("#classed-count");
+    const none = $("#classed-empty");
+    const starBtns = $$(".classed-stars button");
+    let stars = "all";
+    const items = groups.map((g) => $$("li", g).map((li) => [li, norm(li.textContent)]));
+    const run = () => {
+      const q = norm(classedSearch.value.trim());
+      let total = 0;
+      groups.forEach((g, i) => {
+        let n = 0;
+        items[i].forEach(([li, text]) => {
+          const ok = (stars === "all" || li.dataset.stars === stars) && (!q || text.includes(q));
+          li.hidden = !ok;
+          if (ok) n++;
+        });
+        g.hidden = n === 0;
+        $(".classed__n", g).textContent = n;
+        if (q) g.open = n > 0;
+        total += n;
+      });
+      count.textContent = total;
+      none.hidden = total > 0;
+    };
+    classedSearch.addEventListener("input", run);
+    starBtns.forEach((b) => b.addEventListener("click", () => {
+      stars = b.dataset.stars;
+      starBtns.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      run();
+    }));
+    // Les pastilles de quartier ouvrent le groupe visé
+    $$('.tried-nav a[href^="#c-"]').forEach((a) => a.addEventListener("click", () => {
+      const g = $(a.getAttribute("href"));
+      if (g) g.open = true;
+    }));
+  }
+
   /* ---------- Carrousel des quartiers ---------- */
   const stage = $("#stage");
   if (stage) {
