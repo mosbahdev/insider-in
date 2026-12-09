@@ -6,7 +6,8 @@
 #   python3 wp-integration/data/hotels-classes.py            # télécharge le CSV du jour
 #   python3 wp-integration/data/hotels-classes.py fichier.csv
 # Idempotent : relancer le script remplace ce qu'il avait ajouté.
-# Pour ajouter ou déplacer un hôtel testé : modifiez hotels-testes.json (nom, adresse par langue)
+# Pour ajouter ou déplacer un hôtel testé : modifiez hotels-testes.json (nom, adresse par langue,
+# « booking » = identifiant de sa page booking.com/hotel/fr/<identifiant>.html)
 # et, s'il figure dans la liste officielle, TESTED ci-dessous ; puis relancez ce script.
 import csv, html, io, json, os, re, sys, urllib.request
 from datetime import date
@@ -187,8 +188,9 @@ def tested_li(x, h, t, lang):
     addr = "<bdi>%s</bdi> · %s%s" % (e(h["addr"]), arr_label(h["cp"], lang), rooms)
   else:
     addr = x["meta"]
-  return '<li class="is-tested"%s><span class="classed__name tried__name"><bdi>%s</bdi></span>%s<span class="tried__tags"><span class="tried__badge">%s</span></span>%s</li>' % (
-    ' data-stars="%d"' % h["stars"] if h else "", e(x["name"]), stars, t["badge"],
+  bk = ' data-bk="%s"' % e(x["booking"], quote=True) if x.get("booking") else ""
+  return '<li class="is-tested"%s%s><span class="classed__name tried__name"><bdi>%s</bdi></span>%s<span class="tried__tags"><span class="tried__badge">%s</span></span>%s</li>' % (
+    ' data-stars="%d"' % h["stars"] if h else "", bk, e(x["name"]), stars, t["badge"],
     '<span class="classed__addr">%s</span>' % addr if addr else "")
 
 def clean(page):

@@ -277,15 +277,24 @@
   // Une ligne par plateforme. « on: true » l'affiche à côté de chaque hôtel testé et de chaque hôtel classé.
   // « aff » : identifiant d'affilié, à renseigner quand la plateforme a accepté l'inscription.
   // Les plateformes encore désactivées : vérifier l'adresse de recherche et le paramètre d'affilié avant de les activer.
+  // Lien direct vers la fiche de l'hôtel quand on la connaît (data-bk = identifiant booking.com),
+  // sinon recherche du nom de l'hôtel. Expedia, Hotels.com et Agoda n'ont pas d'adresse de fiche
+  // devinable : on passe par la recherche Google limitée au site (« J'ai de la chance »), qui
+  // ouvre directement la fiche de l'hôtel sur la plateforme.
+  const lucky = (site, q) => "https://www.google.com/search?" + new URLSearchParams({ btnI: "1", q: "site:" + site + " " + q });
   const PLATFORMS = [
     { id: "booking", on: true, name: "Booking", color: "#003b95", aff: "",
-      url: (q, lang, aff) => "https://www.booking.com/searchresults.html?" + new URLSearchParams(Object.assign({ ss: q, lang: { fr: "fr", en: "en-gb", ar: "ar" }[lang] || "fr" }, aff ? { aid: aff } : {})) },
+      url: (q, lang, aff, bk) => {
+        const params = new URLSearchParams(aff ? { aid: aff } : {});
+        if (bk) return "https://www.booking.com/hotel/fr/" + bk + "." + ({ fr: "fr", en: "en-gb", ar: "ar" }[lang] || "fr") + ".html" + (aff ? "?" + params : "");
+        return "https://www.booking.com/searchresults.html?" + new URLSearchParams(Object.assign({ ss: q, lang: { fr: "fr", en: "en-gb", ar: "ar" }[lang] || "fr" }, aff ? { aid: aff } : {}));
+      } },
     { id: "expedia", on: true, name: "Expedia", color: "#1e243a", aff: "",
-      url: (q, lang) => "https://www." + (lang === "fr" ? "expedia.fr" : "expedia.com") + "/Hotel-Search?" + new URLSearchParams({ destination: q }) },
+      url: (q, lang) => lucky(lang === "fr" ? "expedia.fr" : "expedia.com", q) },
     { id: "hotelscom", on: true, name: "Hotels.com", color: "#d32f2f", aff: "",
-      url: (q, lang) => "https://" + (lang === "fr" ? "fr" : "www") + ".hotels.com/Hotel-Search?" + new URLSearchParams({ destination: q }) },
+      url: (q, lang) => lucky(lang === "fr" ? "fr.hotels.com" : "hotels.com", q) },
     { id: "agoda", on: true, name: "Agoda", color: "#5c2d91", aff: "",
-      url: (q, lang) => "https://www.agoda.com/" + ({ fr: "fr-fr/", ar: "ar-ae/" }[lang] || "") + "search?" + new URLSearchParams({ textToSearch: q }) },
+      url: (q) => lucky("agoda.com", q) },
   ].filter((p) => p.on);
   const BTXT = {
     fr: { one: (p) => "Voir sur " + p, aria: (n, p) => "Voir " + n + " sur " + p },
@@ -295,11 +304,11 @@
   const ARROW = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
   // Hôtels testés hors de Paris : on précise la ville pour que la recherche tombe juste.
   const BK_CITY = { "Hôtel Atrium": "Suresnes", "Hôtel Bootcamp by Happyculture": "Issy-les-Moulineaux" };
-  const bookLinks = (name, query) => PLATFORMS.map((p) => {
+  const bookLinks = (name, query, bk) => PLATFORMS.map((p) => {
     const a = document.createElement("a");
     a.className = "booking-link booking-link--" + p.id;
     a.style.setProperty("--bk", p.color);
-    a.href = p.url(query, LANG, p.aff);
+    a.href = p.url(query, LANG, p.aff, bk);
     a.target = "_blank";
     a.rel = "nofollow sponsored noopener";
     a.setAttribute("aria-label", BTXT.aria(name, p.name));
@@ -331,7 +340,7 @@
           box.className = "classed__actions";
           li.appendChild(box);
         }
-        box.prepend(...bookLinks(name, where ? name + ", " + where : name));
+        box.prepend(...bookLinks(name, where ? name + ", " + where : name, li.dataset.bk));
       });
     };
     $$(".classed__group, .tried__more").forEach((g) => {
