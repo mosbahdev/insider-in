@@ -11,7 +11,6 @@
   --gp-serif: "Playfair Display", "IBM Plex Sans Arabic", Georgia, serif;
   --gp-shadow: 0 10px 30px rgba(7, 27, 58, .08);
   --gp-shadow-lg: 0 22px 50px rgba(7, 27, 58, .14);
-  --gp-cut: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
 
   /* Variables existantes, remappées */
   --bg: var(--gp-ivory); --bg-soft: var(--gp-beige); --ink: var(--gp-ink); --ink-soft: var(--gp-soft); --line: var(--gp-line);
@@ -185,14 +184,27 @@ body.gp-stuck .site-header .logo__mark { width: 34px; height: 34px; }
 .mc-h h2 { font-family: var(--gp-serif); color: var(--gp-navy); font-weight: 600; font-size: 26px; text-wrap: balance; }
 .mc-h a { color: var(--gp-navy) !important; border-bottom: 1px solid var(--gp-gold); padding-bottom: 1px; }
 
-/* Catégories : cartes papier à coins coupés, défilement horizontal sur téléphone */
-.mc-stories { gap: 12px; padding-block: 18px 6px; scroll-snap-type: x proximity; }
-.mc-story { width: 96px; gap: 8px; font-size: 12.5px; font-weight: 600; color: var(--gp-navy); scroll-snap-align: start; }
-.mc-story .ring { width: 96px; height: 112px; border-radius: 0; padding: 5px; background: var(--gp-beige); clip-path: var(--gp-cut); box-shadow: none; position: relative; }
-.mc-story .ring::after { content: ""; position: absolute; top: 0; right: 0; width: 16px; height: 16px; background: linear-gradient(225deg, transparent 50%, var(--gp-gold) 50%); }
-[dir="rtl"] .mc-story .ring::after { right: auto; left: 0; transform: scaleX(-1); }
-.mc-story .ring .ph { border: 0; border-radius: 0; clip-path: var(--gp-cut); }
-.mc-story:hover .ring { transform: translateY(-3px); }
+/* Catégories : cartes photo éditoriales, rectangulaires, nom sous l'image.
+   Téléphone : carrousel horizontal, environ 2,3 cartes visibles, défilement jusqu'au bord de l'écran. */
+.mc-stories {
+  --cat-gap: 10px; --cat-w: calc((min(100vw, 760px) - 16px) / 2.3 - var(--cat-gap));
+  display: flex; gap: var(--cat-gap); overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x mandatory; scroll-padding-inline: 16px;
+  margin-inline: -16px; padding: 14px 16px 8px; align-items: flex-start;
+}
+.mc-story {
+  flex: 0 0 var(--cat-w); width: var(--cat-w); display: grid; gap: 8px; justify-items: stretch; align-content: start;
+  text-align: start; font-size: 13.5px; font-weight: 600; line-height: 1.25; letter-spacing: .01em; color: var(--gp-navy);
+  scroll-snap-align: start; -webkit-tap-highlight-color: transparent; transition: transform .18s ease;
+}
+.mc-story .ring { width: 100%; height: auto; aspect-ratio: 4 / 5; padding: 0; border-radius: 14px; background: #ECE7DE; overflow: hidden; box-shadow: 0 4px 14px rgba(7, 27, 58, .07); transform: none; }
+.mc-story .ring .ph { width: 100%; height: 100%; border: 0; border-radius: 14px; }
+.mc-story .ring .ph img { transition: transform .5s ease; }
+.mc-story:hover .ring { transform: none; }
+.mc-story:hover .ring .ph img { transform: scale(1.05); }
+.mc-story:active { transform: scale(.97); }
+.mc-story:focus-visible { outline: 0; }
+.mc-story:focus-visible .ring { outline: 2px solid var(--gp-gold); outline-offset: 2px; }
 
 /* Les incontournables : cartes photo, la suivante dépasse sur téléphone */
 .gp-musts .big { width: min(74vw, 340px); height: min(96vw, 440px); }
@@ -234,8 +246,7 @@ body.gp-stuck .site-header .logo__mark { width: 34px; height: 34px; }
 
 /* ---------- Tablette ---------- */
 @media (min-width: 640px) {
-  .mc-story { width: 112px; }
-  .mc-story .ring { width: 112px; height: 128px; }
+  .mc-stories { --cat-w: calc((min(100vw, 760px) - 16px) / 4.3 - var(--cat-gap)); --cat-gap: 12px; }
   .gp-musts .big { width: 300px; height: 400px; }
 }
 
@@ -267,9 +278,10 @@ body.gp-stuck .site-header .logo__mark { width: 34px; height: 34px; }
   .gp-greet { font-size: 26px; }
   .mc-h h2 { font-size: 36px; }
 
-  .mc-stories { display: grid; grid-template-columns: repeat(8, 1fr); gap: 18px; overflow: visible; }
-  .mc-story { width: auto; font-size: 14px; }
-  .mc-story .ring { width: 100%; height: auto; aspect-ratio: 5 / 6; }
+  .mc-stories { display: grid; grid-template-columns: repeat(8, 1fr); gap: 18px; overflow: visible; margin-inline: 0; padding: 22px 0 8px; }
+  .mc-story { width: auto; font-size: 14.5px; gap: 10px; }
+  .mc-story .ring { aspect-ratio: 3 / 4; border-radius: 16px; }
+  .mc-story .ring .ph { border-radius: 16px; }
 
   .gp-musts .big { width: auto; height: 420px; }
 
