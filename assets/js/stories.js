@@ -170,6 +170,15 @@
       syncHearts();
     };
     q.addEventListener("input", run);
+    // Bouton « Explorer » : ouvre le premier résultat, sinon montre les résultats ou place le curseur dans le champ
+    if (q.form) q.form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      run();
+      const first = $(".mc-cover", results);
+      if (first) location.href = first.href;
+      else if (!results.hidden) results.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      else q.focus();
+    });
     q.addEventListener("keydown", (e) => {
       if (e.key === "Enter") { const first = $(".mc-cover", results); if (first) location.href = first.href; }
     });

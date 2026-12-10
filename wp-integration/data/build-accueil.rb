@@ -13,7 +13,7 @@ require "json"
 DIRS = { "" => :fr, "en/" => :en, "ar/" => :ar }
 PAGES = %w[restaurants hotels activites a-visiter]
 OTHER_PAGES = %w[restaurants hotels activites a-visiter reserver salons]
-VERSION = "42"
+VERSION = "43"
 
 def strip(h) = h.to_s.gsub(/<[^>]+>/, "").gsub("&amp;", "&").gsub(/\s+/, " ").strip
 def esc(s) = s.to_s.gsub("&", "&amp;").gsub("<", "&lt;").gsub(">", "&gt;").gsub('"', "&quot;")
@@ -105,7 +105,10 @@ end
 # ---------- Textes ----------
 T = {
   fr: {
-    title: "insider in Paris — on sort où ?", fav_title: "Mes favoris — insider in Paris",
+    title: "GO PARIS — Découvrez Paris autrement", fav_title: "Mes favoris — GO PARIS",
+    welcome: "Bienvenue sur GO PARIS", hero_h1: "Découvrez Paris <em>autrement</em>", hero_lead: "Des recommandations authentiques, des expériences inoubliables.",
+    hero_alt: "La tour Eiffel et la Seine au coucher du soleil", hero_search: "Rechercher un lieu, une expérience...", go: "Explorer",
+    must_h: "Les incontournables", must_all: "Tout voir", tag: "Guide de Paris", home_label: "GO PARIS, accueil",
     desc: "Le guide de Paris par ceux qui y vivent : restaurants, boulangeries, hôtels, sorties et adresses près de vous.",
     day: "Bonjour, on fait <em>quoi aujourd'hui ?</em>", night: "Bonsoir, on sort <em>où ce soir ?</em>",
     themes: "Thèmes", search: "Un resto, un quartier, une envie…", search_label: "Rechercher dans le guide",
@@ -122,7 +125,10 @@ T = {
              ["Voir Paris d'en haut", "a-visiter.html?cat=panorama#lieux", "trocadero"], ["Une soirée", "activites.html?cat=soiree#activites", "soiree"]],
   },
   en: {
-    title: "insider in Paris — where to tonight?", fav_title: "My favourites — insider in Paris",
+    title: "GO PARIS — Discover Paris differently", fav_title: "My favourites — GO PARIS",
+    welcome: "Welcome to GO PARIS", hero_h1: "Discover Paris <em>differently</em>", hero_lead: "Authentic recommendations, unforgettable experiences.",
+    hero_alt: "The Eiffel Tower and the Seine at sunset", hero_search: "Search for a place, an experience...", go: "Explore",
+    must_h: "Must-sees", must_all: "See all", tag: "Paris guide", home_label: "GO PARIS, home",
     desc: "The Paris guide by people who live there: restaurants, bakeries, hotels, outings and places near you.",
     day: "Good morning, what shall we <em>do today?</em>", night: "Good evening, where shall we <em>go tonight?</em>",
     themes: "Themes", search: "A restaurant, a neighbourhood, a craving…", search_label: "Search the guide",
@@ -139,7 +145,10 @@ T = {
              ["Paris from above", "a-visiter.html?cat=panorama#lieux", "trocadero"], ["A night out", "activites.html?cat=soiree#activites", "soiree"]],
   },
   ar: {
-    title: "insider in باريس — أين نخرج؟", fav_title: "مفضلاتي — insider in باريس",
+    title: "GO PARIS — اكتشف باريس بطريقة مختلفة", fav_title: "مفضلاتي — GO PARIS",
+    welcome: "مرحبًا بك في GO PARIS", hero_h1: "اكتشف باريس <em>بطريقة مختلفة</em>", hero_lead: "توصيات أصيلة وتجارب لا تُنسى.",
+    hero_alt: "برج إيفل ونهر السين عند الغروب", hero_search: "ابحث عن مكان أو تجربة...", go: "استكشف",
+    must_h: "معالم لا تفوَّت", must_all: "عرض الكل", tag: "دليل باريس", home_label: "GO PARIS، الصفحة الرئيسية",
     desc: "دليل باريس من سكانها: مطاعم ومخابز وفنادق ونزهات وعناوين بالقرب منك.",
     day: "صباح الخير، <em>ماذا نفعل اليوم؟</em>", night: "مساء الخير، <em>أين نخرج الليلة؟</em>",
     themes: "مواضيع", search: "مطعم، حيّ، رغبة…", search_label: "ابحث في الدليل",
@@ -169,7 +178,7 @@ def theme_img(lang, cat, url)
 end
 
 LOGO = <<~SVG.chomp
-  <svg width="38" height="38" viewBox="0 0 72 72" aria-hidden="true"><defs><linearGradient id="mcsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbd3e1"/><stop offset=".45" stop-color="#f48fb4"/><stop offset=".68" stop-color="#e8457f"/></linearGradient><clipPath id="mcdisc"><circle cx="36" cy="36" r="34"/></clipPath></defs><g clip-path="url(#mcdisc)"><rect width="72" height="72" fill="url(#mcsky)"/><circle cx="36" cy="47" r="11" fill="#ffffff"/><rect y="47" width="72" height="26" fill="#4a4a52"/><path d="M36 9L36.9 15H37.8L39.2 29H40.6L44.6 47H40.6Q36 40 31.4 47H27.4L31.4 29H32.8L34.2 15H35.1Z" fill="#4a4a52"/></g></svg>
+  <svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true"><defs><g id="gpth"><rect x="21.4" y="2.2" width="1.2" height="5.4" rx=".6"/><path d="M20.7 7.4h2.6l1.5 9.6h-5.6z"/><rect x="17.9" y="16.6" width="8.2" height="1.8" rx=".5"/><path d="M19.4 18.4h5.2l2.2 8h-9.6z"/><rect x="15.9" y="26.2" width="12.2" height="2" rx=".6"/><path d="M16.9 28.2h10.2l3.6 11.4h-4.1q-2.2-6.8-4.6-6.8t-4.6 6.8h-4.1z"/></g><mask id="gpmh"><rect width="48" height="48" fill="#fff"/><use href="#gpth" fill="#000" stroke="#000" stroke-width="3.2" stroke-linejoin="round"/></mask></defs><path mask="url(#gpmh)" d="M38.6 13.2A18 18 0 1 0 41.8 27H31" fill="none" stroke="#D6AD62" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><use href="#gpth" fill="currentColor"/></svg>
 SVG
 ICON = {
   home: '<path d="M4 11l8-7 8 7v9H4z"/>', explore: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
@@ -204,8 +213,7 @@ def head_for(src, t, extra_title = nil)
   head = src[%r{<head>.*?</head>}m]
   head = head.sub(%r{<title>.*?</title>}, "<title>#{esc(extra_title || t[:title])}</title>")
   head = head.sub(%r{<meta name="description" content="[^"]*">}, %(<meta name="description" content="#{esc(t[:desc])}">))
-  head = head.sub(%r{family=Inter:wght@400;500;600&display=swap}, "family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Fraunces:opsz,wght@9..144,600&display=swap")
-  head = head.gsub(/style\.css\?v=\d+/, "style.css?v=#{VERSION}")
+    head = head.gsub(/style\.css\?v=\d+/, "style.css?v=#{VERSION}")
   head = head.gsub(%r{\n  <link rel="stylesheet" href="[^"]*stories\.css[^"]*">}, "")
   head.sub("</head>", %(  <link rel="stylesheet" href="#{t[:up]}assets/css/stories.css?v=#{VERSION}">\n</head>))
 end
@@ -238,6 +246,13 @@ DIRS.each do |dir, lang|
   end
   abort("#{dir}hotels.html : aucun quartier trouvé") if areas.empty?
 
+  must = %w[la-tour-eiffel le-musee-du-louvre l-arc-de-triomphe notre-dame-et-l-ile-de-la-cite montmartre-et-le-sacre-c-ur musee-d-orsay].map do |k|
+    e = INDEX[lang].find { |x| x[:k] == k } or abort("incontournable introuvable : #{k}")
+    %(<article class="big gp-must"><span class="ph"><img src="#{esc(e[:i])}" alt="" loading="lazy"></span>) +
+      %(<a class="mc-cover" href="#{esc(e[:u])}" aria-label="#{esc(e[:n])}"></a><button type="button" class="mc-heart" data-fav="#{esc(e[:k])}" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true">#{ICON[:fav]}</svg></button>) +
+      %(<div class="txt"><span class="mc-pill">#{esc(e[:c])}</span><h3><bdi>#{esc(e[:n])}</bdi></h3><p class="mc-where"><bdi>#{esc(e[:m])}</bdi></p></div></article>)
+  end
+
   envies = t[:envies].map do |label, href, cat|
     %(<a href="#{href}" class="mc-envie"><span class="ph"><img src="#{theme_img(lang, cat, href)}" alt="" loading="lazy"></span><span>#{label}</span></a>)
   end
@@ -245,29 +260,48 @@ DIRS.each do |dir, lang|
   home = <<~HTML
     #{html_open}
     #{head_for(src, t)}
-    <body class="mc-page">
+    <body class="mc-page gp-hasHero">
 
       <div class="mc">
-        <div class="narrow">
-          <header class="mc-top">
-            <a href="index.html" class="mc-logo" aria-label="insider in Paris">
-              #{LOGO}
-              <span><b>insider in</b><small>PARIS</small></span>
-            </a>
-            #{lang_switch(t, lang, "index.html")}
-          </header>
+        <section class="gp-hero">
+          <img class="gp-hero__img" src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=2000&q=80" alt="#{esc(t[:hero_alt])}" fetchpriority="high">
+          <div class="narrow">
+            <header class="mc-top">
+              <a href="index.html" class="mc-logo" aria-label="#{t[:home_label]}">
+                #{LOGO}
+                <span><b>GO PARIS</b><small>#{t[:tag]}</small></span>
+              </a>
+              <div class="gp-top-actions">
+                <a class="gp-icon" href="#explorer" aria-label="#{esc(t[:search_label])}">#{SEARCH_SVG}</a>
+                #{lang_switch(t, lang, "index.html")}
+              </div>
+            </header>
+            <div class="gp-hero__body">
+              <p class="gp-eyebrow">#{t[:welcome]}</p>
+              <h1>#{t[:hero_h1]}</h1>
+              <p class="gp-lead">#{t[:hero_lead]}</p>
+              <form class="mc-search" id="explorer" role="search" onsubmit="return false">
+                #{SEARCH_SVG}
+                <input id="mc-q" type="search" placeholder="#{esc(t[:hero_search])}" aria-label="#{esc(t[:search_label])}" autocomplete="off">
+                <button type="submit" class="gp-go">#{t[:go]}</button>
+              </form>
+            </div>
+          </div>
+        </section>
 
-          <div class="mc-hello"><p id="mc-date"></p><h1 id="mc-greet" data-day="#{esc(t[:day])}" data-night="#{esc(t[:night])}">#{t[:night]}</h1></div>
+        <div class="narrow">
+          <div class="mc-near mc-results" id="mc-results" aria-live="polite" hidden></div>
+
+          <div class="mc-hello gp-hello"><p id="mc-date"></p><p class="gp-greet" id="mc-greet" data-day="#{esc(t[:day])}" data-night="#{esc(t[:night])}">#{t[:night]}</p></div>
 
           <nav class="mc-stories" aria-label="#{t[:themes]}">
             #{stories.join("\n        ")}
           </nav>
 
-          <form class="mc-search" id="explorer" role="search" onsubmit="return false">
-            #{SEARCH_SVG}
-            <input id="mc-q" type="search" placeholder="#{esc(t[:search])}" aria-label="#{esc(t[:search_label])}" autocomplete="off">
-          </form>
-          <div class="mc-near mc-results" id="mc-results" aria-live="polite" hidden></div>
+          <div class="mc-h"><h2>#{t[:must_h]}</h2><a href="a-visiter.html">#{t[:must_all]}</a></div>
+          <div class="hscroll mc-snap gp-musts">
+            #{must.join("\n        ")}
+          </div>
 
           <div class="mc-h"><h2>#{t[:picks]}</h2><a href="salons.html">#{t[:agenda_all]}</a></div>
           <div class="hscroll mc-snap" id="mc-picks"></div>
@@ -286,11 +320,15 @@ DIRS.each do |dir, lang|
           </section>
 
           <div class="mc-h"><h2>#{t[:near]} · <span id="mc-area">#{t[:near_default]}</span></h2><a href="https://www.openstreetmap.org/#map=15/48.8576/2.3622" id="mc-map" target="_blank" rel="noopener">#{t[:map]}</a></div>
+          <div class="gp-nearmap">
+          <div class="gp-nearlist">
           <button type="button" class="mc-locate" id="mc-locate">#{PIN_SVG}#{t[:around]}</button>
           <div class="mc-near" id="mc-near"></div>
+          </div>
           <div class="mc-mapwrap">
             <div class="mc-bigmap" id="mc-bigmap" dir="ltr" role="region" aria-label="#{t[:map_label]}"></div>
             <ul class="mc-legend" id="mc-legend"></ul>
+          </div>
           </div>
         </div>
       </div>
@@ -322,9 +360,9 @@ DIRS.each do |dir, lang|
       <div class="mc">
         <div class="narrow">
           <header class="mc-top">
-            <a href="index.html" class="mc-logo" aria-label="insider in Paris">
+            <a href="index.html" class="mc-logo" aria-label="#{t[:home_label]}">
               #{LOGO}
-              <span><b>insider in</b><small>PARIS</small></span>
+              <span><b>GO PARIS</b><small>#{t[:tag]}</small></span>
             </a>
             #{lang_switch(t, lang, "favoris.html")}
           </header>
@@ -360,3 +398,6 @@ DIRS.each do |dir, lang|
   end
   puts "#{dir}: barre d'onglets ajoutée à #{OTHER_PAGES.size} pages"
 end
+
+# ---------- 4. Identité GO PARIS (logo, nom, polices, goparis.css) sur toutes les pages ----------
+system("python3", File.join(__dir__, "goparis.py")) or abort("goparis.py a échoué")

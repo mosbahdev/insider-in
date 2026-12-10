@@ -1,0 +1,326 @@
+/* =========================================================
+   GO PARIS — identité visuelle (chargée en dernier sur toutes les pages)
+   Navy #071B3A · Or #D6AD62 · Ivoire #FAF8F3 · Beige #F3EFE8 · Blush #EAD9D6
+   Titres Playfair Display, texte Inter. Pensé d'abord pour le téléphone.
+   Cette feuille ne fait que restyler : aucune fonction ne dépend d'elle.
+   ========================================================= */
+:root {
+  --gp-navy: #071B3A; --gp-navy-2: #0E2A55; --gp-gold: #D6AD62; --gp-gold-deep: #9A7433;
+  --gp-ivory: #FAF8F3; --gp-beige: #F3EFE8; --gp-blush: #EAD9D6; --gp-ink: #172033; --gp-soft: #6E6E6E;
+  --gp-line: #E6DFD2;
+  --gp-serif: "Playfair Display", "IBM Plex Sans Arabic", Georgia, serif;
+  --gp-shadow: 0 10px 30px rgba(7, 27, 58, .08);
+  --gp-shadow-lg: 0 22px 50px rgba(7, 27, 58, .14);
+  --gp-cut: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+
+  /* Variables existantes, remappées */
+  --bg: var(--gp-ivory); --bg-soft: var(--gp-beige); --ink: var(--gp-ink); --ink-soft: var(--gp-soft); --line: var(--gp-line);
+  --mc-ink: var(--gp-ink); --mc-soft: var(--gp-soft); --mc-coral: var(--gp-gold-deep); --mc-bg: var(--gp-ivory); --mc-line: var(--gp-line);
+  --mc-grad: linear-gradient(135deg, #E9CF97, #D6AD62 55%, #B88E45);
+  --mc-serif: var(--gp-serif);
+}
+body, body.mc-page { background: var(--gp-ivory); color: var(--gp-ink); }
+::selection { background: var(--gp-gold); color: var(--gp-navy); }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--gp-gold); outline-offset: 2px; }
+
+/* ---------- Typographie ---------- */
+h1, h2, h3, .h2, .wordmark { font-family: var(--gp-serif); letter-spacing: -0.01em; }
+h1, .h2 { font-weight: 600; }
+h3 { font-weight: 600; }
+h4 { font-family: var(--font); }
+[dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3, [dir="rtl"] .h2 { letter-spacing: 0; }
+
+/* ---------- Boutons, filtres, pastilles ---------- */
+.btn { font-weight: 600; }
+.btn--dark { background: var(--gp-navy); color: #fff; }
+.btn--dark:hover { background: var(--gp-navy-2); }
+.btn--light { background: var(--gp-gold); color: var(--gp-navy); }
+.btn--light:hover { background: #E3C17F; }
+.btn--outline { border-color: var(--gp-line); background: #fff; }
+.btn--outline:hover { border-color: var(--gp-gold); color: var(--gp-navy); }
+.tab { background: #fff; border-color: var(--gp-line); }
+.tab:hover { border-color: var(--gp-gold); }
+.tab[aria-pressed="true"] { background: var(--gp-navy); border-color: var(--gp-navy); color: #fff; }
+.pill--light { background: var(--gp-ivory); color: var(--gp-navy); }
+.round-btn:hover { background: var(--gp-navy); border-color: var(--gp-navy); }
+
+/* ---------- En-tête des pages du guide ---------- */
+.hero::after {
+  background:
+    linear-gradient(90deg, rgba(7, 27, 58, .72) 0%, rgba(7, 27, 58, .32) 48%, rgba(7, 27, 58, 0) 75%),
+    linear-gradient(180deg, rgba(7, 27, 58, .55) 0%, rgba(7, 27, 58, .05) 30%, rgba(7, 27, 58, .15) 60%, rgba(7, 27, 58, .72) 100%);
+}
+.logo { gap: 10px; }
+.logo__mark { width: 40px; height: 40px; }
+.logo__text { font-family: var(--gp-serif); font-size: 21px; font-weight: 700; letter-spacing: .04em; }
+.logo__text small { font-family: var(--font); font-size: 9px; letter-spacing: .28em; color: var(--gp-gold); opacity: 1; font-weight: 600; }
+.nav a { font-weight: 500; }
+.nav a[aria-current="page"] { background: transparent; box-shadow: inset 0 -2px 0 var(--gp-gold); border-radius: 0; }
+.nav a:hover { background: rgba(255, 255, 255, .12); }
+.lang a[aria-current="true"] { background: var(--gp-gold); color: var(--gp-navy); }
+.gp-icons { display: inline-flex; gap: 6px; }
+.gp-icon { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; border: 1px solid rgba(255, 255, 255, .35); transition: background .2s, color .2s, border-color .2s; }
+.gp-icon svg { width: 18px; height: 18px; }
+.gp-icon:hover { background: var(--gp-gold); border-color: var(--gp-gold); color: var(--gp-navy); }
+@media (max-width: 600px) { .gp-icons { display: none; } }
+
+/* En-tête collant : au défilement, il se fixe en haut sur fond navy (classe posée par main.js) */
+body.gp-stuck .site-header {
+  position: fixed; z-index: 70; top: 0; left: 0; right: 0; padding: 10px 0;
+  background: rgba(7, 27, 58, .96); color: #fff; box-shadow: 0 8px 24px rgba(7, 27, 58, .25);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+body.gp-stuck .site-header .logo__mark { width: 34px; height: 34px; }
+@media (max-width: 900px) { body.gp-stuck .site-header .nav { top: 64px; } }
+@media (prefers-reduced-motion: no-preference) {
+  body.gp-stuck .site-header { animation: gp-drop .28s ease-out; }
+  @keyframes gp-drop { from { transform: translateY(-100%); } to { transform: none; } }
+}
+
+/* ---------- Sections et cartes d'adresses ---------- */
+.head .h2, .section .h2 { color: var(--gp-navy); }
+.place { border: 0; border-radius: 22px; background: #fff; box-shadow: var(--gp-shadow); padding: 8px; }
+.place:hover { box-shadow: var(--gp-shadow-lg); transform: translateY(-3px); }
+.place__media { border-radius: 16px; }
+.place__meta { color: var(--gp-gold-deep); font-weight: 600; }
+.place h3 { font-size: 21px; color: var(--gp-navy); }
+.place__price strong { color: var(--gp-navy); }
+.mc-heart[aria-pressed="true"] path { fill: var(--gp-gold); stroke: var(--gp-gold); }
+.place.is-target { outline-color: var(--gp-gold); }
+
+/* Avis (données réelles uniquement : l'apparence change, pas le contenu) */
+.reviews-btn svg, .reviews-link svg, .rv__avg svg, .rv__item-stars, .rv__stars label.on { color: var(--gp-gold); }
+.reviews-btn:hover, .reviews-link:hover { border-color: var(--gp-gold); }
+.rv { border-radius: 24px; }
+.rv__head h3 { color: var(--gp-navy); }
+.rv__form { background: var(--gp-beige); }
+.rv__close:hover { background: var(--gp-navy); border-color: var(--gp-navy); }
+
+/* Hôtels : badge « testé », listes par quartier */
+.tried__badge { background: var(--gp-gold) !important; color: var(--gp-navy) !important; }
+.offer-count, .step__num { background: var(--gp-navy); }
+.offer__link:hover .offer__cta, .offer__link:focus-visible .offer__cta { background: var(--gp-navy); border-color: var(--gp-navy); }
+
+/* Bandeau d'appel (image) */
+.cta::after { background: linear-gradient(0deg, rgba(7, 27, 58, .86) 0%, rgba(7, 27, 58, .4) 45%, rgba(7, 27, 58, .05) 80%); }
+
+/* ---------- Formulaire « séjour sur mesure » : style conciergerie ---------- */
+.contact { background: var(--gp-navy); color: var(--gp-ivory); border-radius: 28px; position: relative; overflow: hidden; }
+.contact::before { content: ""; position: absolute; inset: 14px; border: 1px solid rgba(214, 173, 98, .35); border-radius: 20px; pointer-events: none; }
+.contact > * { position: relative; }
+.contact .h2, .contact h2 { color: #fff; }
+.contact p { color: rgba(250, 248, 243, .78); }
+.contact .pill, .contact .eyebrow { color: var(--gp-gold); }
+.form label { color: rgba(250, 248, 243, .9); font-weight: 600; letter-spacing: .02em; }
+.form input, .form select, .form textarea { background: rgba(255, 255, 255, .06); border-color: rgba(250, 248, 243, .22); color: #fff; border-radius: 12px; }
+.form input::placeholder, .form textarea::placeholder { color: rgba(250, 248, 243, .5); }
+.form select option { color: var(--gp-ink); }
+.form input:focus, .form select:focus, .form textarea:focus { border-color: var(--gp-gold); background: rgba(255, 255, 255, .1); }
+.form .btn--dark { background: var(--gp-gold); color: var(--gp-navy); }
+.form .btn--dark:hover { background: #E3C17F; }
+.form__note { color: var(--gp-gold); }
+.form input[type="date"] { color-scheme: dark; }
+
+/* ---------- Pied de page : navy, ivoire et or ---------- */
+.site-footer { background: var(--gp-navy); color: var(--gp-ivory); margin-top: 40px; }
+.site-footer .logo { color: #fff; }
+.footer-top p { color: rgba(250, 248, 243, .72); }
+.site-footer h4 { color: var(--gp-gold); text-transform: uppercase; letter-spacing: .14em; font-size: 12px; }
+.site-footer ul { color: rgba(250, 248, 243, .78); }
+.site-footer ul a:hover { color: var(--gp-gold); }
+.footer-art { border-radius: 24px; }
+.footer-art::after { background: linear-gradient(180deg, rgba(7, 27, 58, .35), rgba(7, 27, 58, .8)); }
+.footer-legal a { color: var(--gp-gold); }
+.wordmark { color: transparent; -webkit-text-stroke: 1.5px var(--gp-gold); font-weight: 700; letter-spacing: .02em; font-size: clamp(56px, 14vw, 220px); }
+
+/* ---------- Barre d'onglets du bas ---------- */
+.mc-tabbar { background: rgba(250, 248, 243, .96); border-top-color: var(--gp-line); }
+.mc-tabbar a { color: #6B7280; position: relative; }
+.mc-tabbar a.on, .mc-tabbar a:hover { color: var(--gp-navy); }
+.mc-tabbar a.on::before { content: ""; position: absolute; top: 0; left: 50%; width: 28px; height: 3px; margin-left: -14px; border-radius: 0 0 3px 3px; background: var(--gp-gold); }
+.mc-tabbar a.on svg { stroke: var(--gp-navy); }
+
+/* =========================================================
+   Accueil
+   ========================================================= */
+.mc-logo { color: inherit; }
+.mc-logo b { font-family: var(--gp-serif); font-weight: 700; font-size: 21px; letter-spacing: .04em; white-space: nowrap; }
+.mc-logo small { color: var(--gp-gold); letter-spacing: .28em; font-size: 9px; text-transform: uppercase; }
+.mc-lang { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .3); }
+.mc-lang a { color: rgba(255, 255, 255, .85); }
+.mc-lang a[aria-current="true"] { background: var(--gp-gold); color: var(--gp-navy); }
+.gp-top-actions { display: flex; align-items: center; gap: 8px; }
+.mc-top .gp-icon { width: 36px; height: 36px; }
+
+/* Hero : la tour Eiffel au coucher du soleil */
+.gp-hero { position: relative; color: #fff; background: var(--gp-navy); min-height: min(92svh, 760px); display: flex; overflow: hidden; border-radius: 0 0 28px 28px; }
+.gp-hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+.gp-hero::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(7, 27, 58, .55) 0%, rgba(7, 27, 58, .1) 32%, rgba(7, 27, 58, .35) 62%, rgba(7, 27, 58, .92) 100%); }
+.gp-hero > .narrow { position: relative; display: flex; flex-direction: column; width: 100%; }
+/* pas de z-index sur .narrow : sur ordinateur, l'en-tête fixe (.mc-top) doit passer au-dessus de la barre d'onglets */
+.gp-hero::after { z-index: 0; }
+.gp-hero__body, .gp-hero .mc-top { position: relative; z-index: 1; }
+.gp-hero__body { margin-top: auto; padding-block: 40px 30px; }
+.gp-eyebrow { margin: 0 0 12px; font-size: 11.5px; font-weight: 700; letter-spacing: .26em; text-transform: uppercase; color: var(--gp-gold); }
+.gp-hero h1 { margin: 0; font-family: var(--gp-serif); font-weight: 600; font-size: clamp(38px, 10.5vw, 84px); line-height: 1.02; color: #fff; max-width: 13ch; }
+.gp-hero h1 em { font-style: italic; font-weight: 500; color: var(--gp-gold); }
+.gp-lead { margin: 14px 0 22px; font-size: clamp(15px, 4vw, 19px); color: rgba(250, 248, 243, .88); max-width: 40ch; }
+.gp-hero .mc-search { background: #fff; border: 0; padding: 6px 6px 6px 16px; box-shadow: 0 18px 50px rgba(0, 0, 0, .25); color: var(--gp-soft); max-width: 640px; }
+[dir="rtl"] .gp-hero .mc-search { padding: 6px 16px 6px 6px; }
+.gp-hero .mc-search input { font-size: 15px; color: var(--gp-ink); }
+.gp-go { flex-shrink: 0; border: 0; border-radius: 999px; background: var(--gp-navy); color: #fff; font: inherit; font-weight: 700; font-size: 14px; padding: 0 20px; height: 44px; cursor: pointer; transition: background .2s, color .2s; }
+.gp-go:hover { background: var(--gp-gold); color: var(--gp-navy); }
+.mc-search:focus-within { box-shadow: 0 0 0 3px rgba(214, 173, 98, .55), 0 18px 50px rgba(0, 0, 0, .25); }
+.mc-results { margin-top: 16px; }
+
+/* Salutation du jour (sous le hero) */
+.gp-hello { padding-block: 22px 4px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.gp-hello p { margin: 0; }
+.gp-greet { font-family: var(--gp-serif); font-size: 20px; color: var(--gp-navy); }
+.gp-greet em { font-style: italic; color: var(--gp-gold-deep); background: none; -webkit-text-fill-color: currentColor; }
+#mc-date { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gp-gold-deep); }
+
+/* Titres de section */
+.mc-h h2 { font-family: var(--gp-serif); color: var(--gp-navy); font-weight: 600; font-size: 26px; text-wrap: balance; }
+.mc-h a { color: var(--gp-navy) !important; border-bottom: 1px solid var(--gp-gold); padding-bottom: 1px; }
+
+/* Catégories : cartes papier à coins coupés, défilement horizontal sur téléphone */
+.mc-stories { gap: 12px; padding-block: 18px 6px; scroll-snap-type: x proximity; }
+.mc-story { width: 96px; gap: 8px; font-size: 12.5px; font-weight: 600; color: var(--gp-navy); scroll-snap-align: start; }
+.mc-story .ring { width: 96px; height: 112px; border-radius: 0; padding: 5px; background: var(--gp-beige); clip-path: var(--gp-cut); box-shadow: none; position: relative; }
+.mc-story .ring::after { content: ""; position: absolute; top: 0; right: 0; width: 16px; height: 16px; background: linear-gradient(225deg, transparent 50%, var(--gp-gold) 50%); }
+[dir="rtl"] .mc-story .ring::after { right: auto; left: 0; transform: scaleX(-1); }
+.mc-story .ring .ph { border: 0; border-radius: 0; clip-path: var(--gp-cut); }
+.mc-story:hover .ring { transform: translateY(-3px); }
+
+/* Les incontournables : cartes photo, la suivante dépasse sur téléphone */
+.gp-musts .big { width: min(74vw, 340px); height: min(96vw, 440px); }
+.mc-snap .big { border-radius: 24px; box-shadow: var(--gp-shadow); }
+.mc-snap .big::after { background: linear-gradient(180deg, rgba(7, 27, 58, 0) 30%, rgba(7, 27, 58, .55) 55%, rgba(7, 27, 58, .92)); }
+.mc-snap .big h3 { font-family: var(--gp-serif); font-weight: 600; line-height: 1.12; text-shadow: 0 1px 12px rgba(7, 27, 58, .35); }
+.mc-pill { background: rgba(214, 173, 98, .92); color: var(--gp-navy); backdrop-filter: none; text-transform: uppercase; letter-spacing: .08em; font-size: 10.5px; }
+.gp-must .mc-where { font-size: 13px; color: rgba(250, 248, 243, .85); }
+.mc-event.is-soon .mc-pill { background: var(--gp-blush); }
+.mc-heart { background: rgba(250, 248, 243, .94); }
+.mc-heart svg { stroke: var(--gp-navy); fill: none; stroke-width: 2; }
+
+/* Envie de… : cartes éditoriales */
+.mc-envie { border-radius: 22px; box-shadow: var(--gp-shadow); }
+.mc-envie::after { background: linear-gradient(0deg, rgba(7, 27, 58, .78), rgba(7, 27, 58, 0) 62%); }
+.mc-envie > span:last-child { font-family: var(--gp-serif); font-weight: 600; font-size: 18px; }
+
+/* Où dormir */
+.mc-stay { background: var(--gp-beige); border: 0; border-radius: 28px; }
+.mc-areas .mc-pill { background: rgba(250, 248, 243, .92); }
+
+/* Près de vous et carte */
+.mc-near .item { border: 0; border-radius: 18px; box-shadow: var(--gp-shadow); background: #fff; }
+.mc-near .item:hover { box-shadow: var(--gp-shadow-lg); }
+.mc-near h4 { color: var(--gp-navy); }
+.mc-near em { color: var(--gp-gold-deep); }
+.mc-near .item .mc-heart { border-color: var(--gp-line); }
+.mc-locate { border-color: var(--gp-line); color: var(--gp-navy); }
+.mc-locate:hover { border-color: var(--gp-gold); color: var(--gp-navy); background: var(--gp-beige); }
+.mc-bigmap { border: 0; border-radius: 24px; box-shadow: var(--gp-shadow); }
+.mc-bigmap .leaflet-tile-pane { filter: grayscale(.85) sepia(.15) brightness(1.03) contrast(.92); }
+.mc-pop strong { color: var(--gp-navy); }
+.mc-pop a { color: var(--gp-gold-deep) !important; }
+.mc-legend button { border-color: var(--gp-line); }
+.mc-favempty a { background: var(--gp-navy); }
+
+/* Le formulaire sous l'accueil */
+.mc-classic { margin-top: 40px; }
+
+/* ---------- Tablette ---------- */
+@media (min-width: 640px) {
+  .mc-story { width: 112px; }
+  .mc-story .ring { width: 112px; height: 128px; }
+  .gp-musts .big { width: 300px; height: 400px; }
+}
+
+/* ---------- Ordinateur ---------- */
+@media (min-width: 1000px) {
+  /* L'en-tête (logo, onglets, langues) passe au-dessus du hero, puis se fixe sur fond navy */
+  body.mc-page { padding-top: 0; }
+  body.mc-page .mc-tabbar { background: transparent; border-bottom-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; transition: background .25s, box-shadow .25s; }
+  body.mc-page .mc-tabbar a { color: rgba(255, 255, 255, .88); }
+  body.mc-page .mc-tabbar a.on { background: transparent; color: #fff; }
+  body.mc-page .mc-tabbar a.on::before { top: auto; bottom: 4px; }
+  body.mc-page .mc-tabbar a.on svg { stroke: currentColor; }
+  body.mc-page .mc-tabbar a:hover { color: var(--gp-gold); }
+  body.gp-stuck.mc-page .mc-tabbar { background: rgba(7, 27, 58, .96); box-shadow: 0 8px 24px rgba(7, 27, 58, .25); }
+  .mc-top { color: #fff; }
+  .gp-hero .mc-top { position: fixed; z-index: 61; }
+  body.mc-page:not(.gp-hasHero) .mc-tabbar { background: var(--gp-navy); }
+  body.mc-page:not(.gp-hasHero) { padding-top: 76px; }
+  body.mc-page:not(.gp-hasHero) .mc-top .mc-logo { color: #fff; }
+
+  .gp-hero { min-height: min(92vh, 860px); border-radius: 0 0 40px 40px; }
+  .gp-hero__body { padding-block: 140px 84px; }
+  .gp-hero .mc-search { padding: 8px 8px 8px 24px; }
+  [dir="rtl"] .gp-hero .mc-search { padding: 8px 24px 8px 8px; }
+  .gp-hero .mc-search input { font-size: 17px; }
+  .gp-go { height: 52px; padding: 0 30px; font-size: 15px; }
+
+  .gp-hello { padding-top: 36px; }
+  .gp-greet { font-size: 26px; }
+  .mc-h h2 { font-size: 36px; }
+
+  .mc-stories { display: grid; grid-template-columns: repeat(8, 1fr); gap: 18px; overflow: visible; }
+  .mc-story { width: auto; font-size: 14px; }
+  .mc-story .ring { width: 100%; height: auto; aspect-ratio: 5 / 6; }
+
+  .gp-musts .big { width: auto; height: 420px; }
+
+  /* Carte et liste côte à côte */
+  .gp-nearmap { display: grid; grid-template-columns: minmax(320px, 1fr) 1.6fr; gap: 28px; align-items: start; }
+  .gp-nearlist .mc-near { grid-template-columns: 1fr; }
+  .gp-nearmap .mc-mapwrap { margin-top: 0; position: sticky; top: 96px; }
+  .gp-nearmap .mc-bigmap { height: 520px; }
+}
+
+/* ---------- Pages Favoris (pas de hero) : en-tête lisible sur fond clair ---------- */
+body.mc-page:not(.gp-hasHero) .mc-top { color: var(--gp-navy); }
+body.mc-page:not(.gp-hasHero) .mc-lang { background: #fff; border-color: var(--gp-line); }
+body.mc-page:not(.gp-hasHero) .mc-lang a { color: var(--gp-soft); }
+body.mc-page:not(.gp-hasHero) .mc-lang a[aria-current="true"] { color: var(--gp-navy); }
+body:not(.gp-hasHero) .mc-hello h1 { font-family: var(--gp-serif); color: var(--gp-navy); }
+body:not(.gp-hasHero) .mc-hello h1 em { background: none; color: var(--gp-gold-deep); -webkit-text-fill-color: currentColor; font-style: italic; }
+
+/* ---------- Animations discrètes ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .gp-hero__body > * { animation: gp-rise .8s cubic-bezier(.2, .7, .2, 1) both; }
+  .gp-hero__body > :nth-child(2) { animation-delay: .08s; }
+  .gp-hero__body > :nth-child(3) { animation-delay: .16s; }
+  .gp-hero__body > :nth-child(4) { animation-delay: .24s; }
+  .gp-hero__img { animation: gp-zoom 14s ease-out both; }
+  @keyframes gp-rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+  @keyframes gp-zoom { from { transform: scale(1.08); } to { transform: none; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+/* Avec les icônes Rechercher et Favoris, le bouton « Planifier mon séjour » ne tient qu'au-delà de 1400 px
+   (le formulaire reste accessible par le menu et le pied de page) */
+@media (max-width: 1400px) and (min-width: 901px) {
+  .header-actions .btn { display: none; }
+  .nav a { padding: 9px 12px; }
+}
+
+/* Petits téléphones (320–380 px) : en-tête compact */
+@media (max-width: 380px) {
+  .site-header .wrap { gap: 8px; }
+  .logo { gap: 7px; }
+  .logo__mark { width: 32px; height: 32px; }
+  .logo__text { font-size: 17px; }
+  .logo__text small { font-size: 7.5px; letter-spacing: .2em; }
+  .header-actions { gap: 6px; }
+  .nav-toggle { width: 38px; height: 38px; }
+  .mc-logo b { font-size: 18px; }
+  .mc-logo svg { width: 34px; height: 34px; }
+}
+/* Hôtels : le détail « dont N testés · arrondissements » passe à la ligne sur petit écran */
+@media (max-width: 600px) { .tried__more > summary { flex-wrap: wrap; } .tried__more > summary small { white-space: normal; } }
+.tried-search { min-width: 0; flex-basis: 240px; }

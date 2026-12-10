@@ -600,4 +600,9 @@
 
   const year = $("[data-year]");
   if (year) year.textContent = new Date().getFullYear();
+
+  // GO PARIS : l'en-tête se fixe en haut, sur fond navy, dès qu'on fait défiler la page
+  const stick = () => document.body.classList.toggle("gp-stuck", window.scrollY > 90);
+  window.addEventListener("scroll", stick, { passive: true });
+  stick();
 })();
