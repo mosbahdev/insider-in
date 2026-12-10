@@ -1,16 +1,16 @@
 /* =========================================================
    GO PARIS — identité visuelle (chargée en dernier sur toutes les pages)
-   Navy #071B3A · Or #D6AD62 · Ivoire #FAF8F3 · Beige #F3EFE8 · Blush #EAD9D6
+   Navy #1C1A17 · Or #D6AD62 · Ivoire #FAF8F3 · Beige #F3EFE8 · Blush #EAD9D6
    Titres Playfair Display, texte Inter. Pensé d'abord pour le téléphone.
    Cette feuille ne fait que restyler : aucune fonction ne dépend d'elle.
    ========================================================= */
 :root {
-  --gp-navy: #071B3A; --gp-navy-2: #0E2A55; --gp-gold: #D6AD62; --gp-gold-deep: #9A7433;
+  --gp-navy: #1C1A17; --gp-navy-2: #2E2A24; --gp-gold: #D6AD62; --gp-gold-deep: #9A7433;
   --gp-ivory: #FAF8F3; --gp-beige: #F3EFE8; --gp-blush: #EAD9D6; --gp-ink: #172033; --gp-soft: #6E6E6E;
   --gp-line: #E6DFD2;
   --gp-serif: "Playfair Display", "IBM Plex Sans Arabic", Georgia, serif;
-  --gp-shadow: 0 10px 30px rgba(7, 27, 58, .08);
-  --gp-shadow-lg: 0 22px 50px rgba(7, 27, 58, .14);
+  --gp-shadow: 0 10px 30px rgba(28, 26, 23, .08);
+  --gp-shadow-lg: 0 22px 50px rgba(28, 26, 23, .14);
 
   /* Variables existantes, remappées */
   --bg: var(--gp-ivory); --bg-soft: var(--gp-beige); --ink: var(--gp-ink); --ink-soft: var(--gp-soft); --line: var(--gp-line);
@@ -46,8 +46,8 @@ h4 { font-family: var(--font); }
 /* ---------- En-tête des pages du guide ---------- */
 .hero::after {
   background:
-    linear-gradient(90deg, rgba(7, 27, 58, .72) 0%, rgba(7, 27, 58, .32) 48%, rgba(7, 27, 58, 0) 75%),
-    linear-gradient(180deg, rgba(7, 27, 58, .55) 0%, rgba(7, 27, 58, .05) 30%, rgba(7, 27, 58, .15) 60%, rgba(7, 27, 58, .72) 100%);
+    linear-gradient(90deg, rgba(28, 26, 23, .72) 0%, rgba(28, 26, 23, .32) 48%, rgba(28, 26, 23, 0) 75%),
+    linear-gradient(180deg, rgba(28, 26, 23, .55) 0%, rgba(28, 26, 23, .05) 30%, rgba(28, 26, 23, .15) 60%, rgba(28, 26, 23, .72) 100%);
 }
 .logo { gap: 10px; }
 .logo__mark { width: 40px; height: 40px; }
@@ -66,7 +66,7 @@ h4 { font-family: var(--font); }
 /* En-tête collant : au défilement, il se fixe en haut sur fond navy (classe posée par main.js) */
 body.gp-stuck .site-header {
   position: fixed; z-index: 70; top: 0; left: 0; right: 0; padding: 10px 0;
-  background: rgba(7, 27, 58, .96); color: #fff; box-shadow: 0 8px 24px rgba(7, 27, 58, .25);
+  background: rgba(28, 26, 23, .96); color: #fff; box-shadow: 0 8px 24px rgba(28, 26, 23, .25);
   -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
 }
 body.gp-stuck .site-header .logo__mark { width: 34px; height: 34px; }
@@ -101,7 +101,7 @@ dialog.rv { border-radius: 24px; }
 .offer__link:hover .offer__cta, .offer__link:focus-visible .offer__cta { background: var(--gp-navy); border-color: var(--gp-navy); }
 
 /* Bandeau d'appel (image) */
-.cta::after { background: linear-gradient(0deg, rgba(7, 27, 58, .86) 0%, rgba(7, 27, 58, .4) 45%, rgba(7, 27, 58, .05) 80%); }
+.cta::after { background: linear-gradient(0deg, rgba(28, 26, 23, .86) 0%, rgba(28, 26, 23, .4) 45%, rgba(28, 26, 23, .05) 80%); }
 
 /* ---------- Formulaire « séjour sur mesure » : style conciergerie ---------- */
 .contact { background: var(--gp-navy); color: var(--gp-ivory); border-radius: 28px; position: relative; overflow: hidden; }
@@ -128,7 +128,7 @@ dialog.rv { border-radius: 24px; }
 .site-footer ul { color: rgba(250, 248, 243, .78); }
 .site-footer ul a:hover { color: var(--gp-gold); }
 .footer-art { border-radius: 24px; }
-.footer-art::after { background: linear-gradient(180deg, rgba(7, 27, 58, .35), rgba(7, 27, 58, .8)); }
+.footer-art::after { background: linear-gradient(180deg, rgba(28, 26, 23, .35), rgba(28, 26, 23, .8)); }
 .footer-legal a { color: var(--gp-gold); }
 .wordmark { color: transparent; -webkit-text-stroke: 1.5px var(--gp-gold); font-weight: 700; letter-spacing: .02em; font-size: clamp(56px, 14vw, 220px); }
 
@@ -155,7 +155,7 @@ dialog.rv { border-radius: 24px; }
 .gp-hero { position: relative; color: #fff; background: var(--gp-navy); min-height: min(92svh, 760px); display: flex; overflow: hidden; border-radius: 0 0 28px 28px; }
 .gp-hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
 .gp-hero::after { content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(180deg, rgba(7, 27, 58, .55) 0%, rgba(7, 27, 58, .1) 32%, rgba(7, 27, 58, .35) 62%, rgba(7, 27, 58, .92) 100%); }
+  background: linear-gradient(180deg, rgba(28, 26, 23, .55) 0%, rgba(28, 26, 23, .1) 32%, rgba(28, 26, 23, .35) 62%, rgba(28, 26, 23, .92) 100%); }
 .gp-hero > .narrow { position: relative; display: flex; flex-direction: column; width: 100%; }
 /* pas de z-index sur .narrow : sur ordinateur, l'en-tête fixe (.mc-top) doit passer au-dessus de la barre d'onglets */
 .gp-hero::after { z-index: 0; }
@@ -200,7 +200,7 @@ dialog.rv { border-radius: 24px; }
   text-align: start; font-size: 13.5px; font-weight: 600; line-height: 1.25; letter-spacing: .01em; color: var(--gp-navy);
   scroll-snap-align: start; -webkit-tap-highlight-color: transparent; transition: transform .18s ease;
 }
-.mc-story .ring { width: 100%; height: auto; aspect-ratio: 4 / 5; padding: 0; border-radius: 14px; background: #ECE7DE; overflow: hidden; box-shadow: 0 4px 14px rgba(7, 27, 58, .07); transform: none; }
+.mc-story .ring { width: 100%; height: auto; aspect-ratio: 4 / 5; padding: 0; border-radius: 14px; background: #ECE7DE; overflow: hidden; box-shadow: 0 4px 14px rgba(28, 26, 23, .07); transform: none; }
 .mc-story .ring .ph { width: 100%; height: 100%; border: 0; border-radius: 14px; }
 .mc-story .ring .ph img { transition: transform .5s ease; }
 .mc-story:hover .ring { transform: none; }
@@ -212,8 +212,8 @@ dialog.rv { border-radius: 24px; }
 /* Les incontournables : cartes photo, la suivante dépasse sur téléphone */
 .gp-musts .big { width: min(74vw, 340px); height: min(96vw, 440px); }
 .mc-snap .big { border-radius: 24px; box-shadow: var(--gp-shadow); }
-.mc-snap .big::after { background: linear-gradient(180deg, rgba(7, 27, 58, 0) 30%, rgba(7, 27, 58, .55) 55%, rgba(7, 27, 58, .92)); }
-.mc-snap .big h3 { font-family: var(--gp-serif); font-weight: 600; line-height: 1.12; text-shadow: 0 1px 12px rgba(7, 27, 58, .35); }
+.mc-snap .big::after { background: linear-gradient(180deg, rgba(28, 26, 23, 0) 30%, rgba(28, 26, 23, .55) 55%, rgba(28, 26, 23, .92)); }
+.mc-snap .big h3 { font-family: var(--gp-serif); font-weight: 600; line-height: 1.12; text-shadow: 0 1px 12px rgba(28, 26, 23, .35); }
 .mc-pill { background: rgba(214, 173, 98, .92); color: var(--gp-navy); backdrop-filter: none; text-transform: uppercase; letter-spacing: .08em; font-size: 10.5px; }
 .gp-must .mc-where { font-size: 13px; color: rgba(250, 248, 243, .85); }
 .mc-event.is-soon .mc-pill { background: var(--gp-blush); }
@@ -222,7 +222,7 @@ dialog.rv { border-radius: 24px; }
 
 /* Envie de… : cartes éditoriales */
 .mc-envie { border-radius: 22px; box-shadow: var(--gp-shadow); }
-.mc-envie::after { background: linear-gradient(0deg, rgba(7, 27, 58, .78), rgba(7, 27, 58, 0) 62%); }
+.mc-envie::after { background: linear-gradient(0deg, rgba(28, 26, 23, .78), rgba(28, 26, 23, 0) 62%); }
 .mc-envie > span:last-child { font-family: var(--gp-serif); font-weight: 600; font-size: 18px; }
 
 /* Où dormir */
@@ -263,7 +263,7 @@ dialog.rv { border-radius: 24px; }
   body.mc-page .mc-tabbar a.on::before { top: auto; bottom: 4px; }
   body.mc-page .mc-tabbar a.on svg { stroke: currentColor; }
   body.mc-page .mc-tabbar a:hover { color: var(--gp-gold); }
-  body.gp-stuck.mc-page .mc-tabbar { background: rgba(7, 27, 58, .96); box-shadow: 0 8px 24px rgba(7, 27, 58, .25); }
+  body.gp-stuck.mc-page .mc-tabbar { background: rgba(28, 26, 23, .96); box-shadow: 0 8px 24px rgba(28, 26, 23, .25); }
   .mc-top { color: #fff; }
   .gp-hero .mc-top { position: fixed; z-index: 61; }
   body.mc-page:not(.gp-hasHero) .mc-tabbar { background: var(--gp-navy); }

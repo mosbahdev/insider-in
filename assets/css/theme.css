@@ -5,7 +5,7 @@
    ou avec prefers-reduced-motion, tout reste visible.
    ========================================================= */
 :root {
-  --navy: #0B1A30; --gold: #D6AD62; --bg: #F4F1EA; --card: #FBFAF6; --ink: #141B2B; --mute: #5E6472; --r: 26px;
+  --navy: #1C1A17; --gold: #D6AD62; --bg: #F4F1EA; --card: #FBFAF6; --ink: #1C1A17; --mute: #6B655B; --r: 26px;
   --gap: 14px;
   --ease: cubic-bezier(.16, 1, .3, 1);
   --f-title: "Jost", "Inter", system-ui, sans-serif;
@@ -32,12 +32,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .sec__h--center { text-align: center; }
 .pic { position: relative; margin: 0; overflow: hidden; border-radius: 20px; background: #E7E2D7; }
 .pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.pic figcaption { position: absolute; inset: auto 0 0; padding: 40px 18px 14px; font-size: 13px; font-weight: 500; color: #FFFFFF; background: linear-gradient(0deg, rgba(11, 26, 48, .75), rgba(11, 26, 48, 0)); }
+.pic figcaption { position: absolute; inset: auto 0 0; padding: 40px 18px 14px; font-size: 13px; font-weight: 500; color: #FFFFFF; background: linear-gradient(0deg, rgba(28, 26, 23, .75), rgba(28, 26, 23, 0)); }
 .pic--empty { display: grid; place-items: center; color: var(--mute); font-size: 12px; font-weight: 600; letter-spacing: .14em; }
 .pill { border-radius: 999px; }
 .btn { min-height: 44px; border-radius: 999px; font-weight: 500; }
 .btn.btn--dark { background: var(--navy); color: #FFFFFF; }
-.btn.btn--dark:hover { background: #162B4B; }
+.btn.btn--dark:hover { background: #2E2A24; }
 .pill-btn { display: inline-flex; align-items: center; height: 48px; padding: 0 24px; border: 1px solid var(--ink); background: transparent; color: var(--ink); }
 .pill-btn:hover { background: var(--ink); color: #FFFFFF; }
 
@@ -46,7 +46,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .hero { border-radius: var(--r); min-height: min(94vh, 860px); overflow: hidden; }
 .hero--page { min-height: min(62vh, 620px); }
 .hero__img { will-change: transform; }
-.hero::after { background: linear-gradient(180deg, rgba(11, 26, 48, .5) 0%, rgba(11, 26, 48, .08) 28%, rgba(11, 26, 48, .2) 58%, rgba(11, 26, 48, .78) 100%); }
+.hero::after { background: linear-gradient(180deg, rgba(28, 26, 23, .5) 0%, rgba(28, 26, 23, .08) 28%, rgba(28, 26, 23, .2) 58%, rgba(28, 26, 23, .78) 100%); }
 .hero h1 { font-family: var(--f-title); font-weight: 300; text-transform: uppercase; font-size: clamp(40px, 6vw, 84px); line-height: .98; letter-spacing: -.01em; color: #FFFFFF; }
 .hero__lead { font-size: 15px; }
 
@@ -62,7 +62,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .lang a[aria-current="true"] { background: #FFFFFF; color: var(--ink); }
 .gp-icon { width: 44px; height: 44px; }
 .header-actions .btn--light { background: #FFFFFF; color: var(--ink); }
-body.gp-stuck .site-header { background: rgba(11, 26, 48, .94); }
+body.gp-stuck .site-header { background: rgba(28, 26, 23, .94); }
 body.gp-stuck .site-header .nav { background: rgba(255, 255, 255, .08); }
 
 /* Accueil : bas du héros */
@@ -94,7 +94,7 @@ body.gp-stuck .site-header .nav { background: rgba(255, 255, 255, .08); }
 .tile.t-tall { grid-row: span 2; }
 .tile.t-wide { grid-column: span 2; }
 .tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
-.tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11, 26, 48, .55), rgba(11, 26, 48, 0) 45%, rgba(11, 26, 48, .25)); }
+.tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(28, 26, 23, .55), rgba(28, 26, 23, 0) 45%, rgba(28, 26, 23, .25)); }
 .tile:hover img { transform: scale(1.05); }
 .tile__label { position: absolute; z-index: 1; inset-inline-start: 20px; top: 18px; font-family: var(--f-title); font-weight: 400; font-size: clamp(20px, 2vw, 28px); text-transform: uppercase; letter-spacing: .02em; }
 .tile__go { position: absolute; z-index: 1; inset-inline-end: 16px; bottom: 16px; width: 48px; height: 48px; border-radius: 50%; background: #FFFFFF; color: var(--ink); display: grid; place-items: center; transition: transform .6s var(--ease), background .3s; }
@@ -153,7 +153,7 @@ body.gp-stuck .site-header .nav { background: rgba(255, 255, 255, .08); }
 /* 7. Bannière */
 .gx-banner { padding: 0; overflow: hidden; min-height: clamp(420px, 48vw, 620px); display: flex; align-items: flex-end; }
 .gx-banner__img { position: absolute; inset: 0; border-radius: 0; }
-.gx-banner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(11, 26, 48, .8), rgba(11, 26, 48, .1) 60%); pointer-events: none; }
+.gx-banner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(28, 26, 23, .8), rgba(28, 26, 23, .1) 60%); pointer-events: none; }
 .gx-banner__body { position: relative; z-index: 1; padding: clamp(24px, 4vw, 56px); }
 .gx-banner .sec__h { color: #FFFFFF; font-size: clamp(36px, 6vw, 88px); margin-bottom: 24px; }
 .gx-banner__btns { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -251,3 +251,7 @@ a.gx-btn-white.gx-btn-white { color: var(--ink); }
 
 /* Sans JavaScript, l'ancien système .reveal laissait le contenu invisible : tout reste affiché */
 .no-js .reveal { opacity: 1; transform: none; transition: none; }
+
+/* Noms des univers : toujours en blanc sur la photo (".mc a" leur imposait la couleur du texte) */
+a.tile.tile { color: #FFFFFF; }
+.tile__label { text-shadow: 0 1px 12px rgba(0, 0, 0, .45); }
