@@ -90,7 +90,7 @@ body.gp-stuck .site-header .logo__mark { width: 34px; height: 34px; }
 /* Avis (données réelles uniquement : l'apparence change, pas le contenu) */
 .reviews-btn svg, .reviews-link svg, .rv__avg svg, .rv__item-stars, .rv__stars label.on { color: var(--gp-gold); }
 .reviews-btn:hover, .reviews-link:hover { border-color: var(--gp-gold); }
-.rv { border-radius: 24px; }
+dialog.rv { border-radius: 24px; }
 .rv__head h3 { color: var(--gp-navy); }
 .rv__form { background: var(--gp-beige); }
 .rv__close:hover { background: var(--gp-navy); border-color: var(--gp-navy); }

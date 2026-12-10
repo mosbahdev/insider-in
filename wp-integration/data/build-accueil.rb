@@ -13,7 +13,7 @@ require "json"
 DIRS = { "" => :fr, "en/" => :en, "ar/" => :ar }
 PAGES = %w[restaurants hotels activites a-visiter]
 OTHER_PAGES = %w[restaurants hotels activites a-visiter reserver salons]
-VERSION = "45"
+VERSION = "46"
 
 def strip(h) = h.to_s.gsub(/<[^>]+>/, "").gsub("&amp;", "&").gsub(/\s+/, " ").strip
 def esc(s) = s.to_s.gsub("&", "&amp;").gsub("<", "&lt;").gsub(">", "&gt;").gsub('"', "&quot;")
@@ -166,6 +166,32 @@ T = {
   },
 }
 
+# Textes de la refonte animée (sections inspirées du modèle reference-go-paris)
+N2 = {
+  fr: { hero_title: "Paris<br>vu de<br>l'intérieur", tested: "Testé pour vous", hero_side: "Le carnet des voyageurs qui veulent vivre la ville comme ceux qui y vivent.",
+        explore: "Explorer le guide", univers: "Nos univers à Paris", explore_h: "Explorer",
+        tiles: ["Restaurants", "Hôtels", "Croisières", "À visiter", "Sorties", "Pâtisseries"], see: "Voir",
+        words: ["Bonnes adresses", "*Vrais Parisiens", "Séjour sur mesure", "Croissants", "*Rooftops", "Bistrots", "Croisières", "*Musées", "Quartiers"],
+        about_k: "À propos", about_h: "GO PARIS", about_btn: "Séjour sur mesure", favs: "Nos coups de cœur",
+        prio: "Votre séjour, notre priorité", prio_p: "Écrivez-nous : on vous répond avec des adresses choisies pour vous.",
+        gallery: "Paris en images", banner: "Découvrez votre Paris.", plan: "Planifier mon séjour", guide: "Voir le guide" },
+  en: { hero_title: "Paris<br>from the<br>inside", tested: "Tested for you", hero_side: "The notebook for travellers who want to live the city like the people who live there.",
+        explore: "Explore the guide", univers: "Our Paris worlds", explore_h: "Explore",
+        tiles: ["Restaurants", "Hotels", "Cruises", "Sights", "Nights out", "Pastries"], see: "See",
+        words: ["Good addresses", "*Real Parisians", "Tailor-made stays", "Croissants", "*Rooftops", "Bistros", "Cruises", "*Museums", "Neighbourhoods"],
+        about_k: "About", about_h: "GO PARIS", about_btn: "Tailor-made stay", favs: "Our favourites",
+        prio: "Your stay, our priority", prio_p: "Write to us: we reply with places chosen for you.",
+        gallery: "Paris in pictures", banner: "Discover your Paris.", plan: "Plan my stay", guide: "See the guide" },
+  ar: { hero_title: "باريس<br>من<br>الداخل", tested: "جرّبناه لك", hero_side: "دفتر المسافرين الذين يريدون عيش المدينة كما يعيشها سكانها.",
+        explore: "استكشف الدليل", univers: "عوالمنا في باريس", explore_h: "استكشف",
+        tiles: ["مطاعم", "فنادق", "رحلات نهرية", "أماكن للزيارة", "سهرات", "حلويات"], see: "عرض",
+        words: ["عناوين مميزة", "*باريسيون حقيقيون", "إقامة حسب الطلب", "كرواسون", "*أسطح", "مطاعم صغيرة", "رحلات نهرية", "*متاحف", "أحياء"],
+        about_k: "من نحن", about_h: "GO PARIS", about_btn: "إقامة حسب الطلب", favs: "مختاراتنا",
+        prio: "إقامتك أولويتنا", prio_p: "راسلنا: نردّ عليك بعناوين مختارة لك.",
+        gallery: "باريس بالصور", banner: "اكتشف باريسك.", plan: "خطّط لإقامتي", guide: "تصفّح الدليل" },
+}
+ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+
 # Image d'un thème : la première carte de la catégorie (ou de la page), ou une photo choisie
 def theme_img(lang, cat, url)
   idx = INDEX[lang]
@@ -253,6 +279,34 @@ DIRS.each do |dir, lang|
       %(<div class="txt"><span class="mc-pill">#{esc(e[:c])}</span><h3><bdi>#{esc(e[:n])}</bdi></h3><p class="mc-where"><bdi>#{esc(e[:m])}</bdi></p></div></article>)
   end
 
+  n2 = N2[lang]
+  by = ->(k) { INDEX[lang].find { |x| x[:k] == k } or abort("adresse introuvable : #{k}") }
+  pic = ->(k, cls = "", speed = nil, cap = false) {
+    e = by.(k)
+    sp = speed ? %( data-speed="#{speed}") : ""
+    %(<figure class="pic #{cls}"><img src="#{esc(e[:i])}" alt="#{esc(e[:n])}" loading="lazy"#{sp}>) +
+      (cap ? %(<figcaption><bdi>#{esc(e[:n])}</bdi></figcaption>) : "") + %(</figure>)
+  }
+  # Le menu du site (repris de la page Hôtels), avec « Accueil » comme lien actif
+  site_header = hp[%r{      <header class="site-header">.*?</header>}m] or abort("#{dir}hotels.html : en-tête introuvable")
+  site_header = site_header.gsub(' aria-current="page"', "").sub('<a href="index.html">', '<a href="index.html" aria-current="page">')
+  site_header = site_header.gsub(%r{(<nav class="lang".*?</nav>)}m) { $1.gsub("hotels.html", "index.html") }
+  site_header = site_header.gsub(%r{<span class="gp-icons">.*?</a></span>\n\s*}m, "")
+  tiles = [["restaurant", "restaurants.html", "chartier-grands-boulevards", "t-tall"], ["hotel", "hotels.html", nil, ""],
+           ["croisiere", "activites.html?cat=balade,croisiere#activites", "bateaux-mouches", ""], ["visite", "a-visiter.html", "le-musee-du-louvre", "t-wide"],
+           ["soiree", "activites.html?cat=soiree#activites", "bar-hemingway", ""], ["patisserie", "restaurants.html?cat=boulangerie#restaurants", "stohrer-montorgueil", "t-wide"]]
+  tiles = tiles.each_with_index.map do |(cat, href, k, cls), i|
+    tsrc = k ? by.(k)[:i] : theme_img(lang, "hotel", href)
+    %(<a class="tile #{cls}" href="#{href}"><img src="#{esc(tsrc)}" alt="" loading="lazy"><span class="tile__label">#{n2[:tiles][i]}</span>) +
+      %(<span class="tile__go" aria-hidden="true">#{ARROW}</span></a>)
+  end
+  vig = %w[du-pain-et-des-idees croisiere-au-coucher-du-soleil montmartre-et-le-sacre-c-ur].map { |k| %(<span class="vig"><img src="#{esc(by.(k)[:i])}" alt="" loading="lazy"></span>) }
+  cloud = n2[:words].each_with_index.map do |w, i|
+    word = w.start_with?("*") ? %(<span class="framed">#{w[1..]}</span>) : %(<span>#{w}</span>)
+    word + ([1, 4, 7].include?(i) ? vig[[1, 4, 7].index(i)] : "")
+  end
+  favs = must.first(4).map { |m| m.sub('class="big gp-must"', 'class="fav-card"') }
+
   envies = t[:envies].map do |label, href, cat|
     %(<a href="#{href}" class="mc-envie"><span class="ph"><img src="#{theme_img(lang, cat, href)}" alt="" loading="lazy"></span><span>#{label}</span></a>)
   end
@@ -260,65 +314,101 @@ DIRS.each do |dir, lang|
   home = <<~HTML
     #{html_open}
     #{head_for(src, t)}
-    <body class="mc-page gp-hasHero">
+    <body class="mc-page gp-hasHero gx-home">
 
       <div class="mc">
-        <section class="gp-hero">
-          <img class="gp-hero__img" src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=2000&q=80" alt="#{esc(t[:hero_alt])}" fetchpriority="high">
-          <div class="narrow">
-            <header class="mc-top">
-              <a href="index.html" class="mc-logo" aria-label="#{t[:home_label]}">
-                #{LOGO}
-                <span><b>GO PARIS</b><small>#{t[:tag]}</small></span>
-              </a>
-              <div class="gp-top-actions">
-                <a class="gp-icon" href="#explorer" aria-label="#{esc(t[:search_label])}">#{SEARCH_SVG}</a>
-                #{lang_switch(t, lang, "index.html")}
+        <!-- 0. Héros -->
+        <section class="hero gx-hero" aria-label="GO PARIS">
+          <img class="hero__img gx-hero__img" src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=2000&q=80" alt="#{esc(t[:hero_alt])}" fetchpriority="high">
+    #{site_header}
+          <div class="gx-hero__body">
+            <h1 class="gx-hero__title" data-letters>#{n2[:hero_title]}</h1>
+            <div class="gx-hero__foot">
+              <p class="gx-tested"><span aria-hidden="true">✦</span> #{n2[:tested]}</p>
+              <div class="gx-hero__side">
+                <p>#{n2[:hero_side]}</p>
+                <a class="btn gx-btn-white" href="#univers">#{n2[:explore]}<span class="gx-dot">#{ARROW}</span></a>
               </div>
-            </header>
-            <div class="gp-hero__body">
-              <p class="gp-eyebrow">#{t[:welcome]}</p>
-              <h1>#{t[:hero_h1]}</h1>
-              <p class="gp-lead">#{t[:hero_lead]}</p>
-              <form class="mc-search" id="explorer" role="search" onsubmit="return false">
-                #{SEARCH_SVG}
-                <input id="mc-q" type="search" placeholder="#{esc(t[:hero_search])}" aria-label="#{esc(t[:search_label])}" autocomplete="off">
-                <button type="submit" class="gp-go">#{t[:go]}</button>
-              </form>
             </div>
           </div>
         </section>
 
-        <div class="narrow">
-          <div class="mc-near mc-results" id="mc-results" aria-live="polite" hidden></div>
-
+        <!-- Recherche, salutation et thèmes (onglet Explorer) -->
+        <section class="sec gx-explore">
           <div class="mc-hello gp-hello"><p id="mc-date"></p><p class="gp-greet" id="mc-greet" data-day="#{esc(t[:day])}" data-night="#{esc(t[:night])}">#{t[:night]}</p></div>
-
+          <form class="mc-search" id="explorer" role="search" onsubmit="return false">
+            #{SEARCH_SVG}
+            <input id="mc-q" type="search" placeholder="#{esc(t[:hero_search])}" aria-label="#{esc(t[:search_label])}" autocomplete="off">
+            <button type="submit" class="gp-go">#{t[:go]}</button>
+          </form>
+          <div class="mc-near mc-results" id="mc-results" aria-live="polite" hidden></div>
           <nav class="mc-stories" aria-label="#{t[:themes]}">
             #{stories.join("\n        ")}
           </nav>
+        </section>
 
-          <div class="mc-h"><h2>#{t[:must_h]}</h2><a href="a-visiter.html">#{t[:must_all]}</a></div>
-          <div class="hscroll mc-snap gp-musts">
-            #{must.join("\n        ")}
+        <!-- 1. Nos univers -->
+        <section class="sec" id="univers">
+          <h2 class="sec__h" data-split>#{n2[:univers]}</h2>
+          <div class="tiles" data-stagger>
+            #{tiles.join("\n        ")}
           </div>
+        </section>
 
+        <!-- 2. Bande bleu nuit : nuage de mots -->
+        <section class="sec dark gx-band">
+          <p class="cloud rv">#{cloud.join(" ")}</p>
+          <div class="gx-duo" data-stagger>
+            #{pic.("l-esplanade-du-trocadero", "", 0.12, true)}
+            #{pic.("les-quais-de-notre-dame-au-pont-neuf", "", 0.16, true)}
+          </div>
+        </section>
+
+        <!-- 3. À propos -->
+        <section class="sec gx-about">
+          <div class="gx-about__top">
+            <h2 class="sec__h" data-split><span class="gx-kicker">#{n2[:about_k]} —</span> #{n2[:about_h]}</h2>
+            <div class="rv">
+              <p>#{t[:desc]}</p>
+              <a class="btn pill-btn" href="#contact">#{n2[:about_btn]}</a>
+            </div>
+          </div>
+          <div class="gx-about__pics">
+            #{pic.("musee-carnavalet", "gx-small rv", 0.1)}
+            #{pic.("les-toits-des-grands-magasins", "gx-large rv", 0.16)}
+          </div>
+        </section>
+
+        <!-- 4. Nos coups de cœur -->
+        <section class="sec gx-favs" id="adresses">
+          <h2 class="sec__h sec__h--center" data-split>#{n2[:favs]}</h2>
+          <div class="fav-row" data-stagger>
+            #{favs.join("\n        ")}
+          </div>
+        </section>
+
+        <!-- Contenus existants : agenda, envies, hôtels, près de vous -->
+        <section class="sec">
           <div class="mc-h"><h2>#{t[:picks]}</h2><a href="salons.html">#{t[:agenda_all]}</a></div>
           <div class="hscroll mc-snap" id="mc-picks"></div>
+        </section>
 
+        <section class="sec" id="histoires">
           <div class="mc-h"><h2>#{t[:envies_h]}</h2></div>
-          <div class="mc-envies">
+          <div class="mc-envies" data-stagger>
             #{envies.join("\n        ")}
           </div>
+        </section>
 
-          <section class="mc-stay" aria-labelledby="mc-stay-h">
-            <div class="mc-h"><h2 id="mc-stay-h">#{t[:hotels_h]}</h2><a href="hotels.html">#{t[:hotels_all]}</a></div>
-            <p class="mc-note">#{t[:hotels_lead]}</p>
-            <div class="hscroll mc-snap mc-hotels mc-areas" id="mc-areas">
-              #{areas.join("\n          ")}
-            </div>
-          </section>
+        <section class="sec mc-stay" id="quartiers" aria-labelledby="mc-stay-h">
+          <div class="mc-h"><h2 id="mc-stay-h">#{t[:hotels_h]}</h2><a href="hotels.html">#{t[:hotels_all]}</a></div>
+          <p class="mc-note">#{t[:hotels_lead]}</p>
+          <div class="hscroll mc-snap mc-hotels mc-areas" id="mc-areas">
+            #{areas.join("\n          ")}
+          </div>
+        </section>
 
+        <section class="sec">
           <div class="mc-h"><h2>#{t[:near]} · <span id="mc-area">#{t[:near_default]}</span></h2><a href="https://www.openstreetmap.org/#map=15/48.8576/2.3622" id="mc-map" target="_blank" rel="noopener">#{t[:map]}</a></div>
           <div class="gp-nearmap">
           <div class="gp-nearlist">
@@ -326,11 +416,45 @@ DIRS.each do |dir, lang|
           <div class="mc-near" id="mc-near"></div>
           </div>
           <div class="mc-mapwrap">
-            <div class="mc-bigmap" id="mc-bigmap" dir="ltr" role="region" aria-label="#{t[:map_label]}"></div>
+            <div class="mc-bigmap" id="mc-bigmap" dir="ltr" role="region" aria-label="#{t[:map_label]}" data-lenis-prevent></div>
             <ul class="mc-legend" id="mc-legend"></ul>
           </div>
           </div>
-        </div>
+        </section>
+
+        <!-- 5. Votre séjour, notre priorité -->
+        <section class="sec dark gx-prio">
+          <h2 class="sec__h" data-split>#{n2[:prio]}</h2>
+          <div class="gx-prio__pics">
+            #{pic.("notre-dame-et-l-ile-de-la-cite", "gx-tall", nil).sub('class="pic', 'data-grow class="pic')}
+            #{pic.("opera-garnier", "gx-tall", nil).sub('class="pic', 'data-grow class="pic')}
+          </div>
+          <p class="gx-prio__p rv">#{n2[:prio_p]}</p>
+        </section>
+
+        <!-- 6. Paris en images -->
+        <section class="sec gx-gallery">
+          <h2 class="sec__h" data-split>#{n2[:gallery]}</h2>
+          <div class="collage" data-stagger>
+            #{pic.("l-arc-de-triomphe", "c1", 0.1)}
+            #{pic.("sainte-chapelle-et-conciergerie", "c2", 0.14)}
+            #{pic.("musee-d-orsay", "c3", 0.18)}
+            #{pic.("grand-palais", "c4", 0.12)}
+            #{pic.("le-perchoir-menilmontant", "c5", 0.16)}
+          </div>
+        </section>
+
+        <!-- 7. Bannière -->
+        <section class="sec gx-banner">
+          #{pic.("la-tour-eiffel", "gx-banner__img", 0.14)}
+          <div class="gx-banner__body">
+            <h2 class="sec__h" data-split>#{n2[:banner]}</h2>
+            <div class="gx-banner__btns rv">
+              <a class="btn btn--dark" href="#contact">#{n2[:plan]}</a>
+              <a class="btn gx-btn-white" href="#univers">#{n2[:guide]}</a>
+            </div>
+          </div>
+        </section>
       </div>
 
       <main class="mc-classic">
