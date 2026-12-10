@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Maquette — GO PARIS — accueil illustré, ordinateur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{color:#9A7433}
+</style>
+</head>
+<body>
+<!-- Maquette de style GO PARIS (proposition visuelle, pas une page du site).
+     Les rectangles colorés « data-picture-slot » sont des emplacements de photos. -->
+<div style="width: 1440px; height: 2060px; box-sizing: border-box; background: #FFFFFF; font-family: Inter, sans-serif; color: #172033">
+
+  <!-- ===== HERO ===== -->
+  <section style="background: #FAF8F3; padding: 0 120px 70px">
+    <header style="height: 90px; display: flex; align-items: center; justify-content: space-between">
+      <span style="font-family: 'Playfair Display', serif; font-weight: 700; font-size: 22px; letter-spacing: .04em; color: #071B3A">GO <span style="color: #D6AD62">PARIS</span></span>
+      <nav style="display: flex; gap: 34px; font-size: 14px; font-weight: 500; color: #4A5163"><a href="#" style="color: #071B3A; font-weight: 700">Accueil</a><a href="#">Restaurants</a><a href="#">Hôtels</a><a href="#">Activités</a><a href="#">Agenda</a></nav>
+      <a href="#" style="padding: 12px 22px; border-radius: 6px; border: 1px solid #071B3A; font-size: 13px; font-weight: 700; color: #071B3A">Planifier mon séjour</a>
+    </header>
+
+    <div style="display: grid; grid-template-columns: 560px minmax(0, 1fr); gap: 40px; align-items: center; margin-top: 30px">
+      <div>
+        <h1 style="margin: 0; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 58px; line-height: 1.12; color: #071B3A">Visitons Paris<br><span style="color: #B88A3E">ensemble</span></h1>
+        <p style="margin: 20px 0 28px; width: 420px; font-size: 15px; line-height: 1.6; color: #6E6E6E">Restaurants, hôtels, balades et sorties : nos meilleures adresses testées, pour que votre séjour vous ressemble.</p>
+        <a href="#" style="display: inline-block; padding: 14px 28px; border-radius: 6px; background: #D6AD62; color: #071B3A; font-size: 14px; font-weight: 700">Commencer</a>
+      </div>
+
+      <!-- illustration dessinée -->
+      <svg viewBox="0 0 560 400" style="width: 100%; height: 400px" role="img" aria-label="Illustration : la tour Eiffel, un avion en papier et une valise">
+        <circle cx="300" cy="210" r="170" fill="#F3EFE8"/>
+        <path d="M80 70 Q200 20 330 60" fill="none" stroke="#C9C2B4" stroke-width="2" stroke-dasharray="6 8"/>
+        <path d="M330 48 l40 12 -40 12 8 -12z" fill="#071B3A"/>
+        <g fill="none" stroke="#071B3A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M300 40 L300 70"/>
+          <path d="M292 70 L308 70 L318 160 L282 160 Z"/>
+          <path d="M270 160 L330 160"/>
+          <path d="M282 160 L270 250 M318 160 L330 250"/>
+          <path d="M258 250 L342 250"/>
+          <path d="M268 250 L240 370 M332 250 L360 370"/>
+          <path d="M268 370 Q300 300 332 370"/>
+          <path d="M286 200 L314 200"/>
+        </g>
+        <rect x="402" y="280" width="78" height="96" rx="12" fill="#D6AD62"/>
+        <rect x="420" y="262" width="42" height="22" rx="6" fill="none" stroke="#071B3A" stroke-width="5"/>
+        <path d="M402 312 H480 M402 344 H480" stroke="#B88A3E" stroke-width="4"/>
+        <circle cx="420" cy="382" r="7" fill="#071B3A"/><circle cx="462" cy="382" r="7" fill="#071B3A"/>
+        <path d="M120 370 Q150 300 190 370 Z" fill="#B7C7A3"/>
+        <path d="M150 370 V330" stroke="#7F946A" stroke-width="4"/>
+        <path d="M40 376 H520" stroke="#E6DFD2" stroke-width="3"/>
+      </svg>
+    </div>
+
+    <form style="margin-top: 20px; width: 760px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) 56px; gap: 0; align-items: center; background: #FFFFFF; border-radius: 10px; box-shadow: 0 18px 40px rgba(7,27,58,.1); padding: 10px 10px 10px 24px">
+      <label style="font-size: 13px; font-weight: 700; color: #071B3A">Où<br><span style="font-weight: 400; color: #6E6E6E">Quartier ou adresse</span></label>
+      <label style="font-size: 13px; font-weight: 700; color: #071B3A; border-left: 1px solid #E6DFD2; padding-left: 20px">Quand<br><span style="font-weight: 400; color: #6E6E6E">Choisir une date</span></label>
+      <label style="font-size: 13px; font-weight: 700; color: #071B3A; border-left: 1px solid #E6DFD2; padding-left: 20px">Envie<br><span style="font-weight: 400; color: #6E6E6E">Resto, hôtel, sortie…</span></label>
+      <button type="button" aria-label="Explorer" style="width: 56px; height: 56px; border: 0; border-radius: 8px; background: #071B3A; color: #FFFFFF; display: grid; place-items: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+    </form>
+  </section>
+
+  <!-- ===== DESTINATIONS ===== -->
+  <section style="padding: 80px 120px 0">
+    <div style="display: flex; align-items: flex-end; justify-content: space-between">
+      <div>
+        <p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .16em; color: #9A7433">NOS INCONTOURNABLES</p>
+        <h2 style="margin: 8px 0 0; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 36px; line-height: 1.2; color: #071B3A">Les plus beaux lieux<br>de Paris, pour vous.</h2>
+      </div>
+      <div style="display: flex; gap: 10px">
+        <button type="button" aria-label="Précédent" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #E6DFD2; background: #FFFFFF; color: #071B3A">‹</button>
+        <button type="button" aria-label="Suivant" style="width: 44px; height: 44px; border-radius: 50%; border: 0; background: #D6AD62; color: #071B3A">›</button>
+      </div>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 36px">
+      <article>
+        <div data-picture-slot style="height: 300px; border-radius: 6px; background: linear-gradient(170deg,#BCD0E2,#7D93B0); display: grid; place-items: center; color: #FFFFFF; font-size: 13px; font-weight: 600">Tour Eiffel</div>
+        <h3 style="margin: 16px 0 4px; font-size: 16px; font-weight: 700; color: #071B3A">La tour Eiffel</h3>
+        <p style="margin: 0; font-size: 13px; color: #6E6E6E">Monument · 7ᵉ arrondissement</p>
+      </article>
+      <article>
+        <div data-picture-slot style="height: 300px; border-radius: 6px; background: linear-gradient(170deg,#E7D3B1,#B48E5E); display: grid; place-items: center; color: #FFFFFF; font-size: 13px; font-weight: 600">Louvre</div>
+        <h3 style="margin: 16px 0 4px; font-size: 16px; font-weight: 700; color: #071B3A">Le musée du Louvre</h3>
+        <p style="margin: 0; font-size: 13px; color: #6E6E6E">Musée · 1ᵉʳ arrondissement</p>
+      </article>
+      <article>
+        <div data-picture-slot style="height: 300px; border-radius: 6px; background: linear-gradient(170deg,#F0C08A,#C96F7B); display: grid; place-items: center; color: #FFFFFF; font-size: 13px; font-weight: 600">Sacré-Cœur</div>
+        <h3 style="margin: 16px 0 4px; font-size: 16px; font-weight: 700; color: #071B3A">Montmartre et le Sacré-Cœur</h3>
+        <p style="margin: 0; font-size: 13px; color: #6E6E6E">Quartier · 18ᵉ arrondissement</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== SERVICES + CHIFFRES RÉELS ===== -->
+  <section style="padding: 90px 120px 0; display: grid; grid-template-columns: 480px minmax(0, 1fr); gap: 70px; align-items: center">
+    <div style="position: relative">
+      <div data-picture-slot style="height: 380px; border-radius: 6px; background: linear-gradient(170deg,#A8B8CC,#3E4F6C); display: grid; place-items: center; color: #FFFFFF; font-size: 13px; font-weight: 600">Balade sur les quais de Seine</div>
+      <div style="position: absolute; left: 40px; right: 40px; bottom: -36px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: #FFFFFF; border-radius: 8px; box-shadow: 0 14px 34px rgba(7,27,58,.12); padding: 16px 10px; text-align: center">
+        <div><b style="display: block; font-size: 22px; color: #B88A3E">113</b><span style="font-size: 11px; color: #6E6E6E">adresses</span></div>
+        <div><b style="display: block; font-size: 22px; color: #B88A3E">1 611</b><span style="font-size: 11px; color: #6E6E6E">hôtels classés</span></div>
+        <div><b style="display: block; font-size: 22px; color: #B88A3E">3</b><span style="font-size: 11px; color: #6E6E6E">langues</span></div>
+      </div>
+    </div>
+    <div>
+      <p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .16em; color: #9A7433">NOS SERVICES</p>
+      <h2 style="margin: 8px 0 28px; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 36px; line-height: 1.2; color: #071B3A">Tout pour un séjour réussi</h2>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+        <div style="border: 1px solid #E6DFD2; border-radius: 8px; padding: 20px"><span style="display: grid; place-items: center; width: 38px; height: 38px; border-radius: 8px; background: #D6AD62; color: #071B3A; font-weight: 700">1</span><h3 style="margin: 12px 0 4px; font-size: 15px; color: #071B3A">Adresses testées</h3><p style="margin: 0; font-size: 13px; line-height: 1.5; color: #6E6E6E">Restaurants, hôtels et sorties choisis par notre équipe.</p></div>
+        <div style="border: 1px solid #E6DFD2; border-radius: 8px; padding: 20px"><span style="display: grid; place-items: center; width: 38px; height: 38px; border-radius: 8px; background: #071B3A; color: #FFFFFF; font-weight: 700">2</span><h3 style="margin: 12px 0 4px; font-size: 15px; color: #071B3A">Hôtels par quartier</h3><p style="margin: 0; font-size: 13px; line-height: 1.5; color: #6E6E6E">Tous les hôtels classés, avec ceux où nous avons séjourné.</p></div>
+        <div style="border: 1px solid #E6DFD2; border-radius: 8px; padding: 20px"><span style="display: grid; place-items: center; width: 38px; height: 38px; border-radius: 8px; background: #071B3A; color: #FFFFFF; font-weight: 700">3</span><h3 style="margin: 12px 0 4px; font-size: 15px; color: #071B3A">Agenda de Paris</h3><p style="margin: 0; font-size: 13px; line-height: 1.5; color: #6E6E6E">Salons, marchés de Noël et événements du moment.</p></div>
+        <div style="border: 1px solid #E6DFD2; border-radius: 8px; padding: 20px"><span style="display: grid; place-items: center; width: 38px; height: 38px; border-radius: 8px; background: #D6AD62; color: #071B3A; font-weight: 700">4</span><h3 style="margin: 12px 0 4px; font-size: 15px; color: #071B3A">Séjour sur mesure</h3><p style="margin: 0; font-size: 13px; line-height: 1.5; color: #6E6E6E">Écrivez-nous, on vous répond avec un programme pour vous.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PIED ===== -->
+  <footer style="margin-top: 110px; background: #071B3A; color: rgba(250,248,243,.75); padding: 56px 120px 40px; display: grid; grid-template-columns: 1.4fr repeat(3, minmax(0, 1fr)); gap: 40px; font-size: 13px">
+    <div><span style="font-family: 'Playfair Display', serif; font-weight: 700; font-size: 22px; color: #FFFFFF">GO <span style="color: #D6AD62">PARIS</span></span><p style="margin: 12px 0 0; line-height: 1.6">Le guide de Paris par ceux qui y vivent.</p></div>
+    <div style="display: grid; gap: 8px; align-content: start"><b style="color: #D6AD62">Le guide</b><a href="#">Restaurants</a><a href="#">Hôtels</a><a href="#">Activités</a></div>
+    <div style="display: grid; gap: 8px; align-content: start"><b style="color: #D6AD62">Explorer</b><a href="#">À visiter</a><a href="#">Agenda</a><a href="#">Favoris</a></div>
+    <div style="display: grid; gap: 8px; align-content: start"><b style="color: #D6AD62">Contact</b><a href="#">Séjour sur mesure</a><a href="#">Nous écrire</a></div>
+  </footer>
+</div>
+</body>
+</html>
