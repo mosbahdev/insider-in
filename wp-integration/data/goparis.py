@@ -13,7 +13,7 @@ import pathlib
 import re
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-VERSION = "44"
+VERSION = "45"
 
 TOWER = ('<rect x="21.4" y="2.2" width="1.2" height="5.4" rx=".6"/><path d="M20.7 7.4h2.6l1.5 9.6h-5.6z"/>'
          '<rect x="17.9" y="16.6" width="8.2" height="1.8" rx=".5"/><path d="M19.4 18.4h5.2l2.2 8h-9.6z"/>'
@@ -57,6 +57,8 @@ def rebrand(path, lang):
 
     # Polices
     fonts = ("family=IBM+Plex+Sans+Arabic:wght@400;500;600&" if lang == "ar" else "") + FONTS
+    if path.name == "index.html":  # salutation de l'accueil : Cormorant Garamond (et Aref Ruqaa en arabe)
+        fonts = ("family=Aref+Ruqaa:wght@700&" if lang == "ar" else "family=Cormorant+Garamond:ital,wght@0,600;1,600&") + fonts
     s = re.sub(r'(https://fonts\.googleapis\.com/css2\?)[^"]*', rf"\g<1>{fonts}", s)
 
     # Couleur de la barre du navigateur sur téléphone
