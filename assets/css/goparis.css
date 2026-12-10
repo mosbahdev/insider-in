@@ -174,10 +174,13 @@ body.gp-stuck .site-header .logo__mark { width: 34px; height: 34px; }
 .mc-results { margin-top: 16px; }
 
 /* Salutation du jour (sous le hero) */
-.gp-hello { padding-block: 22px 4px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.gp-hello { padding-block: 26px 6px; display: grid; gap: 6px; }
 .gp-hello p { margin: 0; }
-.gp-greet { font-family: var(--gp-serif); font-size: 20px; color: var(--gp-navy); }
-.gp-greet em { font-style: italic; color: var(--gp-gold-deep); background: none; -webkit-text-fill-color: currentColor; }
+/* Salutation : grande, en Cormorant Garamond (Aref Ruqaa en arabe), la fin en italique dorée */
+.gp-hello .gp-greet { font-family: "Cormorant Garamond", var(--gp-serif); font-weight: 600; font-size: clamp(34px, 9.4vw, 44px); line-height: 1.02; letter-spacing: -.01em; color: var(--gp-navy); text-wrap: balance; }
+.gp-hello .gp-greet em { display: inline-block; font-style: italic; color: var(--gp-gold-deep); background: none; -webkit-text-fill-color: currentColor; }
+[dir="rtl"] .gp-hello .gp-greet { font-family: "Aref Ruqaa", "IBM Plex Sans Arabic", serif; font-weight: 700; font-size: clamp(30px, 8.4vw, 40px); line-height: 1.45; letter-spacing: 0; }
+[dir="rtl"] .gp-greet em { font-style: normal; }
 #mc-date { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gp-gold-deep); }
 
 /* Titres de section */
@@ -275,7 +278,8 @@ body.gp-stuck .site-header .logo__mark { width: 34px; height: 34px; }
   .gp-go { height: 52px; padding: 0 30px; font-size: 15px; }
 
   .gp-hello { padding-top: 36px; }
-  .gp-greet { font-size: 26px; }
+  .gp-hello .gp-greet { font-size: 60px; }
+  [dir="rtl"] .gp-hello .gp-greet { font-size: 52px; }
   .mc-h h2 { font-size: 36px; }
 
   .mc-stories { display: grid; grid-template-columns: repeat(8, 1fr); gap: 18px; overflow: visible; margin-inline: 0; padding: 22px 0 8px; }
