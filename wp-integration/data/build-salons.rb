@@ -27,7 +27,7 @@ end
 
 L = {
   fr: {
-    dir: "", src: "a-visiter.html", title: "Salons et foires 2027 à Paris — insider in",
+    dir: "", src: "a-visiter.html", title: "Salons et foires 2027 à Paris — GO PARIS",
     desc: "Le calendrier 2027 des salons et foires ouverts au public à Paris : dates, lieux et conseils pour organiser votre séjour.",
     crumb: "Salons 2027", h1: "Salons et foires 2027 à Paris",
     lead: "Agriculture, art, vin, tourisme, sport ou pop culture : tous les grands salons ouverts au public en 2027, mois par mois, pour caler votre voyage au bon moment.",
@@ -46,7 +46,7 @@ L = {
     aria_filter: "Filtrer par thème",
   },
   en: {
-    dir: "en/", src: "en/a-visiter.html", title: "Paris trade fairs & shows 2027 — insider in",
+    dir: "en/", src: "en/a-visiter.html", title: "Paris trade fairs & shows 2027 — GO PARIS",
     desc: "The 2027 calendar of fairs and shows open to the public in Paris: dates, venues and tips to plan your stay.",
     crumb: "Fairs 2027", h1: "Paris fairs & shows in 2027",
     lead: "Farming, art, wine, travel, sport or pop culture: every major show open to the public in 2027, month by month, so you can time your trip just right.",
@@ -65,7 +65,7 @@ L = {
     aria_filter: "Filter by theme",
   },
   ar: {
-    dir: "ar/", src: "ar/a-visiter.html", title: "معارض باريس 2027 — insider in",
+    dir: "ar/", src: "ar/a-visiter.html", title: "معارض باريس 2027 — GO PARIS",
     desc: "تقويم 2027 للمعارض المفتوحة للجمهور في باريس: التواريخ والأماكن ونصائح لتنظيم إقامتك.",
     crumb: "معارض 2027", h1: "معارض باريس في 2027",
     lead: "زراعة وفن ونبيذ وسياحة ورياضة وثقافة شعبية: كل المعارض الكبرى المفتوحة للجمهور في 2027، شهرًا بشهر، لتختار الوقت المناسب لرحلتك.",
