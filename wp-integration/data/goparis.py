@@ -13,7 +13,7 @@ import pathlib
 import re
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-VERSION = "46"
+VERSION = "47"
 
 TOWER = ('<rect x="21.4" y="2.2" width="1.2" height="5.4" rx=".6"/><path d="M20.7 7.4h2.6l1.5 9.6h-5.6z"/>'
          '<rect x="17.9" y="16.6" width="8.2" height="1.8" rx=".5"/><path d="M19.4 18.4h5.2l2.2 8h-9.6z"/>'
@@ -72,7 +72,7 @@ def rebrand(path, lang):
 
     # Couleur de la barre du navigateur sur téléphone
     s = re.sub(r'\n  <meta name="theme-color"[^>]*>', "", s)
-    s = s.replace('<meta name="viewport"', '<meta name="theme-color" content="#071B3A">\n  <meta name="viewport"', 1)
+    s = s.replace('<meta name="viewport"', '<meta name="theme-color" content="#1C1A17">\n  <meta name="viewport"', 1)
 
     # Feuille GO PARIS, toujours en dernier
     s = re.sub(r'\n  <link rel="stylesheet" href="[^"]*goparis\.css[^"]*">', "", s)
@@ -100,7 +100,7 @@ def main():
         for p in sorted((ROOT / d).glob("*.html")):
             rebrand(p, lang)
     # Icône de l'onglet du navigateur
-    fav = mark("f", cls="", size='xmlns="http://www.w3.org/2000/svg" ').replace('aria-hidden="true"', "").replace('fill="currentColor"', 'fill="#071B3A"')
+    fav = mark("f", cls="", size='xmlns="http://www.w3.org/2000/svg" ').replace('aria-hidden="true"', "").replace('fill="currentColor"', 'fill="#1C1A17"')
     (ROOT / "assets/img/logo-mark.svg").write_text(fav + "\n", encoding="utf-8")
     print("GO PARIS : identité appliquée à toutes les pages")
 
