@@ -16,7 +16,7 @@
 }
 [dir="rtl"] { --f-title: "Noto Kufi Arabic", "IBM Plex Sans Arabic", sans-serif; --f-text: "IBM Plex Sans Arabic", "Noto Kufi Arabic", sans-serif; }
 
-html.lenis-on, html.lenis-on body { scroll-behavior: auto !important; height: auto; }
+html.gp-lisse, html.gp-lisse body { scroll-behavior: auto !important; height: auto; }
 body, body.mc-page { background: var(--bg); color: var(--ink); font-family: var(--f-text); padding: var(--gap) var(--gap) 0; }
 h1, h2, h3, .h2, .mc-h h2, .mc-snap .big h3, .place h3 { font-family: var(--f-title); letter-spacing: -.01em; }
 h2, .h2 { font-weight: 400; }
@@ -338,3 +338,13 @@ a.tile.tile { color: #FFFFFF; }
 .gx-explore .mc-story.gx-cat.is-ai:hover .ring .ph img { transform: scale(1.24); }
 /* Le fond du Moulin Rouge est légèrement dégradé : la carte suit le même dégradé */
 .gx-hero .hero__img { object-position: 50% 38%; }
+
+/* ---------- Accueil : héros plus court, la recherche est visible dès l'arrivée ---------- */
+.gx-hero.hero { min-height: min(60vh, 600px); }
+.gx-hero .gx-hero__title { margin-bottom: clamp(14px, 2.4vh, 28px); font-size: clamp(36px, 5.4vw, 76px); }
+@media (max-width: 600px) {
+  .gx-hero.hero { min-height: min(46svh, 420px); }
+  .gx-hero .gx-hero__title { font-size: clamp(30px, 9vw, 40px); }
+  .gx-hero .gx-hero__side { font-size: 14px; }
+  .gx-explore { padding-top: 18px; }
+}

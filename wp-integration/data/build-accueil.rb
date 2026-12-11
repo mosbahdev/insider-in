@@ -13,7 +13,7 @@ require "json"
 DIRS = { "" => :fr, "en/" => :en, "ar/" => :ar }
 PAGES = %w[restaurants hotels activites a-visiter]
 OTHER_PAGES = %w[restaurants hotels activites a-visiter reserver salons]
-VERSION = "72"
+VERSION = "73"
 
 def strip(h) = h.to_s.gsub(/<[^>]+>/, "").gsub("&amp;", "&").gsub(/\s+/, " ").strip
 def esc(s) = s.to_s.gsub("&", "&amp;").gsub("<", "&lt;").gsub(">", "&gt;").gsub('"', "&quot;")
@@ -311,11 +311,6 @@ DIRS.each do |dir, lang|
     %(<a class="tile #{cls}" href="#{href}"><img src="#{esc(tsrc)}" alt="" loading="lazy"><span class="tile__label">#{n2[:tiles][i]}</span>) +
       %(<span class="tile__go" aria-hidden="true">#{ARROW}</span></a>)
   end
-  vig = %w[du-pain-et-des-idees croisiere-au-coucher-du-soleil montmartre-et-le-sacre-c-ur].map { |k| %(<span class="vig"><img src="#{esc(by.(k)[:i])}" alt="" loading="lazy"></span>) }
-  cloud = n2[:words].each_with_index.map do |w, i|
-    word = w.start_with?("*") ? %(<span class="framed">#{w[1..]}</span>) : %(<span>#{w}</span>)
-    word + ([1, 4, 7].include?(i) ? vig[[1, 4, 7].index(i)] : "")
-  end
   favs = must.first(4).map { |m| m.sub('class="big gp-must"', 'class="fav-card"') }
 
   envies = t[:envies].map do |label, href, cat|
@@ -379,15 +374,6 @@ DIRS.each do |dir, lang|
           </div>
         </section>
 
-        <!-- 2. Bande bleu nuit : nuage de mots -->
-        <section class="sec dark gx-band">
-          <p class="cloud rv">#{cloud.join(" ")}</p>
-          <div class="gx-duo" data-stagger>
-            #{pic.("l-esplanade-du-trocadero", "", 0.12, true)}
-            #{pic.("les-quais-de-notre-dame-au-pont-neuf", "", 0.16, true)}
-          </div>
-        </section>
-
         <!-- 3. À propos -->
         <section class="sec gx-about">
           <div class="gx-about__top">
@@ -443,29 +429,6 @@ DIRS.each do |dir, lang|
           <p class="gx-prio__p rv">#{n2[:prio_p]}</p>
         </section>
 
-        <!-- 6. Paris en images -->
-        <section class="sec gx-gallery">
-          <h2 class="sec__h" data-split>#{n2[:gallery]}</h2>
-          <div class="collage" data-stagger>
-            #{pic.("l-arc-de-triomphe", "c1", 0.1)}
-            #{pic.("sainte-chapelle-et-conciergerie", "c2", 0.14)}
-            #{pic.("musee-d-orsay", "c3", 0.18)}
-            #{pic.("grand-palais", "c4", 0.12)}
-            #{pic.("le-perchoir-menilmontant", "c5", 0.16)}
-          </div>
-        </section>
-
-        <!-- 7. Bannière -->
-        <section class="sec gx-banner">
-          #{pic.("la-tour-eiffel", "gx-banner__img", 0.14)}
-          <div class="gx-banner__body">
-            <h2 class="sec__h" data-split>#{n2[:banner]}</h2>
-            <div class="gx-banner__btns rv">
-              <a class="btn btn--dark" href="#contact">#{n2[:plan]}</a>
-              <a class="btn gx-btn-white" href="#univers">#{n2[:guide]}</a>
-            </div>
-          </div>
-        </section>
       </div>
 
       <main class="mc-classic">

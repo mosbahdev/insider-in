@@ -1,5 +1,5 @@
 /* GO PARIS — animations partagées par toutes les pages (FR, EN, AR).
-   - défilement amorti Lenis (chargé depuis jsDelivr ; sans lui, le défilement natif reste) ;
+   - défilement doux et léger à la molette (Lenis, lissage court ; tactile natif ; sans Lenis, défilement natif) ;
    - apparition au défilement (.rv), en cascade ([data-stagger] → --d), titres mot par mot ([data-split]),
      titre du héros lettre par lettre ([data-letters]) ;
    - parallaxe douce ([data-speed]) et photos qui grandissent ([data-grow]) ;
@@ -142,8 +142,9 @@
   s.async = true;
   s.onload = () => {
     if (typeof window.Lenis !== "function") return;
-    lenis = new window.Lenis({ duration: 1.25, easing: (x) => Math.min(1, 1.001 - Math.pow(2, -10 * x)) });
-    doc.classList.add("lenis-on");
+    // Lissage court : la page suit la molette de près (pas de longue glissade), le tactile reste natif
+    lenis = new window.Lenis({ lerp: 0.2, wheelMultiplier: 1, smoothWheel: true, syncTouch: false });
+    doc.classList.add("gp-lisse"); // pas de préfixe « lenis » : Lenis efface ces classes au démarrage
     // Les fenêtres (avis) et la carte gardent leur propre défilement
     $$("dialog, .mc-bigmap, .hscroll, .mc-stories").forEach((el) => el.setAttribute("data-lenis-prevent", ""));
   };
