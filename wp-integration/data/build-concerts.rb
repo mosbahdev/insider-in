@@ -164,7 +164,7 @@ L.each do |lang, t|
 
   months = CONCERTS.group_by { |c| first_month(c[2]) }.sort.map do |ym, list|
     y, m = ym.split("-").map(&:to_i)
-    items = list.map do |artist, vk, d, series|
+    items = list.sort_by { |c| Array(c[2]).first }.map do |artist, vk, d, series|
       v = VENUES.fetch(vk)
       vname = lang == :ar ? v[1] : v[0]
       site = v[2] ? %( · <a href="#{v[2]}" target="_blank" rel="noopener">#{t[:site]}</a>) : ""
@@ -172,7 +172,7 @@ L.each do |lang, t|
                     <li class="fair" data-cat="#{v[3]}">
                       #{date_box(d, series, t)}
                       <div class="fair__body">
-                        <h3><bdi>#{esc(artist)}</bdi></h3>
+                        <h3><bdi>#{esc(lang == :ar ? AR_NAMES.fetch(artist, artist) : artist)}</bdi></h3>
                         <p class="fair__venue">#{PIN}<bdi>#{esc(vname)}</bdi></p>
                         <p class="fair__when">#{esc(dates_text(d, series, t))}#{site}</p>
                       </div>
