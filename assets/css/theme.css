@@ -305,9 +305,9 @@ a.tile.tile { color: #FFFFFF; }
 @keyframes gx-float { 0%, 100% { translate: 0 0; rotate: -2deg; } 50% { translate: 0 -8px; rotate: 2deg; } }
 
 /* Une couleur par univers */
-.gx-cat--restos     { --c1: #FFE2CF; --c2: #F7B497; --c3: rgba(232, 140, 100, .75);  --c0: #F9CDB4;}
-.gx-cat--croissants { --c1: #FFF3CF; --c2: #F3D27A; --c3: rgba(214, 173, 98, .8);  --c0: #F7DE96;}
-.gx-cat--brunch     { --c1: #FDE6EA; --c2: #F0B3C0; --c3: rgba(220, 130, 150, .7);  --c0: #F7CAD3;}
+.gx-cat--restos     { --c1: #FFE2CF; --c2: #F7B497; --c3: rgba(232, 140, 100, .75); --c0: #F9CDB4; --ai: #FCC9AB; }
+.gx-cat--croissants { --c1: #FFF3CF; --c2: #F3D27A; --c3: rgba(214, 173, 98, .8); --c0: #F7DE96; --ai: #FCDE91; }
+.gx-cat--brunch     { --c1: #FDE6EA; --c2: #F0B3C0; --c3: rgba(220, 130, 150, .7); --c0: #F7CAD3; --ai: #FCC1C3; }
 .gx-cat--culture    { --c1: #ECE7FC; --c2: #C6B9F0; --c3: rgba(140, 120, 210, .7);  --c0: #D9D0F6;}
 .gx-cat--balades    { --c1: #E4F0E2; --c2: #AFCFAB; --c3: rgba(110, 160, 110, .7);  --c0: #CFE2CB;}
 .gx-cat--nuit       { --c1: #4A5080; --c2: #1F2242; --c3: rgba(31, 34, 66, .85);  --c0: #2E3360;}
@@ -329,3 +329,10 @@ a.tile.tile { color: #FFFFFF; }
 @media (prefers-reduced-motion: reduce) {
   .gx-cat.is-3d .ring .ph img.gx-cat__obj { animation: none; }
 }
+
+/* Images d'IA à fond uni : la carte prend exactement la couleur du fond de l'image */
+.gx-cat.is-ai .ring { padding: 0; background: var(--ai, var(--c0)); }
+.gx-cat.is-ai .ring::after { opacity: .5; }
+.gx-cat.is-ai .ring .ph { display: grid; place-items: center; border-radius: 28px; }
+.gx-cat.is-ai .ring .ph img.gx-cat__obj { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 0; transition: transform .8s var(--ease); }
+.gx-explore .mc-story.gx-cat.is-ai:hover .ring .ph img { transform: scale(1.06); }
