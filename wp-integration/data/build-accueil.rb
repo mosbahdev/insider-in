@@ -13,7 +13,7 @@ require "json"
 DIRS = { "" => :fr, "en/" => :en, "ar/" => :ar }
 PAGES = %w[restaurants hotels activites a-visiter]
 OTHER_PAGES = %w[restaurants hotels activites a-visiter reserver salons concerts]
-VERSION = "80"
+VERSION = "81"
 
 def strip(h) = h.to_s.gsub(/<[^>]+>/, "").gsub("&amp;", "&").gsub(/\s+/, " ").strip
 def esc(s) = s.to_s.gsub("&", "&amp;").gsub("<", "&lt;").gsub(">", "&gt;").gsub('"', "&quot;")
@@ -309,7 +309,6 @@ DIRS.each do |dir, lang|
     word = w.start_with?("*") ? %(<span class="framed">#{w[1..]}</span>) : %(<span>#{w}</span>)
     word + ([1, 4, 7].include?(i) ? vig[[1, 4, 7].index(i)] : "")
   end
-  favs = must.first(4).map { |m| m.sub('class="big gp-must"', 'class="fav-card"') }
 
   envies = t[:envies].map do |label, href, cat|
     %(<a href="#{href}" class="mc-envie"><span class="ph"><img src="#{theme_img(lang, cat, href)}" alt="" loading="lazy"></span><span>#{label}</span></a>)
@@ -385,14 +384,6 @@ DIRS.each do |dir, lang|
           <div class="gx-about__pics">
             #{pic.("musee-carnavalet", "gx-small rv", 0.1)}
             #{pic.("les-toits-des-grands-magasins", "gx-large rv", 0.16)}
-          </div>
-        </section>
-
-        <!-- 4. Nos coups de cœur -->
-        <section class="sec gx-favs" id="adresses">
-          <h2 class="sec__h sec__h--center" data-split>#{n2[:favs]}</h2>
-          <div class="fav-row" data-stagger>
-            #{favs.join("\n        ")}
           </div>
         </section>
 
