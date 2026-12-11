@@ -334,6 +334,6 @@ a.tile.tile { color: #FFFFFF; }
 .gx-cat.is-ai .ring { padding: 0; background: var(--ai, var(--c0)); }
 .gx-cat.is-ai .ring::after { opacity: .5; }
 .gx-cat.is-ai .ring .ph { display: grid; place-items: center; border-radius: 28px; overflow: hidden; }
-.gx-cat.is-ai .ring .ph img.gx-cat__obj { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 0; transform: scale(1.1); transition: transform .8s var(--ease); }
-.gx-explore .mc-story.gx-cat.is-ai:hover .ring .ph img { transform: scale(1.16); }
+.gx-cat.is-ai .ring .ph img.gx-cat__obj { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 0; transform: scale(1.18); transition: transform .8s var(--ease); }
+.gx-explore .mc-story.gx-cat.is-ai:hover .ring .ph img { transform: scale(1.24); }
 /* Le fond du Moulin Rouge est légèrement dégradé : la carte suit le même dégradé */
