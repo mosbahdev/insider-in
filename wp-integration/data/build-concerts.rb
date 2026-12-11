@@ -33,7 +33,7 @@ L = {
     see: "Voir les concerts", tip_link: "Réserver son hôtel",
     head: "Le programme des salles.",
     note: "Dates annoncées par les salles et les tourneurs. Elles peuvent changer (report, date ajoutée) : vérifiez sur le site officiel de la salle avant d'acheter vos billets.",
-    all: "Toutes les salles", autres: "Autres salles",
+    all: "Toutes les salles", autres: "Autres salles", arabes: "Artistes arabes",
     months: %w[janvier février mars avril mai juin juillet août septembre octobre novembre décembre],
     mshort: %w[janv. févr. mars avr. mai juin juil. août sept. oct. nov. déc.],
     and: "et", from: "du", to: "au", tbc: "dates à préciser", dates: "Dates", site: "Site de la salle", n_dates: "%d dates",
@@ -52,7 +52,7 @@ L = {
     see: "See the concerts", tip_link: "Book a hotel",
     head: "What's on at the venues.",
     note: "Dates announced by the venues and promoters. They can change (postponed, extra date): check the venue's official website before buying tickets.",
-    all: "All venues", autres: "Other venues",
+    all: "All venues", autres: "Other venues", arabes: "Arab artists",
     months: %w[January February March April May June July August September October November December],
     mshort: %w[Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec],
     and: "and", from: "from", to: "to", tbc: "dates TBC", dates: "Dates", site: "Venue website", n_dates: "%d dates",
@@ -71,7 +71,7 @@ L = {
     see: "شاهد الحفلات", tip_link: "احجز فندقك",
     head: "برنامج القاعات.",
     note: "تواريخ أعلنتها القاعات ومنظّمو الجولات، وقد تتغيّر (تأجيل أو موعد إضافي): تحقّق من الموقع الرسمي للقاعة قبل شراء التذاكر.",
-    all: "كل القاعات", autres: "قاعات أخرى",
+    all: "كل القاعات", autres: "قاعات أخرى", arabes: "فنانون عرب",
     months: %w[يناير فبراير مارس أبريل مايو يونيو يوليو أغسطس سبتمبر أكتوبر نوفمبر ديسمبر],
     mshort: %w[يناير فبراير مارس أبريل مايو يونيو يوليو أغسطس سبتمبر أكتوبر نوفمبر ديسمبر],
     and: "و", from: "من", to: "إلى", tbc: "التواريخ تُحدَّد لاحقًا", dates: "التواريخ", site: "موقع القاعة", n_dates: "%d مواعيد",
@@ -156,7 +156,8 @@ L.each do |lang, t|
   out.sub!(%r{\s*<!-- =+ (RECHERCHE|SEARCH|البحث) =+ -->.*?(?=\s*<main>)}m, "")
 
   filters = VENUES.values.map { |v| v[3] }.uniq
-  tabs = [%(<button class="tab" data-cat="all" aria-pressed="true">#{t[:all]}</button>)] +
+  tabs = [%(<button class="tab" data-cat="all" aria-pressed="true">#{t[:all]}</button>),
+          %(<button class="tab" data-cat="arabes" aria-pressed="false">#{t[:arabes]}</button>)] +
          filters.map do |f|
            label = f == "autres" ? t[:autres] : VENUES.values.find { |v| v[3] == f }[lang == :ar ? 1 : 0]
            %(<button class="tab" data-cat="#{f}" aria-pressed="false">#{esc(label)}</button>)
@@ -169,7 +170,7 @@ L.each do |lang, t|
       vname = lang == :ar ? v[1] : v[0]
       site = v[2] ? %( · <a href="#{v[2]}" target="_blank" rel="noopener">#{t[:site]}</a>) : ""
       <<~LI.chomp
-                    <li class="fair" data-cat="#{v[3]}">
+                    <li class="fair" data-cat="#{v[3]}#{AR_NAMES.key?(artist) ? " arabes" : ""}">
                       #{date_box(d, series, t)}
                       <div class="fair__body">
                         <h3><bdi>#{esc(lang == :ar ? AR_NAMES.fetch(artist, artist) : artist)}</bdi></h3>
