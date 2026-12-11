@@ -308,7 +308,7 @@ a.tile.tile { color: #FFFFFF; }
 .gx-cat--restos     { --c1: #FFE2CF; --c2: #F7B497; --c3: rgba(232, 140, 100, .75); --c0: #F9CDB4; --ai: #FCC9AB; }
 .gx-cat--croissants { --c1: #FFF3CF; --c2: #F3D27A; --c3: rgba(214, 173, 98, .8); --c0: #F7DE96; --ai: #FCDE91; }
 .gx-cat--brunch     { --c1: #FDE6EA; --c2: #F0B3C0; --c3: rgba(220, 130, 150, .7); --c0: #F7CAD3; --ai: #FCC1C3; }
-.gx-cat--culture    { --c1: #ECE7FC; --c2: #C6B9F0; --c3: rgba(140, 120, 210, .7);  --c0: #D9D0F6; --ai: #D7D2F2; }
+.gx-cat--culture    { --c1: #ECE7FC; --c2: #C6B9F0; --c3: rgba(140, 120, 210, .7);  --c0: #D9D0F6; --ai: #D9D4F2; }
 .gx-cat--balades    { --c1: #E4F0E2; --c2: #AFCFAB; --c3: rgba(110, 160, 110, .7);  --c0: #CFE2CB; --ai: #D1E0CD; }
 .gx-cat--nuit       { --c1: #4A5080; --c2: #1F2242; --c3: rgba(31, 34, 66, .85);  --c0: #2E3360; --ai: #2E335A; }
 .gx-cat--cabarets   { --c1: #FFD9D3; --c2: #EE8378; --c3: rgba(214, 90, 80, .75); --c0: #F6B0A6; --ai: #EAB0A4; }
