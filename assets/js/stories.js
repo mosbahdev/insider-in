@@ -128,7 +128,7 @@
     const all = window.AGENDA || [];
     const live = all.filter((e) => e.f <= today && e.t >= today).sort((x, y) => x.t.localeCompare(y.t));
     const next = all.filter((e) => e.f > today && e.f <= soon).sort((x, y) => x.f.localeCompare(y.f));
-    const list = live.concat(next).slice(0, 10);
+    const list = live.concat(next).slice(0, 20);
     const when = (e) => {
       if (e.f > today) return (e.f === e.t ? L.on : L.from) + day(e.f);
       if (e.f === e.t) return L.today;
