@@ -298,21 +298,21 @@ a.tile.tile { color: #FFFFFF; }
 .gx-explore .mc-story.gx-cat:focus-visible .ring { outline: 3px solid var(--gold); outline-offset: 3px; }
 
 /* Image 3D : l'objet flotte au centre de la carte colorée */
-.gx-cat.is-3d .ring .ph { display: grid; place-items: center; }
-.gx-cat.is-3d .ring .ph img.gx-cat__obj { width: 86%; height: 86%; object-fit: contain; border-radius: 0;
-  filter: drop-shadow(0 16px 14px rgba(28, 26, 23, .22)); animation: gx-float 4.2s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -.55s); }
+.gx-cat.is-3d .ring { padding: 0; background: var(--c0, var(--c1)); }
+.gx-cat.is-3d .ring .ph { display: grid; place-items: center; border-radius: 28px; }
+.gx-cat.is-3d .ring .ph img.gx-cat__obj { width: 90%; height: 90%; object-fit: contain; border-radius: 0; animation: gx-float 4.2s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -.55s); }
 .gx-explore .mc-story.gx-cat.is-3d:hover .ring .ph img { transform: none; }
 @keyframes gx-float { 0%, 100% { translate: 0 0; rotate: -2deg; } 50% { translate: 0 -8px; rotate: 2deg; } }
 
 /* Une couleur par univers */
-.gx-cat--restos     { --c1: #FFE2CF; --c2: #F7B497; --c3: rgba(232, 140, 100, .75); }
-.gx-cat--croissants { --c1: #FFF3CF; --c2: #F3D27A; --c3: rgba(214, 173, 98, .8); }
-.gx-cat--brunch     { --c1: #FDE6EA; --c2: #F0B3C0; --c3: rgba(220, 130, 150, .7); }
-.gx-cat--culture    { --c1: #ECE7FC; --c2: #C6B9F0; --c3: rgba(140, 120, 210, .7); }
-.gx-cat--balades    { --c1: #E4F0E2; --c2: #AFCFAB; --c3: rgba(110, 160, 110, .7); }
-.gx-cat--nuit       { --c1: #4A5080; --c2: #1F2242; --c3: rgba(31, 34, 66, .85); }
-.gx-cat--cabarets   { --c1: #FFD9D3; --c2: #EE8378; --c3: rgba(214, 90, 80, .75); }
-.gx-cat--salons     { --c1: #F6ECDD; --c2: #DCC39C; --c3: rgba(180, 150, 100, .7); }
+.gx-cat--restos     { --c1: #FFE2CF; --c2: #F7B497; --c3: rgba(232, 140, 100, .75);  --c0: #F9CDB4;}
+.gx-cat--croissants { --c1: #FFF3CF; --c2: #F3D27A; --c3: rgba(214, 173, 98, .8);  --c0: #F7DE96;}
+.gx-cat--brunch     { --c1: #FDE6EA; --c2: #F0B3C0; --c3: rgba(220, 130, 150, .7);  --c0: #F7CAD3;}
+.gx-cat--culture    { --c1: #ECE7FC; --c2: #C6B9F0; --c3: rgba(140, 120, 210, .7);  --c0: #D9D0F6;}
+.gx-cat--balades    { --c1: #E4F0E2; --c2: #AFCFAB; --c3: rgba(110, 160, 110, .7);  --c0: #CFE2CB;}
+.gx-cat--nuit       { --c1: #4A5080; --c2: #1F2242; --c3: rgba(31, 34, 66, .85);  --c0: #2E3360;}
+.gx-cat--cabarets   { --c1: #FFD9D3; --c2: #EE8378; --c3: rgba(214, 90, 80, .75);  --c0: #F6B0A6;}
+.gx-cat--salons     { --c1: #F6ECDD; --c2: #DCC39C; --c3: rgba(180, 150, 100, .7);  --c0: #EBDABF;}
 .gx-cat--x          { --c1: #F1ECE3; --c2: #DCD3C4; --c3: rgba(28, 26, 23, .3); }
 
 /* Sur mobile, la carte qui passe au centre grandit légèrement */
