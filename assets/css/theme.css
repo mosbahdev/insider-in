@@ -337,4 +337,4 @@ a.tile.tile { color: #FFFFFF; }
 .gx-cat.is-ai .ring .ph img.gx-cat__obj { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 0; transition: transform .8s var(--ease); }
 .gx-explore .mc-story.gx-cat.is-ai:hover .ring .ph img { transform: scale(1.06); }
 /* Le fond du Moulin Rouge est légèrement dégradé : la carte suit le même dégradé */
-.gx-cat--cabarets.is-ai .ring { background: linear-gradient(180deg, #EAAEA1, #EFBAAE); }
+.gx-cat--cabarets.is-ai .ring { background: linear-gradient(180deg, #ECB2A6, #EEB6A9); }
