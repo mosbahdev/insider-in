@@ -131,7 +131,7 @@
     const weekAgo = iso(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 7));
     const weekAhead = iso(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 8));
     const isNew = (e) => e.t >= today && e.f > weekAgo && e.f <= weekAhead;
-    const fresh = all.filter(isNew).sort((x, y) => x.f.localeCompare(y.f) || x.t.localeCompare(y.t));
+    const fresh = all.filter(isNew).sort((x, y) => (y.p || 0) - (x.p || 0) || x.f.localeCompare(y.f) || x.t.localeCompare(y.t)); // p : nouvelle importante, épinglée en tête
     const live = all.filter((e) => !isNew(e) && e.f <= today && e.t >= today).sort((x, y) => x.t.localeCompare(y.t));
     const next = all.filter((e) => !isNew(e) && e.f > today && e.f <= soon).sort((x, y) => x.f.localeCompare(y.f));
     const list = fresh.concat(live, next).slice(0, 20);
