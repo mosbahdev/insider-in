@@ -46,7 +46,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .hero { border-radius: var(--r); min-height: min(94vh, 860px); overflow: hidden; }
 .hero--page { min-height: min(62vh, 620px); }
 .hero__img { will-change: transform; }
-.hero::after { background: linear-gradient(180deg, rgba(28, 26, 23, .5) 0%, rgba(28, 26, 23, .08) 28%, rgba(28, 26, 23, .2) 58%, rgba(28, 26, 23, .78) 100%); }
+.hero.hero::after { background: linear-gradient(180deg, rgba(28, 26, 23, .35) 0%, rgba(28, 26, 23, .15) 30%, rgba(28, 26, 23, .22) 60%, rgba(28, 26, 23, .6) 100%); }
+/* Accueil : photo claire, voile seulement sous le titre et le menu */
+.gx-hero.gx-hero::after { background: linear-gradient(180deg, rgba(28, 26, 23, .28) 0%, rgba(28, 26, 23, 0) 20%, rgba(28, 26, 23, 0) 45%, rgba(28, 26, 23, .5) 100%); }
+.hero h1, .hero p, .hero .crumbs, .gx-hero__side { text-shadow: 0 2px 18px rgba(0, 0, 0, .35); }
 .hero h1 { font-family: var(--f-title); font-weight: 300; text-transform: uppercase; font-size: clamp(40px, 6vw, 84px); line-height: .98; letter-spacing: -.01em; color: #FFFFFF; }
 .hero__lead { font-size: 15px; }
 
@@ -72,7 +75,7 @@ body.gp-stuck .site-header .nav { background: rgba(255, 255, 255, .08); }
 .gx-hero__foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
 .gx-tested { margin: 0; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .25); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: #FFFFFF; font-size: 13px; font-weight: 500; }
 .gx-tested span { color: var(--gold); }
-.gx-hero__side { max-width: 360px; display: grid; gap: 16px; justify-items: start; color: rgba(255, 255, 255, .88); font-size: 15px; line-height: 1.55; }
+.gx-hero__side { margin-inline-start: auto; max-width: 360px; display: grid; gap: 16px; justify-items: start; color: rgba(255, 255, 255, .88); font-size: 15px; line-height: 1.55; }
 .gx-hero__side p { margin: 0; }
 .gx-btn-white { display: inline-flex; align-items: center; gap: 14px; height: 54px; padding-block: 0; padding-inline: 24px 6px; border-radius: 999px; background: #FFFFFF; color: var(--ink); font-weight: 500; font-size: 15px; }
 .gx-dot { width: 42px; height: 42px; border-radius: 50%; background: var(--gold); color: var(--navy); display: grid; place-items: center; transition: transform .5s var(--ease); }
