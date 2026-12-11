@@ -9,14 +9,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Noto+Kufi+Arabic:wght@300;400;500&family=Inter:wght@400;500;600;700&family=Jost:wght@300;400;500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/style.css?v=70">
+  <link rel="stylesheet" href="../assets/css/style.css?v=71">
   <link rel="icon" href="../assets/img/logo-mark.svg" type="image/svg+xml">
   <link rel="alternate" hreflang="fr" href="../hotels.html">
   <link rel="alternate" hreflang="en" href="../en/hotels.html">
   <link rel="alternate" hreflang="ar" href="hotels.html">
-  <link rel="stylesheet" href="../assets/css/stories.css?v=70">
-  <link rel="stylesheet" href="../assets/css/goparis.css?v=70">
-  <link rel="stylesheet" href="../assets/css/theme.css?v=70">
+  <link rel="stylesheet" href="../assets/css/stories.css?v=71">
+  <link rel="stylesheet" href="../assets/css/goparis.css?v=71">
+  <link rel="stylesheet" href="../assets/css/theme.css?v=71">
 </head>
 <body class="no-js">
 
@@ -64,7 +64,7 @@
             <h1>أين تقيم في باريس؟</h1>
             <p class="hero__lead">فنادق ساحرة وعناوين بتصميم عصري وغرف عائلية وخيارات اقتصادية: فنادقنا المفضلة مرتبة حسب الحي والميزانية، ليصبح فندقك جزءًا من الرحلة.</p>
             <div class="hero__actions">
-              <a href="#hotels" class="btn btn--light">شاهد الفنادق</a>
+              <a href="#testes" class="btn btn--light">شاهد الفنادق</a>
               <a href="#quartiers-hotels" class="hero__link">اختر حيّك
                 <svg class="flip" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
               </a>
@@ -75,226 +75,12 @@
     </section>
   </div>
 
-  <!-- ============ البحث ============ -->
-  <div class="search">
-    <div class="wrap">
-      <form id="search-form" data-target="#hotels" aria-label="ابحث عن فندق">
-        <div class="field">
-          <label for="s-cat">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20v-8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v8M3 16h18M7 10V7a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3"/></svg>
-            الطابع
-          </label>
-          <select id="s-cat" name="cat">
-            <option value="all">كل الأنماط</option>
-            <option value="charme">ساحر</option>
-            <option value="boutique">بوتيك وتصميم</option>
-            <option value="famille">للعائلات</option>
-            <option value="petit-prix">اقتصادي</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="s-quartier">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-            الحي
-          </label>
-          <select id="s-quartier" name="quartier">
-            <option value="all">كل باريس</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="s-date">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
-            الوصول
-          </label>
-          <input id="s-date" name="date" type="date">
-        </div>
-        <div class="field">
-          <label for="s-budget">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3.5 3.5 0 1 0 0 5M7.5 11h6M7.5 13h6"/></svg>
-            الميزانية / الليلة
-          </label>
-          <select id="s-budget" name="budget">
-            <option value="all">كل الميزانيات</option>
-            <option value="1">€ · أقل من 150 €</option>
-            <option value="2">€€ · من 150 إلى 300 €</option>
-            <option value="3">€€€ · أكثر من 300 €</option>
-          </select>
-        </div>
-        <button type="submit" class="btn btn--dark">
-          ابحث عن فندقي
-          <svg class="flip" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </button>
-      </form>
-    </div>
-  </div>
 
   <main>
 
-    <!-- ============ الفنادق ============ -->
-    <section class="section" id="hotels">
-      <div class="wrap">
-        <div class="head reveal">
-          <h2 class="h2">فنادقنا المفضلة.</h2>
-          <p class="muted head__note">أسعار تقريبية لغرفة مزدوجة، دون ضريبة الإقامة. وهي تتغير كثيرًا حسب الموسم.</p>
-          <a href="#testes" class="btn btn--outline btn--sm">شاهد الفنادق الـ46 التي جرّبناها</a>
-        </div>
-
-        <div class="tabs" role="group" aria-label="التصفية حسب الطابع">
-          <button class="tab" data-cat="all" aria-pressed="true">الكل</button>
-          <button class="tab" data-cat="charme" aria-pressed="false">ساحر</button>
-          <button class="tab" data-cat="boutique" aria-pressed="false">بوتيك وتصميم</button>
-          <button class="tab" data-cat="famille" aria-pressed="false">للعائلات</button>
-          <button class="tab" data-cat="petit-prix" aria-pressed="false">اقتصادي</button>
-        </div>
-
-        <div class="places" id="places">
-
-          <article class="place" data-key="hotel-particulier-marais" data-place="hotel-particulier-marais" data-cat="charme" data-quartier="لو ماريه" data-budget="3">
-            <div class="place__media">
-              <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80" alt="غرفة أنيقة بستائر خضراء وأريكة مبطَّنة" loading="lazy">
-              <span class="pill pill--light">ساحر</span>
-            </div>
-            <div class="place__body">
-              <span class="place__meta">الدائرتان 3 و4 · لو ماريه</span>
-              <h3>قصر تاريخي في لو ماريه</h3>
-              <p>دار قديمة صغيرة الحجم على بعد خطوات من ساحة الفوج وصالات العرض والمتاجر.</p>
-              <ul class="chips"><li>فناء داخلي</li><li>موقع مركزي</li><li>للأزواج</li></ul>
-              <div class="place__foot">
-                <div class="place__price"><strong>€€€</strong><span>أكثر من 300 € / الليلة</span></div>
-                <a href="index.html#contact" class="btn btn--dark btn--sm">انصحني</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="place" data-key="boutique-saint-germain" data-place="boutique-saint-germain" data-cat="boutique" data-quartier="سان جيرمان" data-budget="3">
-            <div class="place__media">
-              <img src="https://images.unsplash.com/photo-1496417263034-38ec4f0b665a?auto=format&fit=crop&w=800&q=80" alt="غرفة بجدران كحلية وأغطية بيضاء" loading="lazy">
-              <span class="pill pill--light">بوتيك</span>
-            </div>
-            <div class="place__body">
-              <span class="place__meta">الدائرة 6 · سان جيرمان</span>
-              <h3>فندق بوتيك في سان جيرمان</h3>
-              <p>ديكور راقٍ وبار هادئ ومقاهٍ أدبية عند الزاوية. الضفة اليسرى في أجمل حالاتها.</p>
-              <ul class="chips"><li>تصميم</li><li>هادئ</li><li>الضفة اليسرى</li></ul>
-              <div class="place__foot">
-                <div class="place__price"><strong>€€€</strong><span>أكثر من 300 € / الليلة</span></div>
-                <a href="index.html#contact" class="btn btn--dark btn--sm">انصحني</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="place" data-key="design-opera" data-place="design-opera" data-cat="boutique" data-quartier="الأوبرا" data-budget="2">
-            <div class="place__media">
-              <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=800&q=80" alt="غرفة عصرية بألوان داكنة" loading="lazy">
-              <span class="pill pill--light">تصميم</span>
-            </div>
-            <div class="place__body">
-              <span class="place__meta">الدائرة 9 · الأوبرا</span>
-              <h3>فندق عصري قرب الأوبرا</h3>
-              <p>مثالي للزيارة الأولى: المتاجر الكبرى ودار أوبرا غارنييه وخطوط مترو كثيرة على بعد دقائق.</p>
-              <ul class="chips"><li>مواصلات ممتازة</li><li>تسوّق</li><li>الزيارة الأولى</li></ul>
-              <div class="place__foot">
-                <div class="place__price"><strong>€€</strong><span>من 150 إلى 300 € / الليلة</span></div>
-                <a href="index.html#contact" class="btn btn--dark btn--sm">انصحني</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="place" data-key="chambre-calme-7e" data-place="chambre-calme-7e" data-cat="famille" data-quartier="برج إيفل" data-budget="2">
-            <div class="place__media">
-              <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=800&q=80" alt="غرفة مضيئة وبسيطة" loading="lazy">
-              <span class="pill pill--light">للعائلات</span>
-            </div>
-            <div class="place__body">
-              <span class="place__meta">الدائرة 7 · برج إيفل</span>
-              <h3>غرفة هادئة في الدائرة السابعة</h3>
-              <p>حي سكني آمن، فيه حدائق للأطفال، وبرج إيفل في نهاية الشارع.</p>
-              <ul class="chips"><li>هادئ</li><li>حدائق</li><li>للعائلات</li></ul>
-              <div class="place__foot">
-                <div class="place__price"><strong>€€</strong><span>من 150 إلى 300 € / الليلة</span></div>
-                <a href="index.html#contact" class="btn btn--dark btn--sm">انصحني</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="place" data-key="familiales-quartier-latin" data-place="familiales-quartier-latin" data-cat="famille" data-quartier="الحي اللاتيني" data-budget="2">
-            <div class="place__media">
-              <img src="https://images.unsplash.com/photo-1595576508898-0ad5c879a061?auto=format&fit=crop&w=800&q=80" alt="غرفة بسريرين" loading="lazy">
-              <span class="pill pill--light">للعائلات</span>
-            </div>
-            <div class="place__body">
-              <span class="place__meta">الدائرة 5 · الحي اللاتيني</span>
-              <h3>غرف عائلية في الحي اللاتيني</h3>
-              <p>غرف ثلاثية ورباعية قرب حديقة النباتات ومتاحفها، مثالية مع الأطفال.</p>
-              <ul class="chips"><li>غرف لـ 3–4 أشخاص</li><li>حدائق</li><li>متاحف</li></ul>
-              <div class="place__foot">
-                <div class="place__price"><strong>€€</strong><span>من 150 إلى 300 € / الليلة</span></div>
-                <a href="index.html#contact" class="btn btn--dark btn--sm">انصحني</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="place" data-key="appart-hotel-bastille" data-place="appart-hotel-bastille" data-cat="famille" data-quartier="الباستيل" data-budget="2">
-            <div class="place__media">
-              <img src="https://images.unsplash.com/photo-1560185007-cde436f6a4d0?auto=format&fit=crop&w=800&q=80" alt="شقة مضيئة مع طاولة طعام" loading="lazy">
-              <span class="pill pill--light">شقة فندقية</span>
-            </div>
-            <div class="place__body">
-              <span class="place__meta">الدائرتان 11 و12 · الباستيل</span>
-              <h3>شقة فندقية في الباستيل</h3>
-              <p>مطبخ مجهَّز ومساحة واسعة للإقامات الطويلة، في حي نابض بالحياة قرب سوق أليغر.</p>
-              <ul class="chips"><li>مطبخ</li><li>إقامة طويلة</li><li>أسواق</li></ul>
-              <div class="place__foot">
-                <div class="place__price"><strong>€€</strong><span>من 150 إلى 300 € / الليلة</span></div>
-                <a href="index.html#contact" class="btn btn--dark btn--sm">انصحني</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="place" data-key="petit-hotel-montmartre" data-place="petit-hotel-montmartre" data-cat="petit-prix" data-quartier="مونمارتر" data-budget="1">
-            <div class="place__media">
-              <img src="https://images.unsplash.com/photo-1551776235-dde6d482980b?auto=format&fit=crop&w=800&q=80" alt="أغطية بيضاء في غرفة مشمسة" loading="lazy">
-              <span class="pill pill--light">اقتصادي</span>
-            </div>
-            <div class="place__body">
-              <span class="place__meta">الدائرة 18 · مونمارتر</span>
-              <h3>فندق صغير في مونمارتر</h3>
-              <p>غرف بسيطة ومضيئة على التلة، للاستمتاع بالقرية في الصباح الباكر دون إرهاق الميزانية.</p>
-              <ul class="chips"><li>أجواء القرية</li><li>قيمة ممتازة</li></ul>
-              <div class="place__foot">
-                <div class="place__price"><strong>€</strong><span>أقل من 150 € / الليلة</span></div>
-                <a href="index.html#contact" class="btn btn--dark btn--sm">انصحني</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="place" data-key="hotel-grands-boulevards" data-place="hotel-grands-boulevards" data-cat="petit-prix" data-quartier="الجادات الكبرى" data-budget="1">
-            <div class="place__media">
-              <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=800&q=80" alt="غرفة كلاسيكية بسرير مزدوج ووسائد" loading="lazy">
-              <span class="pill pill--light">اقتصادي</span>
-            </div>
-            <div class="place__body">
-              <span class="place__meta">الدائرتان 9 و10 · الجادات الكبرى</span>
-              <h3>فندق بسيط في الجادات الكبرى</h3>
-              <p>نظيف وعملي وقريب من محطات القطار: قاعدة فعّالة لرؤية الكثير بإنفاق قليل.</p>
-              <ul class="chips"><li>قرب المحطات</li><li>عملي</li></ul>
-              <div class="place__foot">
-                <div class="place__price"><strong>€</strong><span>أقل من 150 € / الليلة</span></div>
-                <a href="index.html#contact" class="btn btn--dark btn--sm">انصحني</a>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <div class="empty" id="empty" hidden>
-          <p>لا يوجد فندق يطابق هذا البحث حاليًا.</p>
-          <button class="btn btn--outline btn--sm" id="reset-filters">عرض كل الفنادق</button>
-        </div>
-      </div>
-    </section>
 
     <!-- ============ HÔTELS TESTÉS ============ -->
-    <section class="section" id="testes" style="padding-top: 0;">
+    <section class="section" id="testes">
       <div class="wrap">
         <div class="head reveal">
           <h2 class="h2">فنادق باريس، حيًّا بحيّ.</h2>
@@ -2238,9 +2024,9 @@
     <a href="salons.html" data-tab="agenda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>المواعيد</a>
     <a href="favoris.html" data-tab="fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>المفضلة</a>
   </nav></div>
-  <script src="../assets/js/main.js?v=70"></script>
-  <script src="../assets/js/index-ar.js?v=70"></script>
-  <script src="../assets/js/stories.js?v=70"></script>
-  <script src="../assets/js/motion.js?v=70"></script>
+  <script src="../assets/js/main.js?v=71"></script>
+  <script src="../assets/js/index-ar.js?v=71"></script>
+  <script src="../assets/js/stories.js?v=71"></script>
+  <script src="../assets/js/motion.js?v=71"></script>
 </body>
 </html>
