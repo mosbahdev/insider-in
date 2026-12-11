@@ -183,19 +183,20 @@ main > section.wrap { max-width: none; }
 }
 .mc-tabbar { left: 0; right: 0; }
 
-/* ---------- Animations (uniquement avec JavaScript et sans « réduire les animations ») ---------- */
-.motion .rv:not(dialog) { opacity: 0; filter: blur(14px); transform: translate3d(0, 34px, 0);
+/* ---------- Animations (uniquement avec JavaScript et sans « réduire les animations ») ----------
+   Seul le héros s'anime ; le reste de la page est affiché tout de suite : pas d'apparition bloc par bloc
+   au défilement, la page défile d'un seul tenant, à la même vitesse. */
+.motion .hero .rv:not(dialog) { opacity: 0; filter: blur(14px); transform: translate3d(0, 34px, 0);
   transition: opacity 1.1s var(--ease) var(--d, 0s), filter 1.15s var(--ease) var(--d, 0s), transform 1.2s var(--ease) var(--d, 0s); }
-.motion .rv.in:not(dialog) { opacity: 1; filter: none; transform: none; }
+.motion .hero .rv.in:not(dialog) { opacity: 1; filter: none; transform: none; }
 .split-l .w { display: inline-block; white-space: nowrap; }
-.motion .split-w .w, .motion .split-l .l { display: inline-block; opacity: 0; filter: blur(10px); transform: translate3d(0, .35em, 0);
+.motion .hero .split-w .w, .motion .hero .split-l .l { display: inline-block; opacity: 0; filter: blur(10px); transform: translate3d(0, .35em, 0);
   transition: opacity 1s var(--ease) var(--d, 0s), filter 1.1s var(--ease) var(--d, 0s), transform 1.2s var(--ease) var(--d, 0s); }
-.motion .split-w.in .w, .motion .split-l.in .l { opacity: 1; filter: none; transform: none; }
+.motion .hero .split-w.in .w, .motion .hero .split-l.in .l { opacity: 1; filter: none; transform: none; }
 /* La photo du héros (zoom 1.14 + flou → net, 2,6 s) est animée par motion.js ; ici, son état de départ */
 .motion:not(.loaded) .hero__img { transform: scale(1.14); filter: blur(12px); }
 .motion [data-speed] { transform: scale(1.06); }
-.motion [data-grow] { transform: scale(.82); transition: transform 1.4s cubic-bezier(.16, 1, .3, 1); }
-.motion [data-grow].in { transform: none; }
+.reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
 .rm .rv, .rm .w, .rm .l { opacity: 1 !important; filter: none !important; transform: none !important; }
 
 /* ---------- Tablette : menu en bouton « Menu » ---------- */

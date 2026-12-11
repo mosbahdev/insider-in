@@ -2,7 +2,7 @@
    - défilement natif du navigateur (direct, sans amorti ni effet lié au défilement) ;
    - apparition au défilement (.rv), en cascade ([data-stagger] → --d), titres mot par mot ([data-split]),
      titre du héros lettre par lettre ([data-letters]) ;
-   - photos qui grandissent à leur apparition ([data-grow]) ; uniquement transform et opacity ;
+   - seul le héros s'anime ; le reste de la page est affiché tout de suite ;
    - prefers-reduced-motion : tout est affiché directement, sans mouvement.
    Ne pas confondre .rv (apparition) avec <dialog class="rv"> (fenêtre des avis, main.js) : celle-ci est exclue. */
 (function () {
@@ -77,7 +77,7 @@
   $$(".hero--page h1").forEach((el) => split(el, RTL ? "words" : "letters", RTL ? 0.12 : 0.035));
 
   /* ---------- Apparition au défilement (une seule fois) ---------- */
-  const targets = $$(".rv, .split-w, .split-l, [data-grow]").filter((el) => el.tagName !== "DIALOG");
+  const targets = $$(".rv, .split-w, .split-l").filter((el) => el.tagName !== "DIALOG");
   if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
@@ -105,5 +105,5 @@
 
   /* Défilement : celui du navigateur, direct et fluide (pas de défilement amorti ni d'effet
      lié au défilement, qui décalent l'image d'une frame et donnent des à-coups sur mobile).
-     Les photos [data-grow] grandissent une fois, à leur apparition. */
+     Hors du héros, tout est affiché d'emblée (theme.css) : pas d'apparition bloc par bloc. */
 })();
