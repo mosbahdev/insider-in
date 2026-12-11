@@ -414,7 +414,7 @@ DIRS.each do |dir, lang|
           <div class="mc-near" id="mc-near"></div>
           </div>
           <div class="mc-mapwrap">
-            <div class="mc-bigmap" id="mc-bigmap" dir="ltr" role="region" aria-label="#{t[:map_label]}" data-lenis-prevent></div>
+            <div class="mc-bigmap" id="mc-bigmap" dir="ltr" role="region" aria-label="#{t[:map_label]}"></div>
             <ul class="mc-legend" id="mc-legend"></ul>
           </div>
           </div>
