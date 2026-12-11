@@ -9,14 +9,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Inter:wght@400;500;600;700&family=Jost:wght@300;400;500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/style.css?v=50">
+  <link rel="stylesheet" href="../assets/css/style.css?v=51">
   <link rel="icon" href="../assets/img/logo-mark.svg" type="image/svg+xml">
   <link rel="alternate" hreflang="fr" href="../index.html">
   <link rel="alternate" hreflang="en" href="index.html">
   <link rel="alternate" hreflang="ar" href="../ar/index.html">
-  <link rel="stylesheet" href="../assets/css/stories.css?v=50">
-  <link rel="stylesheet" href="../assets/css/goparis.css?v=50">
-  <link rel="stylesheet" href="../assets/css/theme.css?v=50">
+  <link rel="stylesheet" href="../assets/css/stories.css?v=51">
+  <link rel="stylesheet" href="../assets/css/goparis.css?v=51">
+  <link rel="stylesheet" href="../assets/css/theme.css?v=51">
 </head>
 <body class="mc-page gp-hasHero gx-home no-js">
 
@@ -93,7 +93,31 @@
       </div>
     </section>
 
-    <!-- 2. Nos coups de cœur -->
+    <!-- 2. Bande bleu nuit : nuage de mots -->
+    <section class="sec dark gx-band">
+      <p class="cloud rv"><span>Good addresses</span> <span class="framed">Real Parisians</span><span class="vig"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Du_Pain_et_des_Id%C3%A9es%2C_34_rue_Yves_Toudic%2C_75010_Paris%2C_September_2017.jpg/960px-Du_Pain_et_des_Id%C3%A9es%2C_34_rue_Yves_Toudic%2C_75010_Paris%2C_September_2017.jpg" alt="" loading="lazy"></span> <span>Tailor-made stays</span> <span>Croissants</span> <span class="framed">Rooftops</span><span class="vig"><img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="" loading="lazy"></span> <span>Bistros</span> <span>Cruises</span> <span class="framed">Museums</span><span class="vig"><img src="https://images.unsplash.com/photo-1471623432079-b009d30b6729?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="" loading="lazy"></span> <span>Neighbourhoods</span></p>
+      <div class="gx-duo" data-stagger>
+        <figure class="pic "><img src="https://images.unsplash.com/photo-1500313830540-7b6650a74fd0?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="The Trocadéro esplanade" loading="lazy" data-speed="0.12"><figcaption><bdi>The Trocadéro esplanade</bdi></figcaption></figure>
+        <figure class="pic "><img src="https://images.unsplash.com/photo-1503917988258-f87a78e3c995?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="The quays, from Notre-Dame to the Pont Neuf" loading="lazy" data-speed="0.16"><figcaption><bdi>The quays, from Notre-Dame to the Pont Neuf</bdi></figcaption></figure>
+      </div>
+    </section>
+
+    <!-- 3. À propos -->
+    <section class="sec gx-about">
+      <div class="gx-about__top">
+        <h2 class="sec__h" data-split><span class="gx-kicker">About —</span> GO PARIS</h2>
+        <div class="rv">
+          <p>The Paris guide by people who live there: restaurants, bakeries, hotels, outings and places near you.</p>
+          <a class="btn pill-btn" href="#contact">Tailor-made stay</a>
+        </div>
+      </div>
+      <div class="gx-about__pics">
+        <figure class="pic gx-small rv"><img src="https://images.unsplash.com/photo-1554907984-15263bfd63bd?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Musée Carnavalet" loading="lazy" data-speed="0.1"></figure>
+        <figure class="pic gx-large rv"><img src="https://images.unsplash.com/photo-1550340499-a6c60fc8287c?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Department store rooftops" loading="lazy" data-speed="0.16"></figure>
+      </div>
+    </section>
+
+    <!-- 4. Nos coups de cœur -->
     <section class="sec gx-favs" id="adresses">
       <h2 class="sec__h sec__h--center" data-split>Our favourites</h2>
       <div class="fav-row" data-stagger>
@@ -104,28 +128,22 @@
       </div>
     </section>
 
-    <!-- 3. En ce moment à Paris -->
+    <!-- Contenus existants : agenda, envies, hôtels, près de vous -->
     <section class="sec">
       <div class="mc-h"><h2>Happening in Paris</h2><a href="salons.html">Full agenda</a></div>
       <div class="hscroll mc-snap" id="mc-picks"></div>
     </section>
 
-    <!-- 4. Près de vous -->
-    <section class="sec">
-      <div class="mc-h"><h2>Near you · <span id="mc-area">Le Marais</span></h2><a href="https://www.openstreetmap.org/#map=15/48.8576/2.3622" id="mc-map" target="_blank" rel="noopener">Map</a></div>
-      <div class="gp-nearmap">
-      <div class="gp-nearlist">
-      <button type="button" class="mc-locate" id="mc-locate"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Around me</button>
-      <div class="mc-near" id="mc-near"></div>
-      </div>
-      <div class="mc-mapwrap">
-        <div class="mc-bigmap" id="mc-bigmap" dir="ltr" role="region" aria-label="Map of all our places" data-lenis-prevent></div>
-        <ul class="mc-legend" id="mc-legend"></ul>
-      </div>
+    <section class="sec" id="histoires">
+      <div class="mc-h"><h2>In the mood for…</h2></div>
+      <div class="mc-envies" data-stagger>
+        <a href="restaurants.html?cat=cafe#restaurants" class="mc-envie"><span class="ph"><img src="https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?auto=format&fit=crop&w=800&q=80" alt="" loading="lazy"></span><span>A brunch</span></a>
+        <a href="restaurants.html?cat=boulangerie#restaurants" class="mc-envie"><span class="ph"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Patisserie_Stohrer_%28Paris%29.jpg/960px-Patisserie_Stohrer_%28Paris%29.jpg" alt="" loading="lazy"></span><span>A croissant</span></a>
+        <a href="a-visiter.html?cat=panorama#lieux" class="mc-envie"><span class="ph"><img src="https://images.unsplash.com/photo-1500313830540-7b6650a74fd0?auto=format&fit=crop&w=800&q=80" alt="" loading="lazy"></span><span>Paris from above</span></a>
+        <a href="activites.html?cat=soiree#activites" class="mc-envie"><span class="ph"><img src="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=800&q=80" alt="" loading="lazy"></span><span>A night out</span></a>
       </div>
     </section>
 
-    <!-- 5. Où dormir -->
     <section class="sec mc-stay" id="quartiers" aria-labelledby="mc-stay-h">
       <div class="mc-h"><h2 id="mc-stay-h">Where to stay in Paris?</h2><a href="hotels.html">All hotels</a></div>
       <p class="mc-note">Every classified hotel, area by area, and the ones we have stayed in.</p>
@@ -142,42 +160,21 @@
       </div>
     </section>
 
-    <!-- 6. Envie de… -->
-    <section class="sec" id="histoires">
-      <div class="mc-h"><h2>In the mood for…</h2></div>
-      <div class="mc-envies" data-stagger>
-        <a href="restaurants.html?cat=cafe#restaurants" class="mc-envie"><span class="ph"><img src="https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?auto=format&fit=crop&w=800&q=80" alt="" loading="lazy"></span><span>A brunch</span></a>
-        <a href="restaurants.html?cat=boulangerie#restaurants" class="mc-envie"><span class="ph"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Patisserie_Stohrer_%28Paris%29.jpg/960px-Patisserie_Stohrer_%28Paris%29.jpg" alt="" loading="lazy"></span><span>A croissant</span></a>
-        <a href="a-visiter.html?cat=panorama#lieux" class="mc-envie"><span class="ph"><img src="https://images.unsplash.com/photo-1500313830540-7b6650a74fd0?auto=format&fit=crop&w=800&q=80" alt="" loading="lazy"></span><span>Paris from above</span></a>
-        <a href="activites.html?cat=soiree#activites" class="mc-envie"><span class="ph"><img src="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=800&q=80" alt="" loading="lazy"></span><span>A night out</span></a>
+    <section class="sec">
+      <div class="mc-h"><h2>Near you · <span id="mc-area">Le Marais</span></h2><a href="https://www.openstreetmap.org/#map=15/48.8576/2.3622" id="mc-map" target="_blank" rel="noopener">Map</a></div>
+      <div class="gp-nearmap">
+      <div class="gp-nearlist">
+      <button type="button" class="mc-locate" id="mc-locate"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Around me</button>
+      <div class="mc-near" id="mc-near"></div>
+      </div>
+      <div class="mc-mapwrap">
+        <div class="mc-bigmap" id="mc-bigmap" dir="ltr" role="region" aria-label="Map of all our places" data-lenis-prevent></div>
+        <ul class="mc-legend" id="mc-legend"></ul>
+      </div>
       </div>
     </section>
 
-    <!-- 7. Bande nuit : nuage de mots -->
-    <section class="sec dark gx-band">
-      <p class="cloud rv"><span>Good addresses</span> <span class="framed">Real Parisians</span><span class="vig"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Du_Pain_et_des_Id%C3%A9es%2C_34_rue_Yves_Toudic%2C_75010_Paris%2C_September_2017.jpg/960px-Du_Pain_et_des_Id%C3%A9es%2C_34_rue_Yves_Toudic%2C_75010_Paris%2C_September_2017.jpg" alt="" loading="lazy"></span> <span>Tailor-made stays</span> <span>Croissants</span> <span class="framed">Rooftops</span><span class="vig"><img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="" loading="lazy"></span> <span>Bistros</span> <span>Cruises</span> <span class="framed">Museums</span><span class="vig"><img src="https://images.unsplash.com/photo-1471623432079-b009d30b6729?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="" loading="lazy"></span> <span>Neighbourhoods</span></p>
-      <div class="gx-duo" data-stagger>
-        <figure class="pic "><img src="https://images.unsplash.com/photo-1500313830540-7b6650a74fd0?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="The Trocadéro esplanade" loading="lazy" data-speed="0.12"><figcaption><bdi>The Trocadéro esplanade</bdi></figcaption></figure>
-        <figure class="pic "><img src="https://images.unsplash.com/photo-1503917988258-f87a78e3c995?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="The quays, from Notre-Dame to the Pont Neuf" loading="lazy" data-speed="0.16"><figcaption><bdi>The quays, from Notre-Dame to the Pont Neuf</bdi></figcaption></figure>
-      </div>
-    </section>
-
-    <!-- 8. À propos -->
-    <section class="sec gx-about">
-      <div class="gx-about__top">
-        <h2 class="sec__h" data-split><span class="gx-kicker">About —</span> GO PARIS</h2>
-        <div class="rv">
-          <p>The Paris guide by people who live there: restaurants, bakeries, hotels, outings and places near you.</p>
-          <a class="btn pill-btn" href="#contact">Tailor-made stay</a>
-        </div>
-      </div>
-      <div class="gx-about__pics">
-        <figure class="pic gx-small rv"><img src="https://images.unsplash.com/photo-1554907984-15263bfd63bd?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Musée Carnavalet" loading="lazy" data-speed="0.1"></figure>
-        <figure class="pic gx-large rv"><img src="https://images.unsplash.com/photo-1550340499-a6c60fc8287c?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Department store rooftops" loading="lazy" data-speed="0.16"></figure>
-      </div>
-    </section>
-
-    <!-- 9. Votre séjour, notre priorité -->
+    <!-- 5. Votre séjour, notre priorité -->
     <section class="sec dark gx-prio">
       <h2 class="sec__h" data-split>Your stay, our priority</h2>
       <div class="gx-prio__pics">
@@ -187,7 +184,7 @@
       <p class="gx-prio__p rv">Write to us: we reply with places chosen for you.</p>
     </section>
 
-    <!-- 10. Paris en images -->
+    <!-- 6. Paris en images -->
     <section class="sec gx-gallery">
       <h2 class="sec__h" data-split>Paris in pictures</h2>
       <div class="collage" data-stagger>
@@ -199,7 +196,7 @@
       </div>
     </section>
 
-    <!-- 11. Bannière -->
+    <!-- 7. Bannière -->
     <section class="sec gx-banner">
       <figure class="pic gx-banner__img"><img src="https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="The Eiffel Tower" loading="lazy" data-speed="0.14"></figure>
       <div class="gx-banner__body">
@@ -318,10 +315,10 @@
     <a href="favoris.html" data-tab="fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Favourites</a>
   </nav></div>
 
-  <script src="../assets/js/main.js?v=50"></script>
-  <script src="../assets/js/index-en.js?v=50"></script>
-  <script src="../assets/js/agenda-en.js?v=50"></script>
-  <script src="../assets/js/stories.js?v=50"></script>
-  <script src="../assets/js/motion.js?v=50"></script>
+  <script src="../assets/js/main.js?v=51"></script>
+  <script src="../assets/js/index-en.js?v=51"></script>
+  <script src="../assets/js/agenda-en.js?v=51"></script>
+  <script src="../assets/js/stories.js?v=51"></script>
+  <script src="../assets/js/motion.js?v=51"></script>
 </body>
 </html>
