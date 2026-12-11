@@ -1,5 +1,7 @@
 # Grands concerts à Paris, décembre 2026 → décembre 2027 (FR/EN/AR : noms d'artistes identiques).
 # Source : guides mensuels « Concerts à Paris » de Sortir à Paris (sortiraparis.com), relevés le 11 décembre 2026.
+# Artistes arabes (ajout du 11/12/2026) : billetteries et agendas (site du Dôme de Paris, Agenda Culturel, JDS,
+# InfoConcert, Songkick) — dates à revérifier auprès des salles.
 # [artiste, salle, dates] ; dates = liste "AAAA-MM-JJ", ou "AAAA-MM" si seul le mois est connu ; série = true pour « du … au … ».
 CONCERTS = [
   ["Orelsan", "bercy", ["2026-12-09", "2026-12-28"], true],
@@ -137,4 +139,23 @@ CONCERTS = [
   ["Gaël Faye", "bercy", ["2027-12-10"]],
   ["Leto", "pdla", ["2027-12-11"]],
   ["Gims", "pdla", ["2027-12-21", "2027-12-22"]],
+  # Artistes arabes
+  ["Othmane Mouline · Chaabi Show", "olympia", ["2027-01-21"]],
+  ["Assala Nasri", "dome", ["2027-01-23"]],
+  ["Acid Arab", "zenith", ["2027-01-30"]],
+  ["Cheb Mami", "dome", ["2027-02-13"]],
+  ["Faudel", "olympia", ["2027-04-26"]],
+  ["Hatim Ammor", "dome", ["2027-05-07"]],
+  ["Elissa", "olympia", ["2027-05-22", "2027-05-23"]],
 ]
+
+# Nom en arabe affiché sur la page arabe (sinon nom latin)
+AR_NAMES = {
+  "Othmane Mouline · Chaabi Show" => "عثمان مولين · شعبي شو",
+  "Assala Nasri" => "أصالة نصري",
+  "Cheb Mami" => "الشاب مامي",
+  "Faudel" => "فضيل",
+  "Hatim Ammor" => "حاتم عمور",
+  "Elissa" => "إليسا",
+  "ElGrandeToto" => "الغراندي طوطو",
+}
