@@ -13,7 +13,7 @@ require "json"
 DIRS = { "" => :fr, "en/" => :en, "ar/" => :ar }
 PAGES = %w[restaurants hotels activites a-visiter]
 OTHER_PAGES = %w[restaurants hotels activites a-visiter reserver salons]
-VERSION = "52"
+VERSION = "56"
 
 def strip(h) = h.to_s.gsub(/<[^>]+>/, "").gsub("&amp;", "&").gsub(/\s+/, " ").strip
 def esc(s) = s.to_s.gsub("&", "&amp;").gsub("<", "&lt;").gsub(">", "&gt;").gsub('"', "&quot;")
@@ -261,9 +261,11 @@ DIRS.each do |dir, lang|
   # (assets/img/3d/<clé>.png) remplace la photo dès qu'elle est ajoutée au dépôt
   stories = t[:stories].each_with_index.map do |(label, href, cat), i|
     key = CAT_KEYS.find { |pat, _| href.include?(pat) }&.last || "x"
-    obj = "assets/img/3d/#{key}.png"
-    img = File.exist?(obj) ? %(<img class="gx-cat__obj" src="#{t[:up]}#{obj}?v=#{VERSION}" alt="" loading="lazy">) : %(<img src="#{theme_img(lang, cat, href)}" alt="" loading="lazy">)
-    %(<a class="mc-story gx-cat gx-cat--#{key}#{File.exist?(obj) ? " is-3d" : ""}" href="#{href}" style="--i:#{i}"><span class="ring"><span class="ph">#{img}</span></span><span class="gx-cat__name">#{label}</span></a>)
+    # .png transparent : l'objet flotte sur la couleur de la carte ; .jpg : image d'IA à fond uni, montée en entier
+    png, jpg = "assets/img/3d/#{key}.png", "assets/img/3d/#{key}.jpg"
+    obj, kind = File.exist?(jpg) ? [jpg, " is-ai"] : File.exist?(png) ? [png, " is-3d"] : [nil, ""]
+    img = obj ? %(<img class="gx-cat__obj" src="#{t[:up]}#{obj}?v=#{VERSION}" alt="" loading="lazy">) : %(<img src="#{theme_img(lang, cat, href)}" alt="" loading="lazy">)
+    %(<a class="mc-story gx-cat gx-cat--#{key}#{kind}" href="#{href}" style="--i:#{i}"><span class="ring"><span class="ph">#{img}</span></span><span class="gx-cat__name">#{label}</span></a>)
   end
   # Où dormir : un bloc par grand quartier, lu dans la page Hôtels (voir hotels-classes.py)
   hp = File.read("#{dir}hotels.html", encoding: "utf-8")
