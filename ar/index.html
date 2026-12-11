@@ -93,31 +93,7 @@
       </div>
     </section>
 
-    <!-- 2. Bande bleu nuit : nuage de mots -->
-    <section class="sec dark gx-band">
-      <p class="cloud rv"><span>عناوين مميزة</span> <span class="framed">باريسيون حقيقيون</span><span class="vig"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Du_Pain_et_des_Id%C3%A9es%2C_34_rue_Yves_Toudic%2C_75010_Paris%2C_September_2017.jpg/960px-Du_Pain_et_des_Id%C3%A9es%2C_34_rue_Yves_Toudic%2C_75010_Paris%2C_September_2017.jpg" alt="" loading="lazy"></span> <span>إقامة حسب الطلب</span> <span>كرواسون</span> <span class="framed">أسطح</span><span class="vig"><img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="" loading="lazy"></span> <span>مطاعم صغيرة</span> <span>رحلات نهرية</span> <span class="framed">متاحف</span><span class="vig"><img src="https://images.unsplash.com/photo-1471623432079-b009d30b6729?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="" loading="lazy"></span> <span>أحياء</span></p>
-      <div class="gx-duo" data-stagger>
-        <figure class="pic "><img src="https://images.unsplash.com/photo-1500313830540-7b6650a74fd0?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="ساحة تروكاديرو" loading="lazy" data-speed="0.12"><figcaption><bdi>ساحة تروكاديرو</bdi></figcaption></figure>
-        <figure class="pic "><img src="https://images.unsplash.com/photo-1503917988258-f87a78e3c995?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="الأرصفة من نوتردام إلى الجسر الجديد" loading="lazy" data-speed="0.16"><figcaption><bdi>الأرصفة من نوتردام إلى الجسر الجديد</bdi></figcaption></figure>
-      </div>
-    </section>
-
-    <!-- 3. À propos -->
-    <section class="sec gx-about">
-      <div class="gx-about__top">
-        <h2 class="sec__h" data-split><span class="gx-kicker">من نحن —</span> GO PARIS</h2>
-        <div class="rv">
-          <p>دليل باريس من سكانها: مطاعم ومخابز وفنادق ونزهات وعناوين بالقرب منك.</p>
-          <a class="btn pill-btn" href="#contact">إقامة حسب الطلب</a>
-        </div>
-      </div>
-      <div class="gx-about__pics">
-        <figure class="pic gx-small rv"><img src="https://images.unsplash.com/photo-1554907984-15263bfd63bd?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="متحف كارنافاليه" loading="lazy" data-speed="0.1"></figure>
-        <figure class="pic gx-large rv"><img src="https://images.unsplash.com/photo-1550340499-a6c60fc8287c?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="أسطح المتاجر الكبرى" loading="lazy" data-speed="0.16"></figure>
-      </div>
-    </section>
-
-    <!-- 4. Nos coups de cœur -->
+    <!-- 2. Nos coups de cœur -->
     <section class="sec gx-favs" id="adresses">
       <h2 class="sec__h sec__h--center" data-split>مختاراتنا</h2>
       <div class="fav-row" data-stagger>
@@ -128,22 +104,28 @@
       </div>
     </section>
 
-    <!-- Contenus existants : agenda, envies, hôtels, près de vous -->
+    <!-- 3. En ce moment à Paris -->
     <section class="sec">
       <div class="mc-h"><h2>يحدث الآن في باريس</h2><a href="salons.html">كل المواعيد</a></div>
       <div class="hscroll mc-snap" id="mc-picks"></div>
     </section>
 
-    <section class="sec" id="histoires">
-      <div class="mc-h"><h2>رغبة في…</h2></div>
-      <div class="mc-envies" data-stagger>
-        <a href="restaurants.html?cat=cafe#restaurants" class="mc-envie"><span class="ph"><img src="https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?auto=format&fit=crop&w=800&q=80" alt="" loading="lazy"></span><span>برانش</span></a>
-        <a href="restaurants.html?cat=boulangerie#restaurants" class="mc-envie"><span class="ph"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Patisserie_Stohrer_%28Paris%29.jpg/960px-Patisserie_Stohrer_%28Paris%29.jpg" alt="" loading="lazy"></span><span>كرواسون</span></a>
-        <a href="a-visiter.html?cat=panorama#lieux" class="mc-envie"><span class="ph"><img src="https://images.unsplash.com/photo-1500313830540-7b6650a74fd0?auto=format&fit=crop&w=800&q=80" alt="" loading="lazy"></span><span>باريس من الأعلى</span></a>
-        <a href="activites.html?cat=soiree#activites" class="mc-envie"><span class="ph"><img src="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=800&q=80" alt="" loading="lazy"></span><span>سهرة</span></a>
+    <!-- 4. Près de vous -->
+    <section class="sec">
+      <div class="mc-h"><h2>بالقرب منك · <span id="mc-area">لو ماريه</span></h2><a href="https://www.openstreetmap.org/#map=15/48.8576/2.3622" id="mc-map" target="_blank" rel="noopener">الخريطة</a></div>
+      <div class="gp-nearmap">
+      <div class="gp-nearlist">
+      <button type="button" class="mc-locate" id="mc-locate"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>حولي</button>
+      <div class="mc-near" id="mc-near"></div>
+      </div>
+      <div class="mc-mapwrap">
+        <div class="mc-bigmap" id="mc-bigmap" dir="ltr" role="region" aria-label="خريطة كل عناويننا" data-lenis-prevent></div>
+        <ul class="mc-legend" id="mc-legend"></ul>
+      </div>
       </div>
     </section>
 
+    <!-- 5. Où dormir -->
     <section class="sec mc-stay" id="quartiers" aria-labelledby="mc-stay-h">
       <div class="mc-h"><h2 id="mc-stay-h">أين تقيم في باريس؟</h2><a href="hotels.html">كل الفنادق</a></div>
       <p class="mc-note">كل الفنادق المصنّفة حيًّا بحيّ، والفنادق التي أقمنا فيها.</p>
@@ -160,21 +142,42 @@
       </div>
     </section>
 
-    <section class="sec">
-      <div class="mc-h"><h2>بالقرب منك · <span id="mc-area">لو ماريه</span></h2><a href="https://www.openstreetmap.org/#map=15/48.8576/2.3622" id="mc-map" target="_blank" rel="noopener">الخريطة</a></div>
-      <div class="gp-nearmap">
-      <div class="gp-nearlist">
-      <button type="button" class="mc-locate" id="mc-locate"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>حولي</button>
-      <div class="mc-near" id="mc-near"></div>
-      </div>
-      <div class="mc-mapwrap">
-        <div class="mc-bigmap" id="mc-bigmap" dir="ltr" role="region" aria-label="خريطة كل عناويننا" data-lenis-prevent></div>
-        <ul class="mc-legend" id="mc-legend"></ul>
-      </div>
+    <!-- 6. Envie de… -->
+    <section class="sec" id="histoires">
+      <div class="mc-h"><h2>رغبة في…</h2></div>
+      <div class="mc-envies" data-stagger>
+        <a href="restaurants.html?cat=cafe#restaurants" class="mc-envie"><span class="ph"><img src="https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?auto=format&fit=crop&w=800&q=80" alt="" loading="lazy"></span><span>برانش</span></a>
+        <a href="restaurants.html?cat=boulangerie#restaurants" class="mc-envie"><span class="ph"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Patisserie_Stohrer_%28Paris%29.jpg/960px-Patisserie_Stohrer_%28Paris%29.jpg" alt="" loading="lazy"></span><span>كرواسون</span></a>
+        <a href="a-visiter.html?cat=panorama#lieux" class="mc-envie"><span class="ph"><img src="https://images.unsplash.com/photo-1500313830540-7b6650a74fd0?auto=format&fit=crop&w=800&q=80" alt="" loading="lazy"></span><span>باريس من الأعلى</span></a>
+        <a href="activites.html?cat=soiree#activites" class="mc-envie"><span class="ph"><img src="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=800&q=80" alt="" loading="lazy"></span><span>سهرة</span></a>
       </div>
     </section>
 
-    <!-- 5. Votre séjour, notre priorité -->
+    <!-- 7. Bande nuit : nuage de mots -->
+    <section class="sec dark gx-band">
+      <p class="cloud rv"><span>عناوين مميزة</span> <span class="framed">باريسيون حقيقيون</span><span class="vig"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Du_Pain_et_des_Id%C3%A9es%2C_34_rue_Yves_Toudic%2C_75010_Paris%2C_September_2017.jpg/960px-Du_Pain_et_des_Id%C3%A9es%2C_34_rue_Yves_Toudic%2C_75010_Paris%2C_September_2017.jpg" alt="" loading="lazy"></span> <span>إقامة حسب الطلب</span> <span>كرواسون</span> <span class="framed">أسطح</span><span class="vig"><img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="" loading="lazy"></span> <span>مطاعم صغيرة</span> <span>رحلات نهرية</span> <span class="framed">متاحف</span><span class="vig"><img src="https://images.unsplash.com/photo-1471623432079-b009d30b6729?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="" loading="lazy"></span> <span>أحياء</span></p>
+      <div class="gx-duo" data-stagger>
+        <figure class="pic "><img src="https://images.unsplash.com/photo-1500313830540-7b6650a74fd0?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="ساحة تروكاديرو" loading="lazy" data-speed="0.12"><figcaption><bdi>ساحة تروكاديرو</bdi></figcaption></figure>
+        <figure class="pic "><img src="https://images.unsplash.com/photo-1503917988258-f87a78e3c995?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="الأرصفة من نوتردام إلى الجسر الجديد" loading="lazy" data-speed="0.16"><figcaption><bdi>الأرصفة من نوتردام إلى الجسر الجديد</bdi></figcaption></figure>
+      </div>
+    </section>
+
+    <!-- 8. À propos -->
+    <section class="sec gx-about">
+      <div class="gx-about__top">
+        <h2 class="sec__h" data-split><span class="gx-kicker">من نحن —</span> GO PARIS</h2>
+        <div class="rv">
+          <p>دليل باريس من سكانها: مطاعم ومخابز وفنادق ونزهات وعناوين بالقرب منك.</p>
+          <a class="btn pill-btn" href="#contact">إقامة حسب الطلب</a>
+        </div>
+      </div>
+      <div class="gx-about__pics">
+        <figure class="pic gx-small rv"><img src="https://images.unsplash.com/photo-1554907984-15263bfd63bd?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="متحف كارنافاليه" loading="lazy" data-speed="0.1"></figure>
+        <figure class="pic gx-large rv"><img src="https://images.unsplash.com/photo-1550340499-a6c60fc8287c?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="أسطح المتاجر الكبرى" loading="lazy" data-speed="0.16"></figure>
+      </div>
+    </section>
+
+    <!-- 9. Votre séjour, notre priorité -->
     <section class="sec dark gx-prio">
       <h2 class="sec__h" data-split>إقامتك أولويتنا</h2>
       <div class="gx-prio__pics">
@@ -184,7 +187,7 @@
       <p class="gx-prio__p rv">راسلنا: نردّ عليك بعناوين مختارة لك.</p>
     </section>
 
-    <!-- 6. Paris en images -->
+    <!-- 10. Paris en images -->
     <section class="sec gx-gallery">
       <h2 class="sec__h" data-split>باريس بالصور</h2>
       <div class="collage" data-stagger>
@@ -196,7 +199,7 @@
       </div>
     </section>
 
-    <!-- 7. Bannière -->
+    <!-- 11. Bannière -->
     <section class="sec gx-banner">
       <figure class="pic gx-banner__img"><img src="https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="برج إيفل" loading="lazy" data-speed="0.14"></figure>
       <div class="gx-banner__body">
