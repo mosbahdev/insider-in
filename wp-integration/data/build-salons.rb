@@ -121,9 +121,32 @@ L.each do |lang, t|
   out.sub!(%r{<nav class="lang".*?</nav>}m) { |m| m.gsub("a-visiter.html", "salons.html") }
   out.sub!(%r{<a href="a-visiter\.html" aria-current="page">}, '<a href="a-visiter.html">')
 
-  # Image du hero
-  out.sub!(%r{src="https://images\.unsplash\.com/photo-1524396309943-e03f5249f002[^"]*"\s+alt="[^"]*"}m,
-           %(src="https://images.unsplash.com/photo-1520939817895-060bdaf4fe1b?auto=format&fit=crop&w=2400&q=80"\n           alt="#{lang == :fr ? "L'Arc de Triomphe et les avenues de Paris vus du ciel" : lang == :en ? "Aerial view of the Arc de Triomphe and the avenues of Paris" : "قوس النصر وجادات باريس من الأعلى"}"))
+  # Image du hero : photo combinée des trois grands parcs des expositions (Wikimedia Commons)
+  trio_label = {
+    fr: ["Les parcs des expositions de Paris : Porte de Versailles, Porte Maillot et Villepinte", "Photos"],
+    en: ["Paris exhibition centres: Porte de Versailles, Porte Maillot and Villepinte", "Photos"],
+    ar: ["مراكز المعارض في باريس: بورت دو فرساي وبورت مايو وفيلبانت", "الصور"],
+  }[lang]
+  trio_names = {
+    fr: [["Porte de Versailles", "Paris Expo"], ["Porte Maillot", "Palais des Congrès"], ["Villepinte", "Paris Nord"]],
+    en: [["Porte de Versailles", "Paris Expo"], ["Porte Maillot", "Palais des Congrès"], ["Villepinte", "Paris Nord"]],
+    ar: [["بورت دو فرساي", "باريس إكسبو"], ["بورت مايو", "قصر المؤتمرات"], ["فيلبانت", "باريس نور"]],
+  }[lang]
+  trio_imgs = [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Paris_-_Parc_des_expositions_de_la_porte_de_Versailles_-_19_April_2015.jpg/960px-Paris_-_Parc_des_expositions_de_la_porte_de_Versailles_-_19_April_2015.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Avenue_Neuilly_-_Paris_XVI_%28FR75%29_-_2021-08-11_-_1.jpg/1280px-Avenue_Neuilly_-_Paris_XVI_%28FR75%29_-_2021-08-11_-_1.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Parc_Expositions_Paris_Nord_Villepinte_-_Villepinte_%28FR93%29_-_2024-08-01_-_1.jpg/1280px-Parc_Expositions_Paris_Nord_Villepinte_-_Villepinte_%28FR93%29_-_2024-08-01_-_1.jpg",
+  ]
+  figs = trio_imgs.each_with_index.map do |u, i|
+    %(<figure><img src="#{u}" alt="" #{i.zero? ? 'fetchpriority="high"' : 'loading="lazy"'}><figcaption><strong>#{trio_names[i][0]}</strong><small>#{trio_names[i][1]}</small></figcaption></figure>)
+  end
+  trio = <<~HTML.chomp
+    <div class="hero__img hero__trio" role="img" aria-label="#{esc(trio_label[0])}">
+            #{figs.join("\n        ")}
+          </div>
+          <p class="hero__credit">#{trio_label[1]} : Fred Romero (CC BY 2.0), Chabe01 (CC BY-SA 4.0) · Wikimedia Commons</p>
+  HTML
+  out.sub!(%r{<img class="hero__img"\s+src="https://images\.unsplash\.com/photo-1524396309943-e03f5249f002[^"]*"\s+alt="[^"]*">}m) { trio }
 
   # Texte du hero
   crumbs_home = out[%r{<nav class="crumbs".*?<a href="index\.html">([^<]*)</a>}m, 1]
