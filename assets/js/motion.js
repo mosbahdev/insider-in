@@ -1,9 +1,9 @@
 /* GO PARIS — animations partagées par toutes les pages (FR, EN, AR).
-   - défilement amorti Lenis (chargé depuis jsDelivr ; sans lui, le défilement natif reste) ;
+   - défilement natif du navigateur (pas de défilement amorti : plus fluide, surtout sur mobile) ;
    - apparition au défilement (.rv), en cascade ([data-stagger] → --d), titres mot par mot ([data-split]),
      titre du héros lettre par lettre ([data-letters]) ;
    - parallaxe douce ([data-speed]) et photos qui grandissent ([data-grow]) ;
-   - un seul requestAnimationFrame, uniquement transform et opacity ;
+   - calculés seulement quand la page défile, un seul requestAnimationFrame, uniquement transform et opacity ;
    - prefers-reduced-motion : tout est affiché directement, sans mouvement.
    Ne pas confondre .rv (apparition) avec <dialog class="rv"> (fenêtre des avis, main.js) : celle-ci est exclue. */
 (function () {
@@ -107,7 +107,6 @@
   /* ---------- Parallaxe et photos qui grandissent : une seule boucle ---------- */
   const para = $$("[data-speed]").map((el) => ({ el, speed: parseFloat(el.dataset.speed) || 0.12 }));
   const grow = $$("[data-grow]").map((el) => ({ el, box: el.closest(".sec") || el }));
-  let lenis = null;
   let lastY = -1;
   let vh = window.innerHeight;
   window.addEventListener("resize", () => { vh = window.innerHeight; lastY = -1; }, { passive: true });
@@ -129,38 +128,14 @@
       g.el.style.transform = `scale(${(0.82 + 0.18 * t).toFixed(4)})`;
     }
   }
-  function frame(time) {
-    if (lenis) lenis.raf(time);
-    update();
-    requestAnimationFrame(frame);
+  // Recalcul uniquement quand la page bouge (défilement, redimensionnement), au plus une fois par image
+  let queued = false;
+  function schedule() {
+    if (queued || (!para.length && !grow.length)) return;
+    queued = true;
+    requestAnimationFrame(() => { queued = false; update(); });
   }
-  requestAnimationFrame(frame);
-
-  /* ---------- Défilement amorti (Lenis) ---------- */
-  const s = document.createElement("script");
-  s.src = "https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js";
-  s.async = true;
-  s.onload = () => {
-    if (typeof window.Lenis !== "function") return;
-    lenis = new window.Lenis({ duration: 1.25, easing: (x) => Math.min(1, 1.001 - Math.pow(2, -10 * x)) });
-    doc.classList.add("lenis-on");
-    // Les fenêtres (avis) et la carte gardent leur propre défilement
-    $$("dialog, .mc-bigmap, .hscroll, .mc-stories").forEach((el) => el.setAttribute("data-lenis-prevent", ""));
-  };
-  document.head.appendChild(s);
-
-  // Liens d'ancre de la page : défilement amorti (sans Lenis, le navigateur défile normalement)
-  document.addEventListener("click", (e) => {
-    const a = e.target.closest('a[href*="#"]');
-    if (!a || !lenis || e.defaultPrevented || e.metaKey || e.ctrlKey) return;
-    const url = new URL(a.href, location.href);
-    if (url.pathname !== location.pathname || url.search !== location.search || url.hash.length < 2) return;
-    const target = document.getElementById(decodeURIComponent(url.hash.slice(1)));
-    if (!target) return;
-    e.preventDefault();
-    lenis.scrollTo(target, { offset: -20 });
-    history.pushState(null, "", url.hash);
-    // main.js (quartiers des hôtels) et stories.js (recherche) réagissent au changement d'ancre
-    window.dispatchEvent(new HashChangeEvent("hashchange"));
-  });
+  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("resize", schedule, { passive: true });
+  schedule();
 })();

@@ -16,7 +16,6 @@
 }
 [dir="rtl"] { --f-title: "Noto Kufi Arabic", "IBM Plex Sans Arabic", sans-serif; --f-text: "IBM Plex Sans Arabic", "Noto Kufi Arabic", sans-serif; }
 
-html.lenis-on, html.lenis-on body { scroll-behavior: auto !important; height: auto; }
 body, body.mc-page { background: var(--bg); color: var(--ink); font-family: var(--f-text); padding: var(--gap) var(--gap) 0; }
 h1, h2, h3, .h2, .mc-h h2, .mc-snap .big h3, .place h3 { font-family: var(--f-title); letter-spacing: -.01em; }
 h2, .h2 { font-weight: 400; }
