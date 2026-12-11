@@ -311,7 +311,7 @@ a.tile.tile { color: #FFFFFF; }
 .gx-cat--culture    { --c1: #ECE7FC; --c2: #C6B9F0; --c3: rgba(140, 120, 210, .7);  --c0: #D9D0F6; --ai: #D7D2F2; }
 .gx-cat--balades    { --c1: #E4F0E2; --c2: #AFCFAB; --c3: rgba(110, 160, 110, .7);  --c0: #CFE2CB; --ai: #D1E0CD; }
 .gx-cat--nuit       { --c1: #4A5080; --c2: #1F2242; --c3: rgba(31, 34, 66, .85);  --c0: #2E3360; --ai: #2E335A; }
-.gx-cat--cabarets   { --c1: #FFD9D3; --c2: #EE8378; --c3: rgba(214, 90, 80, .75);  --c0: #F6B0A6;}
+.gx-cat--cabarets   { --c1: #FFD9D3; --c2: #EE8378; --c3: rgba(214, 90, 80, .75); --c0: #F6B0A6; --ai: #EAB0A4; }
 .gx-cat--salons     { --c1: #F6ECDD; --c2: #DCC39C; --c3: rgba(180, 150, 100, .7);  --c0: #EBDABF; --ai: #EBDAC1; }
 .gx-cat--x          { --c1: #F1ECE3; --c2: #DCD3C4; --c3: rgba(28, 26, 23, .3); }
 
@@ -336,3 +336,5 @@ a.tile.tile { color: #FFFFFF; }
 .gx-cat.is-ai .ring .ph { display: grid; place-items: center; border-radius: 28px; }
 .gx-cat.is-ai .ring .ph img.gx-cat__obj { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 0; transition: transform .8s var(--ease); }
 .gx-explore .mc-story.gx-cat.is-ai:hover .ring .ph img { transform: scale(1.06); }
+/* Le fond du Moulin Rouge est légèrement dégradé : la carte suit le même dégradé */
+.gx-cat--cabarets.is-ai .ring { background: linear-gradient(180deg, #EAAEA1, #EFBAAE); }
