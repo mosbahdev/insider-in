@@ -46,7 +46,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .hero { border-radius: var(--r); min-height: min(94vh, 860px); overflow: hidden; }
 .hero--page { min-height: min(62vh, 620px); }
 .hero__img { will-change: transform; }
-.hero::after { background: linear-gradient(180deg, rgba(28, 26, 23, .5) 0%, rgba(28, 26, 23, .08) 28%, rgba(28, 26, 23, .2) 58%, rgba(28, 26, 23, .78) 100%); }
+.hero.hero::after { background: linear-gradient(180deg, rgba(28, 26, 23, .35) 0%, rgba(28, 26, 23, .15) 30%, rgba(28, 26, 23, .22) 60%, rgba(28, 26, 23, .6) 100%); }
+/* Accueil : photo claire, voile seulement sous le titre et le menu */
+.gx-hero.gx-hero::after { background: linear-gradient(180deg, rgba(28, 26, 23, .28) 0%, rgba(28, 26, 23, 0) 20%, rgba(28, 26, 23, 0) 45%, rgba(28, 26, 23, .5) 100%); }
+.hero h1, .hero p, .hero .crumbs, .gx-hero__side { text-shadow: 0 2px 18px rgba(0, 0, 0, .35); }
 .hero h1 { font-family: var(--f-title); font-weight: 300; text-transform: uppercase; font-size: clamp(40px, 6vw, 84px); line-height: .98; letter-spacing: -.01em; color: #FFFFFF; }
 .hero__lead { font-size: 15px; }
 
