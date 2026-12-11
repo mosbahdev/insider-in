@@ -13,7 +13,7 @@ require "json"
 DIRS = { "" => :fr, "en/" => :en, "ar/" => :ar }
 PAGES = %w[restaurants hotels activites a-visiter]
 OTHER_PAGES = %w[restaurants hotels activites a-visiter reserver salons]
-VERSION = "51"
+VERSION = "52"
 
 def strip(h) = h.to_s.gsub(/<[^>]+>/, "").gsub("&amp;", "&").gsub(/\s+/, " ").strip
 def esc(s) = s.to_s.gsub("&", "&amp;").gsub("<", "&lt;").gsub(">", "&gt;").gsub('"', "&quot;")
@@ -244,6 +244,10 @@ def head_for(src, t, extra_title = nil)
   head.sub("</head>", %(  <link rel="stylesheet" href="#{t[:up]}assets/css/stories.css?v=#{VERSION}">\n</head>))
 end
 
+# Clé de chaque univers du carrousel, d'après son lien
+CAT_KEYS = [["boulangerie", "croissants"], ["cat=cafe", "brunch"], ["musee", "culture"], ["balade", "balades"],
+            ["soiree", "nuit"], ["spectacle", "cabarets"], ["salons.html", "salons"], ["restaurants.html", "restos"]]
+
 # ---------- 2. Accueil et Favoris ----------
 DIRS.each do |dir, lang|
   t = T[lang].merge(up: dir.empty? ? "" : "../")
@@ -253,8 +257,13 @@ DIRS.each do |dir, lang|
   footer = footer.gsub('href="#quartiers"', 'href="a-visiter.html"').gsub('href="#histoires"', 'href="activites.html"')
   html_open = src[/<!doctype html>\s*<html[^>]*>/mi] or abort("#{dir}index.html : <html> introuvable")
 
-  stories = t[:stories].map do |label, href, cat|
-    %(<a class="mc-story" href="#{href}"><span class="ring"><span class="ph"><img src="#{theme_img(lang, cat, href)}" alt="" loading="lazy"></span></span>#{label}</a>)
+  # Carrousel « on fait quoi aujourd'hui ? » : une couleur par univers ; une image 3D
+  # (assets/img/3d/<clé>.png) remplace la photo dès qu'elle est ajoutée au dépôt
+  stories = t[:stories].each_with_index.map do |(label, href, cat), i|
+    key = CAT_KEYS.find { |pat, _| href.include?(pat) }&.last || "x"
+    obj = "assets/img/3d/#{key}.png"
+    img = File.exist?(obj) ? %(<img class="gx-cat__obj" src="#{t[:up]}#{obj}?v=#{VERSION}" alt="" loading="lazy">) : %(<img src="#{theme_img(lang, cat, href)}" alt="" loading="lazy">)
+    %(<a class="mc-story gx-cat gx-cat--#{key}#{File.exist?(obj) ? " is-3d" : ""}" href="#{href}" style="--i:#{i}"><span class="ring"><span class="ph">#{img}</span></span><span class="gx-cat__name">#{label}</span></a>)
   end
   # Où dormir : un bloc par grand quartier, lu dans la page Hôtels (voir hotels-classes.py)
   hp = File.read("#{dir}hotels.html", encoding: "utf-8")
