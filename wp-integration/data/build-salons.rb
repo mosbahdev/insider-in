@@ -134,7 +134,7 @@ L.each do |lang, t|
   }[lang]
   trio_imgs = [
     "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Paris_-_Parc_des_expositions_de_la_porte_de_Versailles_-_19_April_2015.jpg/960px-Paris_-_Parc_des_expositions_de_la_porte_de_Versailles_-_19_April_2015.jpg",
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Avenue_Neuilly_-_Paris_XVI_%28FR75%29_-_2021-08-11_-_1.jpg/1280px-Avenue_Neuilly_-_Paris_XVI_%28FR75%29_-_2021-08-11_-_1.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Paris_75017_Concorde-Lafayette_from_the_Arc_de_Triomphe_2010-04-18.jpg/1280px-Paris_75017_Concorde-Lafayette_from_the_Arc_de_Triomphe_2010-04-18.jpg",
     "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Parc_Expositions_Paris_Nord_Villepinte_-_Villepinte_%28FR93%29_-_2024-08-01_-_1.jpg/1280px-Parc_Expositions_Paris_Nord_Villepinte_-_Villepinte_%28FR93%29_-_2024-08-01_-_1.jpg",
   ]
   figs = trio_imgs.each_with_index.map do |u, i|
@@ -144,7 +144,7 @@ L.each do |lang, t|
     <div class="hero__img hero__trio" role="img" aria-label="#{esc(trio_label[0])}">
             #{figs.join("\n        ")}
           </div>
-          <p class="hero__credit">#{trio_label[1]} : Fred Romero (CC BY 2.0), Chabe01 (CC BY-SA 4.0) · Wikimedia Commons</p>
+          <p class="hero__credit">#{trio_label[1]} : Fred Romero (CC BY 2.0), Erik Drost (CC BY 2.0), Chabe01 (CC BY-SA 4.0) · Wikimedia Commons</p>
   HTML
   out.sub!(%r{<img class="hero__img"\s+src="https://images\.unsplash\.com/photo-1524396309943-e03f5249f002[^"]*"\s+alt="[^"]*">}m) { trio }
 
