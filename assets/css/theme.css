@@ -344,3 +344,23 @@ a.tile.tile { color: #FFFFFF; }
 /* Page Concerts : dates complètes sous la salle */
 .fair__when { margin: 4px 0 0; font-size: .92rem; color: var(--mute); }
 .fair__when a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+
+/* Page Concerts : photo de l'artiste (date posée dessus) et petite présentation */
+.fair--pic { grid-template-columns: 112px 1fr; gap: 16px; }
+.fair__media { position: relative; width: 112px; aspect-ratio: 1; border-radius: 14px; overflow: hidden; background: #EEE3F6; }
+.fair__media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; display: block; }
+.fair__ph { position: absolute; inset: 0; display: grid; place-items: center; color: #9A6FC0; }
+.fair__media .fair__date { position: absolute; inset-inline-start: 6px; bottom: 6px; min-height: 0; padding: 3px 8px; border-radius: 9px;
+  background: rgba(255, 255, 255, .94); border: 0; box-shadow: 0 2px 8px rgba(0, 0, 0, .15); }
+.fair__media .fair__date strong { font-size: 13px; }
+.fair__media .fair__date span { font-size: 10.5px; margin-top: 0; }
+.fair__desc { margin: 8px 0 0; font-size: .9rem; line-height: 1.5; color: var(--ink-soft, #555); }
+.fair-credits { margin-top: 10px; font-size: 12px; color: var(--ink-soft, #555); }
+.fair-credits summary { cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.fair-credits p { margin: 8px 0 0; line-height: 1.6; }
+.fair-credits a { color: inherit; }
+@media (max-width: 600px) {
+  .fair--pic { grid-template-columns: 96px 1fr; gap: 12px; }
+  .fair__media { width: 96px; }
+}
+@media (min-width: 1700px) { .fair-list:has(.fair--pic) { grid-template-columns: repeat(2, 1fr); } }

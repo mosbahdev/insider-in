@@ -5,6 +5,12 @@
 
 require "date"
 require_relative "concerts-data"
+require_relative "concerts-info"
+require "json"
+
+# Photos d'artistes : Wikimedia Commons (licences libres), choisies par concerts-photos.json
+# { "artiste" => { "thumb" => URL vignette, "page" => page Commons, "author" => auteur, "license" => licence } }
+PHOTOS = JSON.parse(File.read(File.join(__dir__, "concerts-photos.json"), encoding: "utf-8"))
 
 # Salles : [nom FR/EN, nom AR, site officiel ou nil, filtre]
 VENUES = {
@@ -41,7 +47,7 @@ L = {
     tip_title: "Un concert à Paris ? Réservez votre hôtel tôt.",
     tip_text: "Les soirs de grands concerts (Stade de France, La Défense Arena, Bercy), les hôtels proches se remplissent vite. Réservez dès que vous avez vos billets, et pensez au dernier métro ou RER pour le retour.",
     source: "Source : guides mensuels « Concerts à Paris » de Sortir à Paris, relevés le 11 décembre 2026.",
-    source_link: "Voir les guides", aria_filter: "Filtrer par salle", credit: "Photo : l'Olympia, Elliott Brown (CC BY 2.0) · Wikimedia Commons",
+    source_link: "Voir les guides", credits: "Crédits photos (Wikimedia Commons)", aria_filter: "Filtrer par salle", credit: "Photo : l'Olympia, Elliott Brown (CC BY 2.0) · Wikimedia Commons",
     hero_alt: "La façade de l'Olympia, boulevard des Capucines",
   },
   en: {
@@ -60,7 +66,7 @@ L = {
     tip_title: "Coming for a concert? Book your hotel early.",
     tip_text: "On big concert nights (Stade de France, La Défense Arena, Bercy), nearby hotels fill up fast. Book as soon as you have your tickets, and check the last metro or RER for the way back.",
     source: "Source: Sortir à Paris monthly “Concerts in Paris” guides, checked 11 December 2026.",
-    source_link: "See the guides", aria_filter: "Filter by venue", credit: "Photo: the Olympia, Elliott Brown (CC BY 2.0) · Wikimedia Commons",
+    source_link: "See the guides", credits: "Photo credits (Wikimedia Commons)", aria_filter: "Filter by venue", credit: "Photo: the Olympia, Elliott Brown (CC BY 2.0) · Wikimedia Commons",
     hero_alt: "The Olympia's façade on Boulevard des Capucines",
   },
   ar: {
@@ -79,12 +85,13 @@ L = {
     tip_title: "قادم من أجل حفلة؟ احجز فندقك مبكرًا.",
     tip_text: "في ليالي الحفلات الكبرى (ستاد دو فرانس، لا ديفانس أرينا، بيرسي) تمتلئ الفنادق القريبة بسرعة. احجز فور حصولك على التذاكر، وتحقّق من موعد آخر مترو أو قطار RER للعودة.",
     source: "المصدر: الأدلة الشهرية «حفلات في باريس» لموقع Sortir à Paris، تم التحقق منها في 11 ديسمبر 2026.",
-    source_link: "اطّلع على الأدلة", aria_filter: "التصفية حسب القاعة", credit: "الصورة: الأولمبيا، Elliott Brown (CC BY 2.0) · ويكيميديا كومنز",
+    source_link: "اطّلع على الأدلة", credits: "مصادر الصور (ويكيميديا كومنز)", aria_filter: "التصفية حسب القاعة", credit: "الصورة: الأولمبيا، Elliott Brown (CC BY 2.0) · ويكيميديا كومنز",
     hero_alt: "واجهة الأولمبيا في جادة الكابوسين",
   },
 }
 
 PIN = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>'
+MIC = '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4M8 21h8"/></svg>'
 ARROW = '<svg class="flip" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 
 def esc(s) = s.to_s.gsub("&", "&amp;").gsub("<", "&lt;").gsub(">", "&gt;").gsub('"', "&quot;")
@@ -169,13 +176,19 @@ L.each do |lang, t|
       v = VENUES.fetch(vk)
       vname = lang == :ar ? v[1] : v[0]
       site = v[2] ? %( · <a href="#{v[2]}" target="_blank" rel="noopener">#{t[:site]}</a>) : ""
+      li = { fr: 0, en: 1, ar: 2 }.fetch(lang)
+      desc = "#{INFO.fetch(artist)[li]} #{VENUE_INFO.fetch(vk)[li]}"
+      ph = PHOTOS[artist]
+      pic = ph ? %(<img src="#{esc(ph["thumb"])}" alt="#{esc(artist)}" loading="lazy" decoding="async">) :
+                 %(<span class="fair__ph" aria-hidden="true">#{MIC}</span>)
       <<~LI.chomp
-                    <li class="fair" data-cat="#{v[3]}#{AR_NAMES.key?(artist) ? " arabes" : ""}">
-                      #{date_box(d, series, t)}
+                    <li class="fair fair--pic" data-cat="#{v[3]}#{AR_NAMES.key?(artist) ? " arabes" : ""}">
+                      <div class="fair__media">#{pic}#{date_box(d, series, t)}</div>
                       <div class="fair__body">
                         <h3><bdi>#{esc(lang == :ar ? AR_NAMES.fetch(artist, artist) : artist)}</bdi></h3>
                         <p class="fair__venue">#{PIN}<bdi>#{esc(vname)}</bdi></p>
                         <p class="fair__when">#{esc(dates_text(d, series, t))}#{site}</p>
+                        <p class="fair__desc">#{esc(desc)}</p>
                       </div>
                     </li>
       LI
@@ -190,6 +203,10 @@ L.each do |lang, t|
     MONTH
   end
 
+  credits = CONCERTS.map(&:first).uniq.select { |a| PHOTOS[a] }.sort.map do |a|
+    ph = PHOTOS[a]
+    %(<bdi>#{esc(a)}</bdi> : <a href="#{esc(ph["page"])}" target="_blank" rel="noopener">#{esc(ph["author"].to_s.empty? ? "Wikimedia Commons" : ph["author"])}</a> (#{esc(ph["license"])}))
+  end.join(" · ")
   main = <<~HTML
     <main>
 
@@ -216,6 +233,10 @@ L.each do |lang, t|
             </div>
 
             <p class="fair-source">#{t[:source]} <a href="#{SOURCE_URL}" target="_blank" rel="noopener">#{t[:source_link]}</a></p>
+            <details class="fair-credits">
+              <summary>#{t[:credits]}</summary>
+              <p>#{credits}</p>
+            </details>
           </div>
         </section>
 
