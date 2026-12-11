@@ -126,9 +126,15 @@
     const fmt = new Intl.DateTimeFormat(I.locale, { day: "numeric", month: "short" });
     const day = (s) => fmt.format(new Date(s + "T12:00:00"));
     const all = window.AGENDA || [];
-    const live = all.filter((e) => e.f <= today && e.t >= today).sort((x, y) => x.t.localeCompare(y.t));
-    const next = all.filter((e) => e.f > today && e.f <= soon).sort((x, y) => x.f.localeCompare(y.f));
-    const list = live.concat(next).slice(0, 20);
+    // 1. Nouveautés de la semaine : ce qui a commencé il y a moins de 7 jours ou commence dans les 8 prochains jours
+    // 2. Le reste de ce qui a lieu aujourd'hui (marchés de Noël…), 3. ce qui commence dans les 3 semaines
+    const weekAgo = iso(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 7));
+    const weekAhead = iso(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 8));
+    const isNew = (e) => e.t >= today && e.f > weekAgo && e.f <= weekAhead;
+    const fresh = all.filter(isNew).sort((x, y) => x.f.localeCompare(y.f) || x.t.localeCompare(y.t));
+    const live = all.filter((e) => !isNew(e) && e.f <= today && e.t >= today).sort((x, y) => x.t.localeCompare(y.t));
+    const next = all.filter((e) => !isNew(e) && e.f > today && e.f <= soon).sort((x, y) => x.f.localeCompare(y.f));
+    const list = fresh.concat(live, next).slice(0, 20);
     const when = (e) => {
       if (e.f > today) return (e.f === e.t ? L.on : L.from) + day(e.f);
       if (e.f === e.t) return L.today;
