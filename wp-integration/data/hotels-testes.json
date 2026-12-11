@@ -211,34 +211,6 @@
     "name": "The Place Hôtel",
     "meta": ""
    }
-  ],
-  "autour": [
-   {
-    "name": "Village Nature Paris",
-    "meta": "Villeneuve-le-Comte · Seine-et-Marne",
-    "booking": "villages-nature"
-   },
-   {
-    "name": "Campanile Villeneuve-Saint-Georges",
-    "meta": "Hôtel-restaurant · Villeneuve-Saint-Georges",
-    "booking": "campanile-villeneuve-st-georges-creteil"
-   },
-   {
-    "name": "Campanile Melun",
-    "meta": "Près de la collégiale Notre-Dame · Melun"
-   },
-   {
-    "name": "Campanile Créteil",
-    "meta": "Créteil · Val-de-Marne"
-   },
-   {
-    "name": "Hôtel Atrium",
-    "meta": "Suresnes · Hauts-de-Seine"
-   },
-   {
-    "name": "Hôtel Bootcamp by Happyculture",
-    "meta": "Issy-les-Moulineaux · Collection Happyculture"
-   }
   ]
  },
  "en": {
@@ -453,34 +425,6 @@
     "name": "The Place Hôtel",
     "meta": ""
    }
-  ],
-  "autour": [
-   {
-    "name": "Village Nature Paris",
-    "meta": "Villeneuve-le-Comte · Seine-et-Marne",
-    "booking": "villages-nature"
-   },
-   {
-    "name": "Campanile Villeneuve-Saint-Georges",
-    "meta": "Hotel & restaurant · Villeneuve-Saint-Georges",
-    "booking": "campanile-villeneuve-st-georges-creteil"
-   },
-   {
-    "name": "Campanile Melun",
-    "meta": "Near the Collégiale Notre-Dame · Melun"
-   },
-   {
-    "name": "Campanile Créteil",
-    "meta": "Créteil · Val-de-Marne"
-   },
-   {
-    "name": "Hôtel Atrium",
-    "meta": "Suresnes · Hauts-de-Seine"
-   },
-   {
-    "name": "Hôtel Bootcamp by Happyculture",
-    "meta": "Issy-les-Moulineaux · Happyculture collection"
-   }
   ]
  },
  "ar": {
@@ -694,34 +638,6 @@
    {
     "name": "The Place Hôtel",
     "meta": ""
-   }
-  ],
-  "autour": [
-   {
-    "name": "Village Nature Paris",
-    "meta": "فيلنوف لو كونت · سين إي مارن",
-    "booking": "villages-nature"
-   },
-   {
-    "name": "Campanile Villeneuve-Saint-Georges",
-    "meta": "فندق ومطعم · فيلنوف سان جورج",
-    "booking": "campanile-villeneuve-st-georges-creteil"
-   },
-   {
-    "name": "Campanile Melun",
-    "meta": "قرب كنيسة نوتردام الجماعية · مولان"
-   },
-   {
-    "name": "Campanile Créteil",
-    "meta": "كريتاي · فال دو مارن"
-   },
-   {
-    "name": "Hôtel Atrium",
-    "meta": "سورين · أو دو سين"
-   },
-   {
-    "name": "Hôtel Bootcamp by Happyculture",
-    "meta": "إيسي ليه مولينو · مجموعة Happyculture"
    }
   ]
  }
