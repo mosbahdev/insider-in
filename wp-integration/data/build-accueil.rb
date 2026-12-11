@@ -13,7 +13,7 @@ require "json"
 DIRS = { "" => :fr, "en/" => :en, "ar/" => :ar }
 PAGES = %w[restaurants hotels activites a-visiter]
 OTHER_PAGES = %w[restaurants hotels activites a-visiter reserver salons]
-VERSION = "64"
+VERSION = "65"
 
 def strip(h) = h.to_s.gsub(/<[^>]+>/, "").gsub("&amp;", "&").gsub(/\s+/, " ").strip
 def esc(s) = s.to_s.gsub("&", "&amp;").gsub("<", "&lt;").gsub(">", "&gt;").gsub('"', "&quot;")
@@ -356,6 +356,12 @@ DIRS.each do |dir, lang|
           </nav>
         </section>
 
+        <!-- En ce moment à Paris (agenda), juste sous le carrousel -->
+        <section class="sec">
+          <div class="mc-h"><h2>#{t[:picks]}</h2><a href="salons.html">#{t[:agenda_all]}</a></div>
+          <div class="hscroll mc-snap" id="mc-picks"></div>
+        </section>
+
         <!-- 1. Nos univers -->
         <section class="sec" id="univers">
           <h2 class="sec__h" data-split>#{n2[:univers]}</h2>
@@ -396,12 +402,7 @@ DIRS.each do |dir, lang|
           </div>
         </section>
 
-        <!-- Contenus existants : agenda, envies, hôtels, près de vous -->
-        <section class="sec">
-          <div class="mc-h"><h2>#{t[:picks]}</h2><a href="salons.html">#{t[:agenda_all]}</a></div>
-          <div class="hscroll mc-snap" id="mc-picks"></div>
-        </section>
-
+        <!-- Contenus existants : envies, hôtels, près de vous -->
         <section class="sec" id="histoires">
           <div class="mc-h"><h2>#{t[:envies_h]}</h2></div>
           <div class="mc-envies" data-stagger>
