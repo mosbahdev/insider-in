@@ -149,10 +149,11 @@ CONCERTS = [
   ["Elissa", "olympia", ["2027-05-22", "2027-05-23"]],
 ]
 
-# Nom en arabe affiché sur la page arabe (sinon nom latin)
+# Artistes arabes (filtre « Artistes arabes ») et leur nom affiché sur la page arabe
 AR_NAMES = {
   "Othmane Mouline · Chaabi Show" => "عثمان مولين · شعبي شو",
   "Assala Nasri" => "أصالة نصري",
+  "Acid Arab" => "أسيد عرب",
   "Cheb Mami" => "الشاب مامي",
   "Faudel" => "فضيل",
   "Hatim Ammor" => "حاتم عمور",

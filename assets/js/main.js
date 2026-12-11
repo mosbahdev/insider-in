@@ -80,7 +80,7 @@
     const cats = state.cat.split(",");
     places.forEach((p) => {
       const ok =
-        (state.cat === "all" || cats.includes(p.dataset.cat)) &&
+        (state.cat === "all" || (p.dataset.cat || "").split(" ").some((c) => cats.includes(c))) &&
         (state.quartier === "all" || p.dataset.quartier === state.quartier || p.dataset.quartier === T.everywhere) &&
         (state.budget === "all" || p.dataset.budget === state.budget);
       p.hidden = !ok;
