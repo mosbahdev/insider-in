@@ -16,7 +16,6 @@
 }
 [dir="rtl"] { --f-title: "Noto Kufi Arabic", "IBM Plex Sans Arabic", sans-serif; --f-text: "IBM Plex Sans Arabic", "Noto Kufi Arabic", sans-serif; }
 
-html.lenis-on, html.lenis-on body { scroll-behavior: auto !important; height: auto; }
 body, body.mc-page { background: var(--bg); color: var(--ink); font-family: var(--f-text); padding: var(--gap) var(--gap) 0; }
 h1, h2, h3, .h2, .mc-h h2, .mc-snap .big h3, .place h3 { font-family: var(--f-title); letter-spacing: -.01em; }
 h2, .h2 { font-weight: 400; }
@@ -194,8 +193,9 @@ main > section.wrap { max-width: none; }
 .motion .split-w.in .w, .motion .split-l.in .l { opacity: 1; filter: none; transform: none; }
 /* La photo du héros (zoom 1.14 + flou → net, 2,6 s) est animée par motion.js ; ici, son état de départ */
 .motion:not(.loaded) .hero__img { transform: scale(1.14); filter: blur(12px); }
-.motion [data-speed] { transform: scale(1.18); will-change: transform; }
-.motion [data-grow] { transform: scale(.82); }
+.motion [data-speed] { transform: scale(1.06); }
+.motion [data-grow] { transform: scale(.82); transition: transform 1.4s cubic-bezier(.16, 1, .3, 1); }
+.motion [data-grow].in { transform: none; }
 .rm .rv, .rm .w, .rm .l { opacity: 1 !important; filter: none !important; transform: none !important; }
 
 /* ---------- Tablette : menu en bouton « Menu » ---------- */
