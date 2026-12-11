@@ -9,14 +9,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:wght@300;400;500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=70">
+  <link rel="stylesheet" href="assets/css/style.css?v=71">
   <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
   <link rel="alternate" hreflang="fr" href="hotels.html">
   <link rel="alternate" hreflang="en" href="en/hotels.html">
   <link rel="alternate" hreflang="ar" href="ar/hotels.html">
-  <link rel="stylesheet" href="assets/css/stories.css?v=70">
-  <link rel="stylesheet" href="assets/css/goparis.css?v=70">
-  <link rel="stylesheet" href="assets/css/theme.css?v=70">
+  <link rel="stylesheet" href="assets/css/stories.css?v=71">
+  <link rel="stylesheet" href="assets/css/goparis.css?v=71">
+  <link rel="stylesheet" href="assets/css/theme.css?v=71">
 </head>
 <body class="no-js">
 
@@ -64,7 +64,7 @@
             <h1>Où dormir à Paris&nbsp;?</h1>
             <p class="hero__lead">Hôtels de charme, adresses design, chambres familiales ou petits prix : nos coups de cœur triés par quartier et par budget, pour que votre hôtel fasse partie du voyage.</p>
             <div class="hero__actions">
-              <a href="#hotels" class="btn btn--light">Voir les hôtels</a>
+              <a href="#testes" class="btn btn--light">Voir les hôtels</a>
               <a href="#quartiers-hotels" class="hero__link">Choisir son quartier
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
               </a>
@@ -75,226 +75,12 @@
     </section>
   </div>
 
-  <!-- ============ RECHERCHE ============ -->
-  <div class="search">
-    <div class="wrap">
-      <form id="search-form" data-target="#hotels" aria-label="Trouver un hôtel">
-        <div class="field">
-          <label for="s-cat">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20v-8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v8M3 16h18M7 10V7a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3"/></svg>
-            Style
-          </label>
-          <select id="s-cat" name="cat">
-            <option value="all">Tous les styles</option>
-            <option value="charme">Charme</option>
-            <option value="boutique">Boutique & design</option>
-            <option value="famille">En famille</option>
-            <option value="petit-prix">Petit prix</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="s-quartier">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-            Quartier
-          </label>
-          <select id="s-quartier" name="quartier">
-            <option value="all">Tout Paris</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="s-date">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
-            Arrivée
-          </label>
-          <input id="s-date" name="date" type="date">
-        </div>
-        <div class="field">
-          <label for="s-budget">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3.5 3.5 0 1 0 0 5M7.5 11h6M7.5 13h6"/></svg>
-            Budget / nuit
-          </label>
-          <select id="s-budget" name="budget">
-            <option value="all">Tous les budgets</option>
-            <option value="1">€ · moins de 150 €</option>
-            <option value="2">€€ · 150 à 300 €</option>
-            <option value="3">€€€ · plus de 300 €</option>
-          </select>
-        </div>
-        <button type="submit" class="btn btn--dark">
-          Trouver mon hôtel
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </button>
-      </form>
-    </div>
-  </div>
 
   <main>
 
-    <!-- ============ HÔTELS ============ -->
-    <section class="section" id="hotels">
-      <div class="wrap">
-        <div class="head reveal">
-          <h2 class="h2">Nos hôtels coups de cœur.</h2>
-          <p class="muted head__note">Fourchettes de prix indicatives pour une chambre double, hors taxe de séjour. Elles varient fortement selon la saison.</p>
-          <a href="#testes" class="btn btn--outline btn--sm">Voir les 46 hôtels testés</a>
-        </div>
-
-        <div class="tabs" role="group" aria-label="Filtrer par style">
-          <button class="tab" data-cat="all" aria-pressed="true">Tous</button>
-          <button class="tab" data-cat="charme" aria-pressed="false">Charme</button>
-          <button class="tab" data-cat="boutique" aria-pressed="false">Boutique & design</button>
-          <button class="tab" data-cat="famille" aria-pressed="false">En famille</button>
-          <button class="tab" data-cat="petit-prix" aria-pressed="false">Petit prix</button>
-        </div>
-
-        <div class="places" id="places">
-
-          <article class="place" data-key="hotel-particulier-marais" data-place="hotel-particulier-marais" data-cat="charme" data-quartier="Le Marais" data-budget="3">
-            <div class="place__media">
-              <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80" alt="Chambre élégante aux rideaux verts et lit capitonné" loading="lazy">
-              <span class="pill pill--light">Charme</span>
-            </div>
-            <div class="place__body">
-              <span class="place__meta">3<sup>e</sup> & 4<sup>e</sup> arr. · Le Marais</span>
-              <h3>Hôtel particulier du Marais</h3>
-              <p>Une demeure ancienne à taille humaine, à deux pas de la place des Vosges, des galeries et des boutiques.</p>
-              <ul class="chips"><li>Cour intérieure</li><li>Central</li><li>Couples</li></ul>
-              <div class="place__foot">
-                <div class="place__price"><strong>€€€</strong><span>Plus de 300 € / nuit</span></div>
-                <a href="index.html#contact" class="btn btn--dark btn--sm">Me conseiller</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="place" data-key="boutique-saint-germain" data-place="boutique-saint-germain" data-cat="boutique" data-quartier="Saint-Germain" data-budget="3">
-            <div class="place__media">
-              <img src="https://images.unsplash.com/photo-1496417263034-38ec4f0b665a?auto=format&fit=crop&w=800&q=80" alt="Chambre aux murs bleu nuit et linge blanc" loading="lazy">
-              <span class="pill pill--light">Boutique</span>
-            </div>
-            <div class="place__body">
-              <span class="place__meta">6<sup>e</sup> arr. · Saint-Germain</span>
-              <h3>Boutique-hôtel de Saint-Germain</h3>
-              <p>Décor soigné, bar feutré et cafés littéraires au coin de la rue. Le Paris rive gauche dans ce qu'il a de plus élégant.</p>
-              <ul class="chips"><li>Design</li><li>Calme</li><li>Rive gauche</li></ul>
-              <div class="place__foot">
-                <div class="place__price"><strong>€€€</strong><span>Plus de 300 € / nuit</span></div>
-                <a href="index.html#contact" class="btn btn--dark btn--sm">Me conseiller</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="place" data-key="design-opera" data-place="design-opera" data-cat="boutique" data-quartier="Opéra" data-budget="2">
-            <div class="place__media">
-              <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=800&q=80" alt="Chambre contemporaine aux tons sombres" loading="lazy">
-              <span class="pill pill--light">Design</span>
-            </div>
-            <div class="place__body">
-              <span class="place__meta">9<sup>e</sup> arr. · Opéra</span>
-              <h3>Hôtel design près de l'Opéra</h3>
-              <p>Idéal pour un premier séjour : grands magasins, Opéra Garnier et de nombreuses lignes de métro à quelques minutes.</p>
-              <ul class="chips"><li>Bien desservi</li><li>Shopping</li><li>Premier séjour</li></ul>
-              <div class="place__foot">
-                <div class="place__price"><strong>€€</strong><span>150 à 300 € / nuit</span></div>
-                <a href="index.html#contact" class="btn btn--dark btn--sm">Me conseiller</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="place" data-key="chambre-calme-7e" data-place="chambre-calme-7e" data-cat="famille" data-quartier="Tour Eiffel" data-budget="2">
-            <div class="place__media">
-              <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=800&q=80" alt="Chambre lumineuse et sobre" loading="lazy">
-              <span class="pill pill--light">En famille</span>
-            </div>
-            <div class="place__body">
-              <span class="place__meta">7<sup>e</sup> arr. · Tour Eiffel</span>
-              <h3>Chambre calme côté 7<sup>e</sup></h3>
-              <p>Un quartier résidentiel et sûr, des parcs pour les enfants et la tour Eiffel au bout de la rue.</p>
-              <ul class="chips"><li>Calme</li><li>Parcs</li><li>Familles</li></ul>
-              <div class="place__foot">
-                <div class="place__price"><strong>€€</strong><span>150 à 300 € / nuit</span></div>
-                <a href="index.html#contact" class="btn btn--dark btn--sm">Me conseiller</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="place" data-key="familiales-quartier-latin" data-place="familiales-quartier-latin" data-cat="famille" data-quartier="Quartier latin" data-budget="2">
-            <div class="place__media">
-              <img src="https://images.unsplash.com/photo-1595576508898-0ad5c879a061?auto=format&fit=crop&w=800&q=80" alt="Chambre avec deux lits" loading="lazy">
-              <span class="pill pill--light">En famille</span>
-            </div>
-            <div class="place__body">
-              <span class="place__meta">5<sup>e</sup> arr. · Quartier latin</span>
-              <h3>Chambres familiales au Quartier latin</h3>
-              <p>Chambres triples et quadruples près du Jardin des Plantes et de ses musées, parfaits avec des enfants.</p>
-              <ul class="chips"><li>Chambres 3–4 pers.</li><li>Jardins</li><li>Musées</li></ul>
-              <div class="place__foot">
-                <div class="place__price"><strong>€€</strong><span>150 à 300 € / nuit</span></div>
-                <a href="index.html#contact" class="btn btn--dark btn--sm">Me conseiller</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="place" data-key="appart-hotel-bastille" data-place="appart-hotel-bastille" data-cat="famille" data-quartier="Bastille" data-budget="2">
-            <div class="place__media">
-              <img src="https://images.unsplash.com/photo-1560185007-cde436f6a4d0?auto=format&fit=crop&w=800&q=80" alt="Appartement lumineux avec table à manger" loading="lazy">
-              <span class="pill pill--light">Appart-hôtel</span>
-            </div>
-            <div class="place__body">
-              <span class="place__meta">11<sup>e</sup> & 12<sup>e</sup> arr. · Bastille</span>
-              <h3>Appart-hôtel à Bastille</h3>
-              <p>Une cuisine équipée et de l'espace pour les longs séjours, dans un quartier vivant près du marché d'Aligre.</p>
-              <ul class="chips"><li>Cuisine</li><li>Long séjour</li><li>Marchés</li></ul>
-              <div class="place__foot">
-                <div class="place__price"><strong>€€</strong><span>150 à 300 € / nuit</span></div>
-                <a href="index.html#contact" class="btn btn--dark btn--sm">Me conseiller</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="place" data-key="petit-hotel-montmartre" data-place="petit-hotel-montmartre" data-cat="petit-prix" data-quartier="Montmartre" data-budget="1">
-            <div class="place__media">
-              <img src="https://images.unsplash.com/photo-1551776235-dde6d482980b?auto=format&fit=crop&w=800&q=80" alt="Draps blancs dans une chambre baignée de lumière" loading="lazy">
-              <span class="pill pill--light">Petit prix</span>
-            </div>
-            <div class="place__body">
-              <span class="place__meta">18<sup>e</sup> arr. · Montmartre</span>
-              <h3>Petit hôtel de Montmartre</h3>
-              <p>Des chambres simples et lumineuses sur la butte, pour profiter du village au petit matin sans exploser le budget.</p>
-              <ul class="chips"><li>Ambiance village</li><li>Bon rapport qualité-prix</li></ul>
-              <div class="place__foot">
-                <div class="place__price"><strong>€</strong><span>Moins de 150 € / nuit</span></div>
-                <a href="index.html#contact" class="btn btn--dark btn--sm">Me conseiller</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="place" data-key="hotel-grands-boulevards" data-place="hotel-grands-boulevards" data-cat="petit-prix" data-quartier="Grands Boulevards" data-budget="1">
-            <div class="place__media">
-              <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=800&q=80" alt="Chambre classique avec lit double et coussins" loading="lazy">
-              <span class="pill pill--light">Petit prix</span>
-            </div>
-            <div class="place__body">
-              <span class="place__meta">9<sup>e</sup> & 10<sup>e</sup> arr. · Grands Boulevards</span>
-              <h3>Hôtel simple des Grands Boulevards</h3>
-              <p>Propre, pratique et bien relié aux gares : une base efficace pour visiter beaucoup en dépensant peu.</p>
-              <ul class="chips"><li>Proche des gares</li><li>Pratique</li></ul>
-              <div class="place__foot">
-                <div class="place__price"><strong>€</strong><span>Moins de 150 € / nuit</span></div>
-                <a href="index.html#contact" class="btn btn--dark btn--sm">Me conseiller</a>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <div class="empty" id="empty" hidden>
-          <p>Aucun hôtel ne correspond encore à cette recherche.</p>
-          <button class="btn btn--outline btn--sm" id="reset-filters">Voir tous les hôtels</button>
-        </div>
-      </div>
-    </section>
 
     <!-- ============ HÔTELS TESTÉS ============ -->
-    <section class="section" id="testes" style="padding-top: 0;">
+    <section class="section" id="testes">
       <div class="wrap">
         <div class="head reveal">
           <h2 class="h2">Les hôtels de Paris, quartier par quartier.</h2>
@@ -2238,9 +2024,9 @@
     <a href="salons.html" data-tab="agenda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Agenda</a>
     <a href="favoris.html" data-tab="fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Favoris</a>
   </nav></div>
-  <script src="assets/js/main.js?v=70"></script>
-  <script src="assets/js/index-fr.js?v=70"></script>
-  <script src="assets/js/stories.js?v=70"></script>
-  <script src="assets/js/motion.js?v=70"></script>
+  <script src="assets/js/main.js?v=71"></script>
+  <script src="assets/js/index-fr.js?v=71"></script>
+  <script src="assets/js/stories.js?v=71"></script>
+  <script src="assets/js/motion.js?v=71"></script>
 </body>
 </html>
