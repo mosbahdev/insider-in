@@ -12,8 +12,8 @@ require "json"
 
 DIRS = { "" => :fr, "en/" => :en, "ar/" => :ar }
 PAGES = %w[restaurants hotels activites a-visiter]
-OTHER_PAGES = %w[restaurants hotels activites a-visiter reserver salons]
-VERSION = "72"
+OTHER_PAGES = %w[restaurants hotels activites a-visiter reserver salons concerts]
+VERSION = "73"
 
 def strip(h) = h.to_s.gsub(/<[^>]+>/, "").gsub("&amp;", "&").gsub(/\s+/, " ").strip
 def esc(s) = s.to_s.gsub("&", "&amp;").gsub("<", "&lt;").gsub(">", "&gt;").gsub('"', "&quot;")
@@ -120,7 +120,7 @@ T = {
     stories: [["Restos", "restaurants.html", "restaurant"], ["Croissants", "restaurants.html?cat=boulangerie#restaurants", "boulangerie"],
               ["Brunch", "restaurants.html?cat=cafe#restaurants", "cafe"],
               ["Culture", "a-visiter.html?cat=musee,monument#lieux", "musee"], ["Balades", "activites.html?cat=balade,croisiere#activites", "croisiere"],
-              ["Nuit", "activites.html?cat=soiree#activites", "soiree"], ["Cabarets", "activites.html?cat=spectacle#activites", "spectacle"], ["Salons", "salons.html", "salon"]],
+              ["Nuit", "activites.html?cat=soiree#activites", "soiree"], ["Cabarets", "activites.html?cat=spectacle#activites", "spectacle"], ["Concerts", "concerts.html", "concert"], ["Salons", "salons.html", "salon"]],
     envies: [["Un brunch", "restaurants.html?cat=cafe#restaurants", "brach"], ["Un croissant", "restaurants.html?cat=boulangerie#restaurants", "stohrer"],
              ["Voir Paris d'en haut", "a-visiter.html?cat=panorama#lieux", "trocadero"], ["Une soirée", "activites.html?cat=soiree#activites", "soiree"]],
   },
@@ -140,7 +140,7 @@ T = {
     stories: [["Restaurants", "restaurants.html", "restaurant"], ["Croissants", "restaurants.html?cat=boulangerie#restaurants", "boulangerie"],
               ["Brunch", "restaurants.html?cat=cafe#restaurants", "cafe"],
               ["Culture", "a-visiter.html?cat=musee,monument#lieux", "musee"], ["Strolls", "activites.html?cat=balade,croisiere#activites", "croisiere"],
-              ["Nightlife", "activites.html?cat=soiree#activites", "soiree"], ["Cabarets", "activites.html?cat=spectacle#activites", "spectacle"], ["Fairs", "salons.html", "salon"]],
+              ["Nightlife", "activites.html?cat=soiree#activites", "soiree"], ["Cabarets", "activites.html?cat=spectacle#activites", "spectacle"], ["Concerts", "concerts.html", "concert"], ["Fairs", "salons.html", "salon"]],
     envies: [["A brunch", "restaurants.html?cat=cafe#restaurants", "brach"], ["A croissant", "restaurants.html?cat=boulangerie#restaurants", "stohrer"],
              ["Paris from above", "a-visiter.html?cat=panorama#lieux", "trocadero"], ["A night out", "activites.html?cat=soiree#activites", "soiree"]],
   },
@@ -160,7 +160,7 @@ T = {
     stories: [["مطاعم", "restaurants.html", "restaurant"], ["كرواسون", "restaurants.html?cat=boulangerie#restaurants", "boulangerie"],
               ["برانش", "restaurants.html?cat=cafe#restaurants", "cafe"],
               ["ثقافة", "a-visiter.html?cat=musee,monument#lieux", "musee"], ["نزهات", "activites.html?cat=balade,croisiere#activites", "croisiere"],
-              ["سهر", "activites.html?cat=soiree#activites", "soiree"], ["كاباريه", "activites.html?cat=spectacle#activites", "spectacle"], ["صالونات", "salons.html", "salon"]],
+              ["سهر", "activites.html?cat=soiree#activites", "soiree"], ["كاباريه", "activites.html?cat=spectacle#activites", "spectacle"], ["حفلات", "concerts.html", "concert"], ["صالونات", "salons.html", "salon"]],
     envies: [["برانش", "restaurants.html?cat=cafe#restaurants", "brach"], ["كرواسون", "restaurants.html?cat=boulangerie#restaurants", "stohrer"],
              ["باريس من الأعلى", "a-visiter.html?cat=panorama#lieux", "trocadero"], ["سهرة", "activites.html?cat=soiree#activites", "soiree"]],
   },
@@ -199,6 +199,7 @@ def theme_img(lang, cat, url)
     "restaurant" => idx.find { |e| e[:k] =~ /bouillon/ }, "hotel" => idx.find { |e| e[:u].start_with?("hotels") },
     "salon" => idx.find { |e| e[:k] =~ /arc-de-triomphe/ }, "brach" => idx.find { |e| e[:k] =~ /brach/ },
     "stohrer" => idx.find { |e| e[:k] =~ /stohrer/ }, "trocadero" => idx.find { |e| e[:k] =~ /trocadero/ },
+    "concert" => { i: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Olympia%2C_28_Boulevard_des_Capucines_-_Paris_%283769633929%29.jpg/640px-Olympia%2C_28_Boulevard_des_Capucines_-_Paris_%283769633929%29.jpg" },
   }[cat] || idx.find { |e| e[:t] == cat } || idx.first
   pick[:i]
 end
@@ -246,7 +247,7 @@ end
 
 # Clé de chaque univers du carrousel, d'après son lien
 CAT_KEYS = [["boulangerie", "croissants"], ["cat=cafe", "brunch"], ["musee", "culture"], ["balade", "balades"],
-            ["soiree", "nuit"], ["spectacle", "cabarets"], ["salons.html", "salons"], ["restaurants.html", "restos"]]
+            ["soiree", "nuit"], ["spectacle", "cabarets"], ["salons.html", "salons"], ["concerts.html", "concerts"], ["restaurants.html", "restos"]]
 
 # ---------- 2. Accueil et Favoris ----------
 DIRS.each do |dir, lang|
@@ -525,7 +526,7 @@ DIRS.each do |dir, lang|
     s.sub!(%r{\n  <link rel="stylesheet" href="[^"]*stories\.css[^"]*">}, "")
     s.gsub!(/(style\.css|main\.js)\?v=\d+/) { "#{$1}?v=#{VERSION}" }
     s.sub!("</head>", %(  <link rel="stylesheet" href="#{t[:up]}assets/css/stories.css?v=#{VERSION}">\n</head>))
-    active = page == "salons" ? :agenda : nil
+    active = %w[salons concerts].include?(page) ? :agenda : nil
     s.sub!(%r{(\n  <script src="[^"]*main\.js[^"]*"></script>)}) do
       "\n  #{tabbar(t, active)}#{$1}\n  <script src=\"#{t[:up]}assets/js/index-#{lang}.js?v=#{VERSION}\"></script>\n  <script src=\"#{t[:up]}assets/js/stories.js?v=#{VERSION}\"></script>"
     end or abort("#{f}: script main.js introuvable")
