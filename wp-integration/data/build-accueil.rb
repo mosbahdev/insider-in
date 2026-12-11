@@ -13,7 +13,7 @@ require "json"
 DIRS = { "" => :fr, "en/" => :en, "ar/" => :ar }
 PAGES = %w[restaurants hotels activites a-visiter]
 OTHER_PAGES = %w[restaurants hotels activites a-visiter reserver salons]
-VERSION = "67"
+VERSION = "68"
 
 def strip(h) = h.to_s.gsub(/<[^>]+>/, "").gsub("&amp;", "&").gsub(/\s+/, " ").strip
 def esc(s) = s.to_s.gsub("&", "&amp;").gsub("<", "&lt;").gsub(">", "&gt;").gsub('"', "&quot;")
@@ -107,7 +107,7 @@ T = {
   fr: {
     title: "GO PARIS — Découvrez Paris autrement", fav_title: "Mes favoris — GO PARIS",
     welcome: "Bienvenue sur GO PARIS", hero_h1: "Découvrez Paris <em>autrement</em>", hero_lead: "Des recommandations authentiques, des expériences inoubliables.",
-    hero_alt: "La tour Eiffel sous un ciel bleu", hero_search: "Rechercher un lieu, une expérience...", go: "Explorer",
+    hero_alt: "Une rue haussmannienne qui mène à la tour Eiffel, sous un ciel bleu", hero_search: "Rechercher un lieu, une expérience...", go: "Explorer",
     must_h: "Les incontournables", must_all: "Tout voir", tag: "Guide de Paris", home_label: "GO PARIS, accueil",
     desc: "Le guide de Paris par ceux qui y vivent : restaurants, boulangeries, hôtels, sorties et adresses près de vous.",
     day: "Bonjour, on fait <em>quoi aujourd'hui ?</em>", night: "Bonsoir, on sort <em>où ce soir ?</em>",
@@ -127,7 +127,7 @@ T = {
   en: {
     title: "GO PARIS — Discover Paris differently", fav_title: "My favourites — GO PARIS",
     welcome: "Welcome to GO PARIS", hero_h1: "Discover Paris <em>differently</em>", hero_lead: "Authentic recommendations, unforgettable experiences.",
-    hero_alt: "The Eiffel Tower under a blue sky", hero_search: "Search for a place, an experience...", go: "Explore",
+    hero_alt: "A Haussmann-style street leading to the Eiffel Tower under a blue sky", hero_search: "Search for a place, an experience...", go: "Explore",
     must_h: "Must-sees", must_all: "See all", tag: "Paris guide", home_label: "GO PARIS, home",
     desc: "The Paris guide by people who live there: restaurants, bakeries, hotels, outings and places near you.",
     day: "Good morning, what shall we <em>do today?</em>", night: "Good evening, where shall we <em>go tonight?</em>",
@@ -147,7 +147,7 @@ T = {
   ar: {
     title: "GO PARIS — اكتشف باريس بطريقة مختلفة", fav_title: "مفضلاتي — GO PARIS",
     welcome: "مرحبًا بك في GO PARIS", hero_h1: "اكتشف باريس <em>بطريقة مختلفة</em>", hero_lead: "توصيات أصيلة وتجارب لا تُنسى.",
-    hero_alt: "برج إيفل تحت سماء زرقاء", hero_search: "ابحث عن مكان أو تجربة...", go: "استكشف",
+    hero_alt: "شارع باريسي بمبانٍ هوسمانية يؤدي إلى برج إيفل تحت سماء زرقاء", hero_search: "ابحث عن مكان أو تجربة...", go: "استكشف",
     must_h: "معالم لا تفوَّت", must_all: "عرض الكل", tag: "دليل باريس", home_label: "GO PARIS، الصفحة الرئيسية",
     desc: "دليل باريس من سكانها: مطاعم ومخابز وفنادق ونزهات وعناوين بالقرب منك.",
     day: "صباح الخير، <em>ماذا نفعل اليوم؟</em>", night: "مساء الخير، <em>أين نخرج الليلة؟</em>",
@@ -330,7 +330,7 @@ DIRS.each do |dir, lang|
       <div class="mc">
         <!-- 0. Héros -->
         <section class="hero gx-hero" aria-label="GO PARIS">
-          <img class="hero__img gx-hero__img" src="https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?auto=format&fit=crop&w=2000&q=80" alt="#{esc(t[:hero_alt])}" fetchpriority="high">
+          <img class="hero__img gx-hero__img" src="#{t[:up]}assets/img/hero-accueil.jpg" alt="#{esc(t[:hero_alt])}" fetchpriority="high">
     #{site_header}
           <div class="gx-hero__body">
             <h1 class="gx-hero__title" data-letters>#{n2[:hero_title]}</h1>
