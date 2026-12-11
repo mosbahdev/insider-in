@@ -11,6 +11,15 @@ def maps(q) = "https://www.google.com/maps/search/?api=1&query=" + q.gsub(" ", "
 
 # Dates vérifiées début décembre 2026 (presse et sites d'agenda parisiens).
 EVENTS = [
+  # Train direct Paris–Berlin : reprise le 13 décembre 2026 (DB / SNCF, The Local, Berliner Zeitung). Épinglé en tête (p: 1).
+  { f: "2026-12-13", t: "2027-01-10", p: 1, u: "https://www.sncf-connect.com/",
+    i: C + "6/68/Gare_de_l%27Est_red.jpg/960px-Gare_de_l%27Est_red.jpg", cr: "Tangopaso · domaine public",
+    fr: ["Le train direct Paris – Berlin est de retour", "Nouveau · Train", "Départ gare de l'Est, 10e",
+         "Un ICE direct par jour, sans changement : départ de Paris-Est à 11 h 07, arrivée à Berlin Hbf à 18 h 55 (retour : Berlin 7 h 05, Paris 14 h 50). Arrêts à Strasbourg, Karlsruhe, Mannheim, Francfort, Erfurt et Halle. Réservation obligatoire, prix variables (dès 65 € annoncés), Pass Interrail accepté."],
+    en: ["The direct Paris – Berlin train is back", "New · Train", "Departs Gare de l'Est, 10th",
+         "One direct ICE a day, no change: leaves Paris-Est at 11:07, arrives Berlin Hbf at 18:55 (return: Berlin 07:05, Paris 14:50). Stops at Strasbourg, Karlsruhe, Mannheim, Frankfurt, Erfurt and Halle. Seat booking required, fares vary (from €65 announced), Interrail passes accepted."],
+    ar: ["عودة القطار المباشر باريس – برلين", "جديد · قطار", "الانطلاق من محطة الشرق (Gare de l'Est)، الدائرة 10",
+         "قطار ICE مباشر واحد يومياً دون تغيير: يغادر باريس الشرقية الساعة 11:07 ويصل إلى محطة برلين المركزية الساعة 18:55 (العودة: برلين 07:05، باريس 14:50). يتوقف في ستراسبورغ وكارلسروه ومانهايم وفرانكفورت وإرفورت وهاله. الحجز إلزامي، والأسعار متغيرة (ابتداءً من 65 يورو حسب الإعلان)، وبطاقة Interrail مقبولة."] },
   # Ajouts semaine du 11 au 20 décembre 2026 (sources : Sortir à Paris).
   { f: "2026-12-09", t: "2027-01-03", u: maps("Jardin du Palais-Royal Paris"),
     i: C + "c/c1/Paris_-_Palais-Royal_%2832541301851%29.jpg/960px-Paris_-_Palais-Royal_%2832541301851%29.jpg", cr: "Fred Romero · CC BY 2.0",
@@ -331,7 +340,7 @@ end
 { "fr" => "", "en" => "en/", "ar" => "ar/" }.each do |lang, dir|
   list = EVENTS.map do |e|
     n, c, m, d = e[lang.to_sym]
-    { n: n, c: c, m: m, d: d, i: e[:i], cr: e[:cr], u: e[:u], f: e[:f], t: e[:t] }
+    { n: n, c: c, m: m, d: d, i: e[:i], cr: e[:cr], u: e[:u], f: e[:f], t: e[:t], p: e[:p] }
   end
   fairs("#{dir}salons.html").each_with_index do |f, k|
     next unless dates[k]
