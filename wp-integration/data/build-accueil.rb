@@ -13,7 +13,7 @@ require "json"
 DIRS = { "" => :fr, "en/" => :en, "ar/" => :ar }
 PAGES = %w[restaurants hotels activites a-visiter]
 OTHER_PAGES = %w[restaurants hotels activites a-visiter reserver salons concerts]
-VERSION = "79"
+VERSION = "80"
 
 def strip(h) = h.to_s.gsub(/<[^>]+>/, "").gsub("&amp;", "&").gsub(/\s+/, " ").strip
 def esc(s) = s.to_s.gsub("&", "&amp;").gsub("<", "&lt;").gsub(">", "&gt;").gsub('"', "&quot;")
@@ -416,16 +416,6 @@ DIRS.each do |dir, lang|
             <ul class="mc-legend" id="mc-legend"></ul>
           </div>
           </div>
-        </section>
-
-        <!-- 5. Votre séjour, notre priorité -->
-        <section class="sec dark gx-prio">
-          <h2 class="sec__h" data-split>#{n2[:prio]}</h2>
-          <div class="gx-prio__pics">
-            #{pic.("notre-dame-et-l-ile-de-la-cite", "gx-tall", nil).sub('class="pic', 'data-grow class="pic')}
-            #{pic.("opera-garnier", "gx-tall", nil).sub('class="pic', 'data-grow class="pic')}
-          </div>
-          <p class="gx-prio__p rv">#{n2[:prio_p]}</p>
         </section>
 
         <!-- 7. Bannière -->
