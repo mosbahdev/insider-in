@@ -13,7 +13,7 @@ require "json"
 DIRS = { "" => :fr, "en/" => :en, "ar/" => :ar }
 PAGES = %w[restaurants hotels activites a-visiter]
 OTHER_PAGES = %w[restaurants hotels activites a-visiter reserver salons]
-VERSION = "47"
+VERSION = "48"
 
 def strip(h) = h.to_s.gsub(/<[^>]+>/, "").gsub("&amp;", "&").gsub(/\s+/, " ").strip
 def esc(s) = s.to_s.gsub("&", "&amp;").gsub("<", "&lt;").gsub(">", "&gt;").gsub('"', "&quot;")
@@ -324,10 +324,8 @@ DIRS.each do |dir, lang|
           <div class="gx-hero__body">
             <h1 class="gx-hero__title" data-letters>#{n2[:hero_title]}</h1>
             <div class="gx-hero__foot">
-              <p class="gx-tested"><span aria-hidden="true">✦</span> #{n2[:tested]}</p>
               <div class="gx-hero__side">
                 <p>#{n2[:hero_side]}</p>
-                <a class="btn gx-btn-white" href="#univers">#{n2[:explore]}<span class="gx-dot">#{ARROW}</span></a>
               </div>
             </div>
           </div>
