@@ -271,3 +271,61 @@ a.tile.tile { color: #FFFFFF; }
   .hero__trio { grid-template-columns: 1fr; grid-template-rows: repeat(3, minmax(0, 1fr)); }
   .hero__trio figcaption { display: none; }
 }
+
+/* ---------- Carrousel « on fait quoi aujourd'hui ? » : cartes colorées ---------- */
+.gx-explore { position: relative; overflow: hidden; isolation: isolate; }
+.gx-explore::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(42% 38% at 8% 92%, rgba(246, 185, 160, .38), transparent 70%),
+    radial-gradient(38% 42% at 96% 70%, rgba(201, 190, 240, .34), transparent 70%),
+    radial-gradient(30% 30% at 62% 8%, rgba(246, 217, 138, .32), transparent 70%); }
+.gx-explore .mc-stories { display: flex; gap: 14px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 2px;
+  margin: 8px 0 0; padding: 14px 2px 18px; }
+.gx-explore .mc-story.gx-cat { flex: 0 0 calc((100% - 2 * 14px) / 2.35); width: auto; display: grid; justify-items: stretch; gap: 10px; scroll-snap-align: start;
+  font-size: 15px; font-weight: 600; text-align: start; color: var(--ink); -webkit-tap-highlight-color: transparent;
+  transition: transform .45s cubic-bezier(.34, 1.56, .64, 1); }
+.gx-cat .ring { position: relative; width: 100%; height: auto; aspect-ratio: 4 / 5; padding: 6px; border-radius: 28px;
+  background: linear-gradient(160deg, var(--c1), var(--c2)); overflow: hidden;
+  box-shadow: 0 14px 28px -16px var(--c3), inset 0 1px 0 rgba(255, 255, 255, .55); transform: none; }
+.gx-cat .ring::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(70% 45% at 30% 12%, rgba(255, 255, 255, .45), transparent 70%); }
+.gx-cat .ring .ph { width: 100%; height: 100%; border: 0; border-radius: 22px; overflow: hidden; background: transparent; }
+.gx-cat .ring .ph img { width: 100%; height: 100%; object-fit: cover; border-radius: 22px; transition: transform .8s var(--ease); }
+.gx-cat__name { padding-inline: 6px; line-height: 1.25; }
+.gx-explore .mc-story.gx-cat:hover .ring { transform: none; }
+.gx-explore .mc-story.gx-cat:hover .ring .ph img { transform: scale(1.06); }
+.gx-explore .mc-story.gx-cat:active { transform: scale(.95); transition-duration: .12s; }
+.gx-explore .mc-story.gx-cat:focus-visible .ring { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+/* Image 3D : l'objet flotte au centre de la carte colorée */
+.gx-cat.is-3d .ring .ph { display: grid; place-items: center; }
+.gx-cat.is-3d .ring .ph img.gx-cat__obj { width: 86%; height: 86%; object-fit: contain; border-radius: 0;
+  filter: drop-shadow(0 16px 14px rgba(28, 26, 23, .22)); animation: gx-float 4.2s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -.55s); }
+.gx-explore .mc-story.gx-cat.is-3d:hover .ring .ph img { transform: none; }
+@keyframes gx-float { 0%, 100% { translate: 0 0; rotate: -2deg; } 50% { translate: 0 -8px; rotate: 2deg; } }
+
+/* Une couleur par univers */
+.gx-cat--restos     { --c1: #FFE2CF; --c2: #F7B497; --c3: rgba(232, 140, 100, .75); }
+.gx-cat--croissants { --c1: #FFF3CF; --c2: #F3D27A; --c3: rgba(214, 173, 98, .8); }
+.gx-cat--brunch     { --c1: #FDE6EA; --c2: #F0B3C0; --c3: rgba(220, 130, 150, .7); }
+.gx-cat--culture    { --c1: #ECE7FC; --c2: #C6B9F0; --c3: rgba(140, 120, 210, .7); }
+.gx-cat--balades    { --c1: #E4F0E2; --c2: #AFCFAB; --c3: rgba(110, 160, 110, .7); }
+.gx-cat--nuit       { --c1: #4A5080; --c2: #1F2242; --c3: rgba(31, 34, 66, .85); }
+.gx-cat--cabarets   { --c1: #FFD9D3; --c2: #EE8378; --c3: rgba(214, 90, 80, .75); }
+.gx-cat--salons     { --c1: #F6ECDD; --c2: #DCC39C; --c3: rgba(180, 150, 100, .7); }
+.gx-cat--x          { --c1: #F1ECE3; --c2: #DCD3C4; --c3: rgba(28, 26, 23, .3); }
+
+/* Sur mobile, la carte qui passe au centre grandit légèrement */
+@supports (animation-timeline: view()) {
+  @media (max-width: 899px) and (prefers-reduced-motion: no-preference) {
+    .gx-cat .ring { animation: gx-focus linear both; animation-timeline: view(inline); }
+    @keyframes gx-focus { 0% { scale: .9; } 45%, 55% { scale: 1; } 100% { scale: .9; } }
+  }
+}
+@media (min-width: 900px) {
+  .gx-explore .mc-stories { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 16px; overflow: visible; scroll-snap-type: none; }
+  .gx-explore .mc-story.gx-cat { flex: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gx-cat.is-3d .ring .ph img.gx-cat__obj { animation: none; }
+}
