@@ -13,7 +13,7 @@ require "json"
 DIRS = { "" => :fr, "en/" => :en, "ar/" => :ar }
 PAGES = %w[restaurants hotels activites a-visiter]
 OTHER_PAGES = %w[restaurants hotels activites a-visiter reserver salons]
-VERSION = "65"
+VERSION = "66"
 
 def strip(h) = h.to_s.gsub(/<[^>]+>/, "").gsub("&amp;", "&").gsub(/\s+/, " ").strip
 def esc(s) = s.to_s.gsub("&", "&amp;").gsub("<", "&lt;").gsub(">", "&gt;").gsub('"', "&quot;")
@@ -362,6 +362,15 @@ DIRS.each do |dir, lang|
           <div class="hscroll mc-snap" id="mc-picks"></div>
         </section>
 
+        <!-- Où dormir à Paris, juste après l'agenda -->
+        <section class="sec mc-stay" id="quartiers" aria-labelledby="mc-stay-h">
+          <div class="mc-h"><h2 id="mc-stay-h">#{t[:hotels_h]}</h2><a href="hotels.html">#{t[:hotels_all]}</a></div>
+          <p class="mc-note">#{t[:hotels_lead]}</p>
+          <div class="hscroll mc-snap mc-hotels mc-areas" id="mc-areas">
+            #{areas.join("\n          ")}
+          </div>
+        </section>
+
         <!-- 1. Nos univers -->
         <section class="sec" id="univers">
           <h2 class="sec__h" data-split>#{n2[:univers]}</h2>
@@ -407,14 +416,6 @@ DIRS.each do |dir, lang|
           <div class="mc-h"><h2>#{t[:envies_h]}</h2></div>
           <div class="mc-envies" data-stagger>
             #{envies.join("\n        ")}
-          </div>
-        </section>
-
-        <section class="sec mc-stay" id="quartiers" aria-labelledby="mc-stay-h">
-          <div class="mc-h"><h2 id="mc-stay-h">#{t[:hotels_h]}</h2><a href="hotels.html">#{t[:hotels_all]}</a></div>
-          <p class="mc-note">#{t[:hotels_lead]}</p>
-          <div class="hscroll mc-snap mc-hotels mc-areas" id="mc-areas">
-            #{areas.join("\n          ")}
           </div>
         </section>
 
