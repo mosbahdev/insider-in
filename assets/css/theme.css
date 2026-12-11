@@ -312,7 +312,7 @@ a.tile.tile { color: #FFFFFF; }
 .gx-cat--balades    { --c1: #E4F0E2; --c2: #AFCFAB; --c3: rgba(110, 160, 110, .7);  --c0: #CFE2CB; --ai: #CEE5C9; }
 .gx-cat--nuit       { --c1: #4A5080; --c2: #1F2242; --c3: rgba(31, 34, 66, .85);  --c0: #2E3360; --ai: #242B59; }
 .gx-cat--cabarets   { --c1: #FFD9D3; --c2: #EE8378; --c3: rgba(214, 90, 80, .75); --c0: #F6B0A6; --ai: #FBA199; }
-.gx-cat--salons     { --c1: #F6ECDD; --c2: #DCC39C; --c3: rgba(180, 150, 100, .7);  --c0: #EBDABF; --ai: #EBDAC1; }
+.gx-cat--salons     { --c1: #F6ECDD; --c2: #DCC39C; --c3: rgba(180, 150, 100, .7);  --c0: #EBDABF; --ai: #F6DCB4; }
 .gx-cat--x          { --c1: #F1ECE3; --c2: #DCD3C4; --c3: rgba(28, 26, 23, .3); }
 
 /* Sur mobile, la carte qui passe au centre grandit légèrement */
