@@ -13,7 +13,7 @@ require "json"
 DIRS = { "" => :fr, "en/" => :en, "ar/" => :ar }
 PAGES = %w[restaurants hotels activites a-visiter]
 OTHER_PAGES = %w[restaurants hotels activites a-visiter reserver salons concerts]
-VERSION = "78"
+VERSION = "79"
 
 def strip(h) = h.to_s.gsub(/<[^>]+>/, "").gsub("&amp;", "&").gsub(/\s+/, " ").strip
 def esc(s) = s.to_s.gsub("&", "&amp;").gsub("<", "&lt;").gsub(">", "&gt;").gsub('"', "&quot;")
@@ -304,14 +304,6 @@ DIRS.each do |dir, lang|
   site_header = site_header.gsub(' aria-current="page"', "").sub('<a href="index.html">', '<a href="index.html" aria-current="page">')
   site_header = site_header.gsub(%r{(<nav class="lang".*?</nav>)}m) { $1.gsub("hotels.html", "index.html") }
   site_header = site_header.gsub(%r{<span class="gp-icons">.*?</a></span>\n\s*}m, "")
-  tiles = [["restaurant", "restaurants.html", "chartier-grands-boulevards", "t-tall"], ["hotel", "hotels.html", nil, ""],
-           ["croisiere", "activites.html?cat=balade,croisiere#activites", "bateaux-mouches", ""], ["visite", "a-visiter.html", "le-musee-du-louvre", "t-wide"],
-           ["soiree", "activites.html?cat=soiree#activites", "bar-hemingway", ""], ["patisserie", "restaurants.html?cat=boulangerie#restaurants", "stohrer-montorgueil", "t-wide"]]
-  tiles = tiles.each_with_index.map do |(cat, href, k, cls), i|
-    tsrc = k ? by.(k)[:i] : theme_img(lang, "hotel", href)
-    %(<a class="tile #{cls}" href="#{href}"><img src="#{esc(tsrc)}" alt="" loading="lazy"><span class="tile__label">#{n2[:tiles][i]}</span>) +
-      %(<span class="tile__go" aria-hidden="true">#{ARROW}</span></a>)
-  end
   vig = %w[du-pain-et-des-idees croisiere-au-coucher-du-soleil montmartre-et-le-sacre-c-ur].map { |k| %(<span class="vig"><img src="#{esc(by.(k)[:i])}" alt="" loading="lazy"></span>) }
   cloud = n2[:words].each_with_index.map do |w, i|
     word = w.start_with?("*") ? %(<span class="framed">#{w[1..]}</span>) : %(<span>#{w}</span>)
@@ -369,14 +361,6 @@ DIRS.each do |dir, lang|
           <p class="mc-note">#{t[:hotels_lead]}</p>
           <div class="hscroll mc-snap mc-hotels mc-areas" id="mc-areas">
             #{areas.join("\n          ")}
-          </div>
-        </section>
-
-        <!-- 1. Nos univers -->
-        <section class="sec" id="univers">
-          <h2 class="sec__h" data-split>#{n2[:univers]}</h2>
-          <div class="tiles" data-stagger>
-            #{tiles.join("\n        ")}
           </div>
         </section>
 
@@ -444,18 +428,6 @@ DIRS.each do |dir, lang|
           <p class="gx-prio__p rv">#{n2[:prio_p]}</p>
         </section>
 
-        <!-- 6. Paris en images -->
-        <section class="sec gx-gallery">
-          <h2 class="sec__h" data-split>#{n2[:gallery]}</h2>
-          <div class="collage" data-stagger>
-            #{pic.("l-arc-de-triomphe", "c1", 0.1)}
-            #{pic.("sainte-chapelle-et-conciergerie", "c2", 0.14)}
-            #{pic.("musee-d-orsay", "c3", 0.18)}
-            #{pic.("grand-palais", "c4", 0.12)}
-            #{pic.("le-perchoir-menilmontant", "c5", 0.16)}
-          </div>
-        </section>
-
         <!-- 7. Bannière -->
         <section class="sec gx-banner">
           #{pic.("la-tour-eiffel", "gx-banner__img", 0.14)}
@@ -463,7 +435,7 @@ DIRS.each do |dir, lang|
             <h2 class="sec__h" data-split>#{n2[:banner]}</h2>
             <div class="gx-banner__btns rv">
               <a class="btn btn--dark" href="#contact">#{n2[:plan]}</a>
-              <a class="btn gx-btn-white" href="#univers">#{n2[:guide]}</a>
+              <a class="btn gx-btn-white" href="#explorer">#{n2[:guide]}</a>
             </div>
           </div>
         </section>
